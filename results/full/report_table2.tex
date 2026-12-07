@@ -1,0 +1,18 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2.5pt}%
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Model & R0 rigid & R1 monotone & R2 kNN & Affine & Head & Recon. MSE \\
+\midrule
+AE & 41.6 & 28.4 & 13.6 & 31.1 & -- & 0.145 \\
+GRAE & 20.1 & 13.7 & 12.0 & 15.1 & -- & 0.141 \\
+Supervised AE & 25.6 & 12.7 & 11.5 & 15.1 & 11.3 & 0.143 \\
+Hybrid & 15.5 & 11.5 & 11.4 & 12.7 & 11.1 & 0.143 \\
+\midrule
+PCA-2 & 40.4 & 32.7 & 16.9 & 31.5 & -- & 0.307 \\
+PHATE-2 & 20.2 & 13.1 & 11.9 & 14.6 & -- & -- \\
+\midrule
+Ridge (31-D) & -- & -- & -- & -- & 13.7 & -- \\
+Bayes (31-D) & -- & -- & -- & -- & 10.7 & -- \\
+Time-shifted labels & -- & -- & 94.7 & -- & -- & -- \\
+Chance & -- & -- & -- & -- & 89.9 & -- \\
+\bottomrule
+\end{tabular}\endgroup%

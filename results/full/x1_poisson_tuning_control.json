@@ -1,0 +1,926 @@
+{
+  "status": "exploratory, post hoc (added 2026-12-07 after the stats review)",
+  "coverage": "natural",
+  "error_unit": "degrees",
+  "tuning": "Per-unit H5 occupancy means in 72 angular bins on all guarded training windows, periodically interpolated at each observed angle",
+  "reference_sources": {
+    "G_M": "h5_symmetry.json (natural coverage, real and surrogate)",
+    "G_O_and_paired_windows": "h2_predictions.npz",
+    "sha256": {
+      "h5_symmetry.json": "e61e8e2fe8b10fd050f9117df65ffde8a02f94fc10b58241516e2227e8342e4a",
+      "h2_predictions.npz": "11d3c67d41cc702f2183d1f08ce0793be840943a70173355b02f685e2c506bba"
+    }
+  },
+  "phate_settings": {
+    "n_components": 2,
+    "knn": 5,
+    "decay": 40,
+    "t": 20,
+    "mds_solver": "smacof"
+  },
+  "training_steps": 650,
+  "ci": 0.95,
+  "block_s": 20.0,
+  "n_boot": 10000,
+  "n_test_windows": 9176,
+  "sb_mae_deg": {
+    "ae": {
+      "recorded": {
+        "rigid": 41.55455723230798,
+        "monotone": 28.360419408664455,
+        "knn": 13.580560652567058,
+        "affine": 31.068504573472453
+      },
+      "asymmetric_poisson": {
+        "rigid": 36.76028550292067,
+        "monotone": 28.201015973348706,
+        "knn": 6.927213762767972,
+        "affine": 21.51748520464663
+      },
+      "symmetrized": {
+        "rigid": 18.789838166075285,
+        "monotone": 15.004483790954756,
+        "knn": 6.670708352216638,
+        "affine": 8.731663813348673
+      }
+    },
+    "grae": {
+      "recorded": {
+        "rigid": 20.14495559828369,
+        "monotone": 13.721932606073983,
+        "knn": 11.959614083003553,
+        "affine": 15.061394667007796
+      },
+      "asymmetric_poisson": {
+        "rigid": 18.339523810553064,
+        "monotone": 7.39607632916579,
+        "knn": 5.947616778735562,
+        "affine": 10.641526566204808
+      },
+      "symmetrized": {
+        "rigid": 6.324811402643068,
+        "monotone": 6.066077390549784,
+        "knn": 6.359116487868377,
+        "affine": 6.159755634917967
+      }
+    }
+  },
+  "grae_gaps_deg": {
+    "recorded": {
+      "G_O": {
+        "diff": 1.7623185230704295,
+        "lo": 1.3470270869296022,
+        "hi": 2.2030491126006404,
+        "p_above_margin": 1.0,
+        "p_below_margin": 0.0,
+        "n_blocks": 98,
+        "classification": "closed",
+        "by_fold": {
+          "0": 2.061276993282135,
+          "1": 3.903063924789036,
+          "2": 0.5060621591586152,
+          "3": 3.03609003711915,
+          "4": 0.39542127780562275
+        },
+        "by_seed": {
+          "0": -0.10315229367517098,
+          "1": 4.776868809060888,
+          "2": 2.252670582885118,
+          "3": 0.12288699401086944
+        },
+        "fold_range": [
+          0.39542127780562275,
+          3.903063924789036
+        ],
+        "margins": [
+          -5.0,
+          5.0
+        ],
+        "unstable": false
+      },
+      "G_M": {
+        "diff": 6.423022992209707,
+        "lo": 5.47955610634332,
+        "hi": 7.391421181488073,
+        "p_above_margin": 0.001,
+        "p_below_margin": 0.999,
+        "n_blocks": 98,
+        "classification": "open",
+        "by_fold": {
+          "0": 4.156312823941539,
+          "1": 10.338460851789836,
+          "2": 7.449081511156447,
+          "3": 7.2075995612728825,
+          "4": 3.35059612621653
+        },
+        "by_seed": {
+          "0": 7.170896447899619,
+          "1": 4.421415507213354,
+          "2": 7.288356476610733,
+          "3": 6.811423537115122
+        },
+        "fold_range": [
+          3.35059612621653,
+          10.338460851789836
+        ],
+        "margins": [
+          -5.0,
+          5.0
+        ],
+        "unstable": true
+      }
+    },
+    "asymmetric_poisson": {
+      "G_O": {
+        "diff": 1.4484595504302245,
+        "lo": 1.3144586187833223,
+        "hi": 1.5918967851987058,
+        "p_above_margin": 1.0,
+        "p_below_margin": 0.0,
+        "n_blocks": 98,
+        "classification": "closed",
+        "by_fold": {
+          "0": 0.8259855989675238,
+          "1": 1.5960115271917248,
+          "2": 1.251441577917694,
+          "3": 1.3674355001794254,
+          "4": 1.880143785875024
+        },
+        "by_seed": {
+          "0": 1.305892529444499,
+          "1": 1.6325866714404507,
+          "2": 1.5646093010234372,
+          "3": 1.290749699812511
+        },
+        "fold_range": [
+          0.8259855989675238,
+          1.880143785875024
+        ],
+        "margins": [
+          -5.0,
+          5.0
+        ],
+        "unstable": false
+      },
+      "G_M": {
+        "diff": 10.943447481387276,
+        "lo": 10.616993974251308,
+        "hi": 11.268712438773184,
+        "p_above_margin": 0.0,
+        "p_below_margin": 1.0,
+        "n_blocks": 98,
+        "classification": "open",
+        "by_fold": {
+          "0": 10.87191219098715,
+          "1": 11.83700392457784,
+          "2": 10.383098735255931,
+          "3": 10.597584540625704,
+          "4": 10.035651055941347
+        },
+        "by_seed": {
+          "0": 10.501960018098519,
+          "1": 11.26921465664573,
+          "2": 11.718352043558621,
+          "3": 10.284263207246244
+        },
+        "fold_range": [
+          10.035651055941347,
+          11.83700392457784
+        ],
+        "margins": [
+          -5.0,
+          5.0
+        ],
+        "unstable": false
+      }
+    },
+    "symmetrized": {
+      "G_O": {
+        "diff": -0.2930390973185945,
+        "lo": -0.33192607164197147,
+        "hi": -0.2525292338175572,
+        "p_above_margin": 1.0,
+        "p_below_margin": 0.0,
+        "n_blocks": 98,
+        "classification": "closed",
+        "by_fold": {
+          "0": -0.25537852201351807,
+          "1": -0.24602214495735808,
+          "2": -0.303988517677805,
+          "3": -0.24497499560126812,
+          "4": -0.34189467881211044
+        },
+        "by_seed": {
+          "0": -0.24139468070235726,
+          "1": -0.3226854463436055,
+          "2": -0.33672655132899276,
+          "3": -0.27134971089941295
+        },
+        "fold_range": [
+          -0.34189467881211044,
+          -0.24497499560126812
+        ],
+        "margins": [
+          -5.0,
+          5.0
+        ],
+        "unstable": false
+      },
+      "G_M": {
+        "diff": 0.2587340120932844,
+        "lo": 0.21010703335571204,
+        "hi": 0.3102181679364907,
+        "p_above_margin": 1.0,
+        "p_below_margin": 0.0,
+        "n_blocks": 98,
+        "classification": "closed",
+        "by_fold": {
+          "0": 0.11918865525294553,
+          "1": 0.6618593845972622,
+          "2": 0.30291544289552075,
+          "3": 0.3261587013653635,
+          "4": 0.06451614892186797
+        },
+        "by_seed": {
+          "0": 0.19829789424476818,
+          "1": 0.3724161446340828,
+          "2": 0.2640521827497402,
+          "3": 0.20016982674454198
+        },
+        "fold_range": [
+          0.06451614892186797,
+          0.6618593845972622
+        ],
+        "margins": [
+          -5.0,
+          5.0
+        ],
+        "unstable": false
+      }
+    }
+  },
+  "paired_G_M_differences_deg": {
+    "recorded_minus_asymmetric_poisson": {
+      "diff": -4.520424489177571,
+      "lo": -5.4543856587823045,
+      "hi": -3.57800221710157,
+      "n_blocks": 98,
+      "by_fold": {
+        "0": -6.715599367045615,
+        "1": -1.498543072788,
+        "2": -2.9340172240994744,
+        "3": -3.389984979352819,
+        "4": -6.68505492972482
+      },
+      "by_seed_index": {
+        "0": -3.331063570198893,
+        "1": -6.847799149432386,
+        "2": -4.429995566947883,
+        "3": -3.4728396701311204
+      },
+      "fold_range": [
+        -6.715599367045615,
+        -1.498543072788
+      ]
+    },
+    "asymmetric_poisson_minus_symmetrized": {
+      "diff": 10.684713469293994,
+      "lo": 10.358139909601586,
+      "hi": 11.00693824242717,
+      "n_blocks": 98,
+      "by_fold": {
+        "0": 10.752723535734207,
+        "1": 11.175144539980577,
+        "2": 10.080183292360404,
+        "3": 10.271425839260344,
+        "4": 9.971134907019481
+      },
+      "by_seed_index": {
+        "0": 10.303662123853746,
+        "1": 10.896798512011648,
+        "2": 11.454299860808868,
+        "3": 10.084093380501708
+      },
+      "fold_range": [
+        9.971134907019481,
+        11.175144539980577
+      ]
+    }
+  },
+  "runtime_seconds": 31.17083083279431,
+  "provenance": {
+    "config_path": "configs/frozen.yaml",
+    "smoke": false,
+    "nwb_sha256": "1a919a033305b8f58b5c3e217577256183b14ed5b436d9c70989dee6dafe0f35",
+    "seeds": {
+      "0": [
+        4840,
+        4841,
+        4842,
+        4843
+      ],
+      "1": [
+        5840,
+        5841,
+        5842,
+        5843
+      ],
+      "2": [
+        6840,
+        6841,
+        6842,
+        6843
+      ],
+      "3": [
+        7840,
+        7841,
+        7842,
+        7843
+      ],
+      "4": [
+        8840,
+        8841,
+        8842,
+        8843
+      ]
+    },
+    "fits": [
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "phate",
+        "seconds": 0.9375378338154405,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "ae",
+        "seconds": 1.2590049160644412,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "grae",
+        "seconds": 0.6706328340806067,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4841,
+        "model": "phate",
+        "seconds": 0.09103220794349909,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4841,
+        "model": "ae",
+        "seconds": 0.658658916130662,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4841,
+        "model": "grae",
+        "seconds": 0.6765343339648098,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4842,
+        "model": "phate",
+        "seconds": 0.0888102080207318,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4842,
+        "model": "ae",
+        "seconds": 0.6622548329178244,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4842,
+        "model": "grae",
+        "seconds": 0.6693537922110409,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4843,
+        "model": "phate",
+        "seconds": 0.08925445890054107,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4843,
+        "model": "ae",
+        "seconds": 0.6768103342037648,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4843,
+        "model": "grae",
+        "seconds": 0.6726202499121428,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5840,
+        "model": "phate",
+        "seconds": 0.09029474994167686,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5840,
+        "model": "ae",
+        "seconds": 0.6704113339073956,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5840,
+        "model": "grae",
+        "seconds": 0.6749379590619355,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5841,
+        "model": "phate",
+        "seconds": 0.08875204087235034,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5841,
+        "model": "ae",
+        "seconds": 0.6628089160658419,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5841,
+        "model": "grae",
+        "seconds": 0.674415374873206,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5842,
+        "model": "phate",
+        "seconds": 0.09294008393771946,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5842,
+        "model": "ae",
+        "seconds": 0.6643708748742938,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5842,
+        "model": "grae",
+        "seconds": 0.6638766250107437,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5843,
+        "model": "phate",
+        "seconds": 0.08984512509778142,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5843,
+        "model": "ae",
+        "seconds": 0.6712531659286469,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5843,
+        "model": "grae",
+        "seconds": 0.6803201250731945,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 2,
+        "coverage": "natural",
+        "seed": 6840,
+        "model": "phate",
+        "seconds": 0.09074745792895555,
+        "population": "surrogate"
+      },
+      {
+        "fold": 2,
+        "coverage": "natural",
+        "seed": 6840,
+        "model": "ae",
+        "seconds": 0.6713674580678344,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 2,
+        "coverage": "natural",
+        "seed": 6840,
+        "model": "grae",
+        "seconds": 0.6723464590031654,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 2,
+        "coverage": "natural",
+        "seed": 6841,
+        "model": "phate",
+        "seconds": 0.08819137490354478,
+        "population": "surrogate"
+      },
+      {
+        "fold": 2,
+        "coverage": "natural",
+        "seed": 6841,
+        "model": "ae",
+        "seconds": 0.6682619161438197,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 2,
+        "coverage": "natural",
+        "seed": 6841,
+        "model": "grae",
+        "seconds": 0.6623365418054163,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 2,
+        "coverage": "natural",
+        "seed": 6842,
+        "model": "phate",
+        "seconds": 0.08417262509465218,
+        "population": "surrogate"
+      },
+      {
+        "fold": 2,
+        "coverage": "natural",
+        "seed": 6842,
+        "model": "ae",
+        "seconds": 0.5557282501831651,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 2,
+        "coverage": "natural",
+        "seed": 6842,
+        "model": "grae",
+        "seconds": 0.48986362502910197,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 2,
+        "coverage": "natural",
+        "seed": 6843,
+        "model": "phate",
+        "seconds": 0.08553741592913866,
+        "population": "surrogate"
+      },
+      {
+        "fold": 2,
+        "coverage": "natural",
+        "seed": 6843,
+        "model": "ae",
+        "seconds": 0.5343160829506814,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 2,
+        "coverage": "natural",
+        "seed": 6843,
+        "model": "grae",
+        "seconds": 0.511882958933711,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 3,
+        "coverage": "natural",
+        "seed": 7840,
+        "model": "phate",
+        "seconds": 0.086474291048944,
+        "population": "surrogate"
+      },
+      {
+        "fold": 3,
+        "coverage": "natural",
+        "seed": 7840,
+        "model": "ae",
+        "seconds": 0.5382631670217961,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 3,
+        "coverage": "natural",
+        "seed": 7840,
+        "model": "grae",
+        "seconds": 0.5196402920410037,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 3,
+        "coverage": "natural",
+        "seed": 7841,
+        "model": "phate",
+        "seconds": 0.08274949993938208,
+        "population": "surrogate"
+      },
+      {
+        "fold": 3,
+        "coverage": "natural",
+        "seed": 7841,
+        "model": "ae",
+        "seconds": 0.6079689580947161,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 3,
+        "coverage": "natural",
+        "seed": 7841,
+        "model": "grae",
+        "seconds": 0.5195214999839664,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 3,
+        "coverage": "natural",
+        "seed": 7842,
+        "model": "phate",
+        "seconds": 0.08482333295978606,
+        "population": "surrogate"
+      },
+      {
+        "fold": 3,
+        "coverage": "natural",
+        "seed": 7842,
+        "model": "ae",
+        "seconds": 0.5732446250040084,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 3,
+        "coverage": "natural",
+        "seed": 7842,
+        "model": "grae",
+        "seconds": 0.8077558330260217,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 3,
+        "coverage": "natural",
+        "seed": 7843,
+        "model": "phate",
+        "seconds": 0.1034022499807179,
+        "population": "surrogate"
+      },
+      {
+        "fold": 3,
+        "coverage": "natural",
+        "seed": 7843,
+        "model": "ae",
+        "seconds": 0.8086854168213904,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 3,
+        "coverage": "natural",
+        "seed": 7843,
+        "model": "grae",
+        "seconds": 0.7696656668558717,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 4,
+        "coverage": "natural",
+        "seed": 8840,
+        "model": "phate",
+        "seconds": 0.08894995809532702,
+        "population": "surrogate"
+      },
+      {
+        "fold": 4,
+        "coverage": "natural",
+        "seed": 8840,
+        "model": "ae",
+        "seconds": 0.7519077500328422,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 4,
+        "coverage": "natural",
+        "seed": 8840,
+        "model": "grae",
+        "seconds": 0.7761777909472585,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 4,
+        "coverage": "natural",
+        "seed": 8841,
+        "model": "phate",
+        "seconds": 0.09349654195830226,
+        "population": "surrogate"
+      },
+      {
+        "fold": 4,
+        "coverage": "natural",
+        "seed": 8841,
+        "model": "ae",
+        "seconds": 0.7076614580582827,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 4,
+        "coverage": "natural",
+        "seed": 8841,
+        "model": "grae",
+        "seconds": 0.7473778331186622,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 4,
+        "coverage": "natural",
+        "seed": 8842,
+        "model": "phate",
+        "seconds": 0.08875433285720646,
+        "population": "surrogate"
+      },
+      {
+        "fold": 4,
+        "coverage": "natural",
+        "seed": 8842,
+        "model": "ae",
+        "seconds": 0.7588827500585467,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 4,
+        "coverage": "natural",
+        "seed": 8842,
+        "model": "grae",
+        "seconds": 0.8022547499276698,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 4,
+        "coverage": "natural",
+        "seed": 8843,
+        "model": "phate",
+        "seconds": 0.08931670803576708,
+        "population": "surrogate"
+      },
+      {
+        "fold": 4,
+        "coverage": "natural",
+        "seed": 8843,
+        "model": "ae",
+        "seconds": 0.7253983751870692,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 4,
+        "coverage": "natural",
+        "seed": 8843,
+        "model": "grae",
+        "seconds": 0.7172188330441713,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      }
+    ],
+    "versions": {
+      "python": "3.12.7",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "h5py": "3.16.0",
+      "torch": "2.15.0",
+      "phate": "2.0.0",
+      "graphtools": "2.1.0",
+      "ripser": "0.6.15",
+      "dreimac": "0.3.0",
+      "statsmodels": "0.15.0",
+      "PyYAML": "6.0.4"
+    }
+  }
+}

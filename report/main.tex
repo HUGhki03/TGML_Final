@@ -1,0 +1,163 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,adjustbox,float,url}
+
+% Change this word to select the experiment outputs for the whole report.
+\newcommand{\run}{full}
+\newcommand{\missingasset}[1]{%
+  \fbox{\strut\small\ttfamily missing: \expandafter\detokenize\expandafter{#1}}}
+\newcommand{\resultinput}[1]{%
+  \edef\assetpath{../results/\run/#1.tex}%
+  \IfFileExists{\assetpath}
+    {\begin{adjustbox}{max width=\linewidth}\input{\assetpath}\end{adjustbox}}
+    {\missingasset{\assetpath}}}
+\newcommand{\resulttable}[3]{%
+  \begin{table}[tbp]
+    \centering
+    \caption{#2}\label{#3}
+    \resultinput{#1}
+  \end{table}}
+% Two narrow tables side by side, each with its own caption.
+\newcommand{\resulttablepair}[6]{%
+  \begin{table}[tbp]
+    \begin{minipage}[t]{.485\linewidth}\centering
+      \caption{#2}\label{#3}\resultinput{#1}\end{minipage}\hfill
+    \begin{minipage}[t]{.485\linewidth}\centering
+      \caption{#5}\label{#6}\resultinput{#4}\end{minipage}
+  \end{table}}
+% Let floats share pages with text instead of filling half-empty float pages.
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.6}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.85}
+\setlength{\textfloatsep}{10pt plus 2pt minus 4pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+% Every number in the prose comes from ../results/\run/numbers.tex, written
+% by code; \rv{name} prints a bold placeholder until that file defines it.
+\makeatletter
+\newcommand{\rv}[1]{\@ifundefined{rv@#1}{\textbf{??#1}}{\@nameuse{rv@#1}}}
+\IfFileExists{../results/\run/numbers.tex}{\input{../results/\run/numbers.tex}}{}
+\makeatother
+% Optional first argument: figure width (default the full line).
+\newcommand{\resultfigure}[4][\linewidth]{%
+  \begin{figure}[tbp]
+    \centering
+    \edef\assetpath{../figures/\run/#2.pdf}%
+    \IfFileExists{\assetpath}
+      {\includegraphics[width=#1,height=.69\textheight,keepaspectratio]{\assetpath}}
+      {\missingasset{\assetpath}}
+    \caption{#3}\label{#4}
+  \end{figure}}
+
+\title{Intrinsic Geometry or Behavioral Supervision?\\
+  What a Geometry-Regularized Autoencoder Recovers of the Head-Direction Circle}
+\author{Xiuqi Qian\\CPSC 6440, Geometric and Topological Methods in Machine Learning}
+
+\raggedbottom
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Label-free manifold learners recover a ring from head-direction cells, but is that ring the head-direction circle? We separate three levels, information, topology and metric, with readouts of increasing flexibility, and compare four autoencoders that differ only in the loss: plain, geometry-regularized with a PHATE reference (GRAE), supervised with a circular loss, and hybrid. On 31 anterodorsal thalamic units, with blocked cross-validation and a 5\textdegree{} margin fixed in advance, GRAE's label-free code carries as much head-direction information as the supervised code ($G_I=\rv{GI}$\textdegree{} [\rv{GIlo}, \rv{GIhi}]; read by nearest neighbors it errs \rv{graeKnn}\textdegree{} against \rv{bayes}\textdegree{} for a Bayesian decoder on all 31 units) and is an ordered ring, but pooled over folds it is not metric: a rotation and a reflection cost $G_M=\rv{GM}$\textdegree{} [\rv{GMlo}, \rv{GMhi}] more than a monotone recalibration, although two of five folds fall below the margin. The distortion disappears on a rotation-symmetrized surrogate population, twelve labels nearly suffice to calibrate the code, and a decoy ring built from real spikes, unlike a scrambled decoy of equal variance, makes labels necessary.
+\end{abstract}
+
+\section{Introduction / Motivation}
+Head-direction (HD) cells in the anterodorsal thalamic nucleus (ADn) fire according to the direction the head points, and their joint activity traces a ring.
+Label-free manifold learners recover that ring without any behavioral measurement \citep{chaudhuri2019,rybakken2019,rubin2019}.
+Recovering \emph{a} ring is weaker than recovering \emph{the} HD circle, however.
+A code can carry head angle (\emph{information}), trace one loop that head angle traverses once and in order (\emph{topology}), or also place equal angles at equal distances, so that a rotation and a reflection read the angle (\emph{metric}).
+Which level a label-free code reaches decides whether behavioral labels are needed, and how many.
+The answer matters wherever labels are missing or unreliable: in sleep, where no head angle exists, and in recordings without tracking.
+
+We ask, on one public ADn session, at which level label-free geometry matches the HD circle, and when labels become necessary. Our contributions:
+\begin{itemize}
+  \item A \emph{readout ladder} of rigid, monotone and nearest-neighbor readouts that separates information, topology and metric for any 2-D code.
+  \item A matched comparison of four autoencoders that differ only in the loss: plain (AE), geometry-regularized with a PHATE reference (GRAE) \citep{duque2023,moon2019}, supervised with a circular loss, and hybrid.
+  \item A label-budget curve (12 to 720 labels) and a nuisance titration built from real spikes, which locate when labels pay off.
+  \item A decision rule fixed in advance: a 5\textdegree{} margin, blocked cross-validation, paired block bootstrap.
+\end{itemize}
+
+\section{Background / Related Work}
+\textbf{HD rings.} \citet{chaudhuri2019} confirmed one loop in the ADn population with persistent homology, fitted a spline to it, and found its arc length isometric to head angle. \citet{rybakken2019} decoded head direction with circular coordinates from persistent cohomology \citep{desilva2011}, \citet{rubin2019} with Laplacian eigenmaps, and \citet{viejo2020} showed an Isomap ring for the animal we use.
+None of these studies varied angular coverage, added competing structure, or compared against a supervised encoder of the same architecture. \citet{ajabi2023} chose an HD-supervised latent because unsupervised embeddings gave distorted circles, without a controlled comparison.
+
+\textbf{Geometry in representation learning.} GRAE adds a penalty that pulls an autoencoder's code toward a fixed manifold-learning embedding \citep{duque2023}. We use PHATE \citep{moon2019}, whose diffusion geometry mixes sampling density with geometry unless it is normalized \citep{coifman2006}. Manifold regularization takes a geometric penalty from all points and labels from a few \citep{belkin2006}; our label budget follows that template. CEBRA learns embeddings with behavior- or time-contrastive objectives \citep{schneider2023}, and circular-latent models such as the manifold GPLVM fix the latent topology in advance \citep{jensen2020}. These methods build a good code; we ask instead at which level an unconstrained learned code already \emph{is} the circle.
+
+\section{Methods / Model}
+\textbf{Data.} Session Mouse32-140822 \citep{peyrache2015}, distributed with pynapple \citep{viejo2023}, holds 31 ADn and 18 other thalamic units and 32.65 min of open-field wake with head angle tracked at 39\,Hz. Spike counts in 200\,ms windows with at least three tracking samples give 9{,}176 windows. Counts are square-rooted and centered with training statistics; per-unit z-scoring is a sensitivity analysis.
+
+\textbf{Splits and coverage.} Wake is cut into five contiguous blocks. Each fold trains on three, validates on one and tests on one, with 20\,s guards at every boundary between roles. Every fit uses exactly 720 training windows, drawn at natural occupancy (primary), sector-balanced (60 per 30\textdegree{} sector) or 13:1 (6 per sector in a 90\textdegree{} scarce quadrant, 78 elsewhere; the four seeds cover the four quadrants). Five folds $\times$ four seeds.
+
+\textbf{Model (Fig.~\ref{fig:model}).} The encoder is a 31--64--32--2 ReLU perceptron with a mirrored decoder. For window $i$ with input $x_i$, reconstruction $\hat x_i$, code $z_i$, PHATE reference $y_i$, head angle $\theta_i$ and labeled set $L$,
+\begin{equation}
+\mathcal{L} = \mathrm{MSE}(x,\hat x) + \lambda_g\,\mathrm{MSE}(z,y) + \frac{\lambda_s}{|L|}\sum_{i\in L}\bigl[1-\cos(\theta_i - s\arg z_i - \varphi)\bigr].
+\label{eq:loss}
+\end{equation}
+The geometry term follows GRAE: $y$ is a 2-D PHATE embedding of the 720 training windows (5 neighbors, decay 40, diffusion time $t=\rv{phateT}$, SMACOF), centered and divided by one RMS radius, and held fixed. The supervised term reads the code's polar angle; the offset $\varphi$ is learned, the orientation $s=\pm1$ is fixed before training, and the radius stays free. The arms are AE ($\lambda_g{=}0,\lambda_s{=}0$), GRAE ($0.1, 0$), supervised AE ($0, 1$) and hybrid ($0.1, 1$). All arms train full-batch with Adam (learning rate $10^{-3}$) for \rv{steps} steps. No head angle enters the AE or GRAE loss, the PHATE reference, or the choice of $t$ and the step count: $t$ is PHATE's own entropy-based choice on fold~0, and the step count minimizes the AE's validation reconstruction error on fold~1.
+
+\textbf{Readout ladder.} Each frozen code is read by maps of increasing flexibility fitted on the same labeled windows. The rigid readout (R0) fits a circle (Taubin) and a four-harmonic closed curve to the training codes without labels and gives each code its normalized arc length; labels fit only a rotation and a reflection. The monotone readout (R1) adds a monotone piecewise-linear circle map with six knots. The $k$-nearest-neighbor readout (R2) takes the circular mean angle of the $k=\min(10,\lceil n_L/12\rceil)$ nearest training codes. A ridge map to $(\cos\theta,\sin\theta)$ is a side reference, and supervised arms are also read by their trained angle head. Passing R2 means information, R1 adds topology, R0 adds metric. Baselines: PCA-2 and PHATE-2 codes (a held-out window takes the mean code of its 5 nearest training windows) on the same ladder; a 31-D ridge decoder; an independent-Poisson Bayesian decoder with Fourier tuning curves fitted on the labeled windows; chance; and GRAE's kNN readout fitted to labels shifted by 60\,s. For GRAE at natural occupancy we read three gaps: information $G_I=$ GRAE(R2) $-$ supervised AE(R2), ordering $G_O=$ GRAE(R1) $-$ GRAE(R2), and metric $G_M=$ GRAE(R0) $-$ GRAE(R1). A gap is \emph{closed} if its interval lies below $+5$\textdegree, \emph{open} if above, else \emph{unresolved}.
+
+\textbf{Audit, surrogate and nuisance.} Without any network (H1), we estimate the HD share of spike-count variance above the Poisson floor, and count loops with persistent homology (PCA to 6 dimensions, a density filter that drops 20\% of windows, 1{,}000 maxmin landmarks, Ripser \citep{bauer2021,tralie2018}) against a null that shifts each unit's spikes by an independent lag (\rv{nShuffles} shuffles) \citep{gardner2022}. For H5, a rotation-symmetrized surrogate aligns every training tuning curve at 0\textdegree, averages them into one shape, places it at 31 evenly spaced directions and draws Poisson spikes along the real head angle; $\gamma$ is the slope of log arc-length share on log occupancy across 30\textdegree{} sectors. For H4 we append real spikes to the 31 ADn units: the 18 untuned units; a \emph{decoy ring} of $k\in\{16,24,31\}$ ADn copies shifted by one common 60\,s lag inside each block; and a \emph{scrambled decoy} of 31 copies with independent lags, keeping the added variance but not the shared ring. The supervised benefit is $B=$ GRAE(R2) $-$ hybrid(R2).
+
+\textbf{Statistics.} The only error measure is the sector-balanced circular mean absolute error (twelve 30\textdegree{} sectors; chance 90\textdegree). Per-window errors are averaged over seeds, and intervals come from a paired block bootstrap (20\,s blocks, \rv{nBoot} resamples). Contrasts C1--C4 are tested one-sided against the 5\textdegree{} margin with Holm adjustment; fold spread is reported, and a contrast whose folds fall on both sides of the margin is marked unstable.
+
+\begin{figure}[t]
+  \centering
+  % The architecture is common to all runs.
+  \includegraphics[width=.9\linewidth,height=.4\textheight,keepaspectratio]{../figures/fig1_schematic.pdf}
+  \caption{One autoencoder family, four losses. All arms reconstruct the counts; $\lambda_g$ pulls the code toward a fixed PHATE reference and $\lambda_s$ fits tracked angles on the labeled windows. Each frozen code is scored by the same readouts on held-out time blocks.}
+  \label{fig:model}
+\end{figure}
+
+\section{Empirical / Theoretical Results}
+The session holds an HD population, an untuned population and tracked head angle; held-out blocks, three coverage designs and nuisance doses test generalization. With the configuration frozen beforehand, the fold-1 C1 half-width was \rv{marginHW}\textdegree, below the 2.5\textdegree{} the margin needs.
+
+
+\resulttablepair{report_table1}{H1 audit of the 31 ADn units at 200\,ms, without any network: fold means (range); loop ratios on the whole session against \rv{nShuffles} unit-shift shuffles. MAE in degrees.}{tab:audit}
+  {report_table2}{Held-out MAE (degrees) by code and readout: natural occupancy, 720 labels, 5 folds $\times$ 4 seeds. Head: supervised arms' angle head, or a 31-D decoder. Recon.: held-out MSE.}{tab:readouts}
+
+\textbf{The population is mostly head direction, and one loop dominates after density filtering (H1, Table~\ref{tab:audit}).} Head direction explains \rv{hdShare}\% of the spike-count variance above the Poisson floor and \rv{sqrtShare}\% of the square-root-count variance the models receive. With the density filter the longest loop lives \rv{loopF} times as long as the second (null maximum \rv{loopFnull}, $p=\rv{loopFp}$); without it no loop stands out at 200\,ms (\rv{loopU} against \rv{loopUnull}), though one does at 400\,ms and 1\,s (Table~\ref{tab:binwidth}). The label-free circular coordinate \citep{desilva2011} winds once but is far from metric (rigid \rv{dreiRigid}\textdegree, monotone \rv{dreiMono}\textdegree), and worse than the exploratory 41.9\textdegree, a discrepancy we report.
+
+\resulttable{report_contrasts}{Decision rule and planned contrasts (degrees): 95\% paired block-bootstrap intervals (20\,s blocks), range over test folds, one-sided $p$ against the 5\textdegree{} margin, Holm-adjusted over C1--C4.}{tab:contrasts}
+
+\textbf{Decision rule: right topology, wrong metric (H2, Tables~\ref{tab:readouts}--\ref{tab:contrasts}, Fig.~\ref{fig:codes}).} GRAE's code carries as much HD information as the supervised AE's ($G_I=\rv{GI}$\textdegree{} [\rv{GIlo}, \rv{GIhi}]; C1 supported), is an ordered ring ($G_O=\rv{GO}$\textdegree{} [\rv{GOlo}, \rv{GOhi}]), and is not metric ($G_M=\rv{GM}$\textdegree{} [\rv{GMlo}, \rv{GMhi}]; C2 supported, Holm $p=\rv{CtwoHolm}$). The registered reading, that labels are needed only for calibration, has three qualifications. (i) $G_M$ is open when pooled but ranges from \rv{GMfoldMin}\textdegree{} to \rv{GMfoldMax}\textdegree{} across folds, two of five below the margin; the block bootstrap conditions on the fitted models and so understates training variability. (ii) The ordering comes from the PHATE reference: PHATE-2 alone scores like GRAE; every GRAE code winds once around the HD circle, against \rv{windAE}\% of plain AE codes; the AE carries the information ($G_I=\rv{aeGI}$\textdegree) but not the order ($G_O=\rv{aeGO}$\textdegree); and on fold~1 $G_O$ opens when $\lambda_g$ drops to 0.01 or the inputs are z-scored (Table~\ref{tab:sensitivity}). (iii) Because the AE also closes $G_I$, information sufficiency is a property of the recording, not of the geometry term.
+
+\resultfigure[.86\linewidth]{report_fig2_codes}{Held-out codes at natural occupancy (fold and seed as in Appendix Fig.~\ref{fig:codesfull}), coloured by head direction.}{fig:codes}
+
+\textbf{Where the metric distortion comes from (H5).} On the symmetrized surrogate GRAE's metric gap falls to \rv{surGM}\textdegree{} [\rv{surGMlo}, \rv{surGMhi}], and arc length depends only weakly on sampling density ($\gamma=\rv{gamma}$ [\rv{gammaLo}, \rv{gammaHi}]: inside the registered $\pm0.25$, yet excluding 0) but, as predicted, follows the Fisher speed of the fitted tuning curves (Spearman $\rho=\rv{fisherRho}$, range \rv{fisherRhoMin}--\rv{fisherRhoMax} over \rv{fisherFits} fits). A post-hoc control that keeps each unit's own tuning but, like the surrogate, draws Poisson noise widens the gap ($G_M=\rv{xGM}$\textdegree{} [\rv{xGMlo}, \rv{xGMhi}]): the distortion follows the asymmetric tuning, not the recorded variability. Under 13:1 coverage the Bayesian decoder loses only \rv{bayesScarce}\textdegree{} in the scarce quadrant, the AE \rv{aeScarceKnn}\textdegree{} even under kNN, falsifying the prediction that rare-direction errors are a readout effect.
+
+\resultfigure[.84\linewidth]{report_fig3_budget_titration}{(a) Sector-balanced circular MAE (degrees) by number of labels, with 95\% intervals. (b) Supervised benefit $B$ = GRAE(kNN) $-$ hybrid(kNN) by added variance $\rho$; dashed: 5\textdegree{} margin.}{fig:budget}
+
+\textbf{A dozen labels nearly suffice (H3, Fig.~\ref{fig:budget}a).} With 12 labels the hybrid's angle head errs \rv{hybHeadTwelve}\textdegree{} against \rv{supHeadTwelve}\textdegree{} for the supervised AE: C3 $=\rv{Cthree}$\textdegree{} [\rv{CthreeLo}, \rv{CthreeHi}], above 5\textdegree{} in estimate but unresolved (Holm $p=\rv{CthreeHolm}$); from 48 labels on the two agree within the margin. The difference is largest in sectors that hold no label, where the hybrid errs \rv{hybUnlabTwelve}\textdegree{} against \rv{supUnlabTwelve}\textdegree{} (Bayesian decoder: \rv{bayesUnlabTwelve}\textdegree). GRAE's rigid readout fits only a rotation and a reflection, so 12 labels serve it as well as 720 (\rv{graeRigidTwelve}\textdegree{} against \rv{graeRigidFull}\textdegree), whereas the Bayesian decoder errs \rv{bayesTwelve}\textdegree{} overall.
+
+\textbf{Structured nuisance breaks intrinsic geometry (H4, Fig.~\ref{fig:budget}b).} Appending the 18 untuned thalamic units leaves the supervised benefit near zero ($B=\rv{Buntuned}$\textdegree), and still changes it by only \rv{zUntunedDB}\textdegree{} under z-scoring, where they carry \rv{zUntunedShare}\% of the variance. A decoy ring of real spikes raises it steeply, to \rv{BdecoySixteen}\textdegree{} at $k=16$, \rv{BdecoyTwentyFour}\textdegree{} at 24 and \rv{BdecoyThirtyOne}\textdegree{} at 31 units, where \rv{followThirtyOne}\% of GRAE codes follow the decoy; the scrambled decoy of equal variance gives \rv{Bscrambled}\textdegree, so C4 $=\rv{Cfour}$\textdegree{} [\rv{CfourLo}, \rv{CfourHi}] is supported. The predicted break-point between 16 and 24 units is falsified: $B$ already exceeds the margin at 16, and the scrambled control itself sits just above it ([\rv{BscrambledLo}, \rv{BscrambledHi}]).
+
+\section{Conclusions / Future Work}
+\textbf{Findings.} On this session, label-free geometry matches the HD circle in information and topology but, pooled over folds, not in metric. Labels are therefore needed mainly to calibrate the code, and about a dozen go a long way, unless a structured competing signal is present, in which case they become necessary. The PHATE term contributes the ordering; the metric distortion follows the recorded tuning's broken rotational symmetry far more than sampling density.
+
+\textbf{Limitations and what failed.} One session of one animal. The metric gap is fold-unstable, and the ordering result holds only for the square-root preprocessing and $\lambda_g\ge0.1$. The 60\,s decoy lag decorrelates head angle over the session ($|r|=\rv{lagRsession}$) but not inside every fold (up to \rv{lagRfoldMax}), which can only shrink C4. Three predictions failed: the nuisance break-point, the AE's rare-direction penalty under kNN, and $\gamma$'s interval excluding 0. Some Poisson tuning fits did not converge at 12 labels. The file holds no position or running speed, so place and speed confounds remain untested.
+
+\textbf{Next steps.} Apply the wake-trained encoders to REM sleep, where no head angle exists; replicate on a second DANDI 000056 session; test the density-normalized and held-out-neuron alternatives.
+
+\subsection{Alternative methods considered}
+\textbf{Topological losses.} A degree-1 persistence term would constrain the loop directly, but the topological autoencoder matches only 0-dimensional pairs \citep{moor2020} and degree-1 gradients are costly and unstable at this scale, so persistent homology stays a diagnostic.
+\textbf{Density-normalized references.} A diffusion map with anisotropic normalization $\alpha=1$ \citep{coifman2006} removes sampling density from the reference; since $\gamma$'s interval excludes 0, it is the registered next reference.
+\textbf{Contrastive and circular-latent models.} CEBRA \citep{schneider2023} and the manifold GPLVM \citep{jensen2020} change the model family or fix the topology in advance, so they cannot isolate what labels add to one architecture.
+\textbf{Held-out-neuron likelihood.} Scoring a model by the Poisson likelihood of a held-out unit given its latent angle would not reward fitting the noisy tracked angle \citep{chaudhuri2019}, but needs every model retrained with input dropout.
+
+\label{endofmain}% page marker for the 5-page check
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\appendix
+\section{Supplementary tables}
+\resultfigure{fig2_codes}{Held-out codes for every model and coverage, with GRAE on the symmetrized surrogate as the last row.}{fig:codesfull}
+\resultfigure{fig4_titration}{Supervised benefit against dose, with persistence diagrams of the population cloud at three doses.}{fig:titrationfull}
+\resulttable{report_appendix_coverage}{Error by model and readout under sector-balanced and 13:1 coverage (H5), with the scarce-quadrant penalty, the occupancy exponent $\gamma$, and GRAE's metric gap on the rotation-symmetrized surrogate.}{tab:coverage}
+\resulttable{report_appendix_budget}{Error (degrees) against the number of labeled windows (H3), natural occupancy.}{tab:budgetapp}
+\resulttable{report_appendix_titration}{Supervised benefit $B$ (degrees) by nuisance operation and dose (H4).}{tab:titrationapp}
+\resulttable{report_appendix_sensitivity}{Sensitivity on fold 1 at natural occupancy: z-scored inputs and the $\lambda_g$, $\lambda_s$ grids, each as a paired difference to the registered setting.}{tab:sensitivity}
+\resulttable{report_appendix_binwidth}{HD variance share and loop ratios at each bin width.}{tab:binwidth}
+\end{document}

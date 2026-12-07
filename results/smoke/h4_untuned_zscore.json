@@ -1,0 +1,278 @@
+{
+  "coverage": "natural",
+  "preprocess": {
+    "mode": "zscore",
+    "zscore_var_floor": 0.01
+  },
+  "stats": {
+    "margin_deg": 5.0,
+    "block_s": 20.0,
+    "n_boot": 200,
+    "ci": 0.95
+  },
+  "benefit_deg": "GRAE minus hybrid sector-balanced circular kNN MAE",
+  "delta_deg": "Untuned benefit minus baseline benefit",
+  "training_draws": {
+    "zscore": "S1 natural draws on the guarded folds, paired across doses.",
+    "sqrt_center": "Archived H4 draws restricted to eligible shifted sources."
+  },
+  "registered_sources": [
+    "h4_titration.json",
+    "h4_predictions.npz"
+  ],
+  "results": {
+    "zscore": {
+      "baseline": {
+        "diff": 3.6582218933017905,
+        "lo": 2.2770072882545707,
+        "hi": 4.799912043723989,
+        "p_above_margin": 0.99,
+        "p_below_margin": 0.01,
+        "n_blocks": 20,
+        "spread": {
+          "by_fold": {
+            "0": 3.6582218933017945
+          },
+          "by_seed": {
+            "0": 3.6582218933017945
+          },
+          "fold_range": [
+            3.6582218933017945,
+            3.6582218933017945
+          ],
+          "margins": [
+            5.0
+          ],
+          "unstable": false
+        }
+      },
+      "untuned": {
+        "diff": 2.1943910333851693,
+        "lo": 1.133993774190687,
+        "hi": 3.4865997319448216,
+        "p_above_margin": 1.0,
+        "p_below_margin": 0.0,
+        "n_blocks": 20,
+        "spread": {
+          "by_fold": {
+            "0": 2.194391033385168
+          },
+          "by_seed": {
+            "0": 2.194391033385168
+          },
+          "fold_range": [
+            2.194391033385168,
+            2.194391033385168
+          ],
+          "margins": [
+            5.0
+          ],
+          "unstable": false
+        }
+      },
+      "delta": {
+        "diff": -1.4638308599166205,
+        "lo": -2.087639189895206,
+        "hi": -0.12912669279945616,
+        "p_above_margin": 1.0,
+        "p_below_margin": 0.0,
+        "n_blocks": 20,
+        "spread": {
+          "by_fold": {
+            "0": -1.4638308599166265
+          },
+          "by_seed": {
+            "0": -1.4638308599166265
+          },
+          "fold_range": [
+            -1.4638308599166265,
+            -1.4638308599166265
+          ],
+          "margins": [
+            5.0
+          ],
+          "unstable": false
+        }
+      }
+    },
+    "sqrt_center": {
+      "baseline": {
+        "diff": -0.06487229433030821,
+        "lo": -0.31307103080565696,
+        "hi": 0.20025071477005832,
+        "spread": {
+          "by_fold": {
+            "0": -0.06487229433031061
+          },
+          "by_seed": {
+            "0": -0.06487229433031061
+          },
+          "fold_range": [
+            -0.06487229433031061,
+            -0.06487229433031061
+          ],
+          "margins": [
+            5.0
+          ],
+          "unstable": false
+        }
+      },
+      "untuned": {
+        "diff": -0.14752778208316397,
+        "lo": -0.5360949065603863,
+        "hi": 0.2911348126006265,
+        "spread": {
+          "by_fold": {
+            "0": -0.14752778208316286
+          },
+          "by_seed": {
+            "0": -0.14752778208316286
+          },
+          "fold_range": [
+            -0.14752778208316286,
+            -0.14752778208316286
+          ],
+          "margins": [
+            5.0
+          ],
+          "unstable": false
+        }
+      },
+      "delta": {
+        "diff": -0.08265548775285571,
+        "lo": -0.4290438959404868,
+        "hi": 0.4272800403313933,
+        "p_above_margin": 1.0,
+        "p_below_margin": 0.0,
+        "n_blocks": 20,
+        "spread": {
+          "by_fold": {
+            "0": -0.08265548775285225
+          },
+          "by_seed": {
+            "0": -0.08265548775285225
+          },
+          "fold_range": [
+            -0.08265548775285225,
+            -0.08265548775285225
+          ],
+          "margins": [
+            5.0
+          ],
+          "unstable": false
+        }
+      }
+    }
+  },
+  "untuned_session_variance_share": {
+    "zscore": 0.35850007834076175,
+    "sqrt_center": 0.17569924612946167
+  },
+  "variance_scope": "Share of total variance across all tracked wake windows, averaged over draws.",
+  "zscore_train_variance_share": 0.36997153211162015,
+  "zscore_variance_by_draw": [
+    {
+      "fold": 0,
+      "seed": 4840,
+      "session_share": 0.35850007834076175,
+      "train_share": 0.36997153211162015
+    }
+  ],
+  "elapsed_s": 3.875568749848753,
+  "provenance": {
+    "config_path": "configs/frozen.yaml",
+    "smoke": true,
+    "nwb_sha256": "1a919a033305b8f58b5c3e217577256183b14ed5b436d9c70989dee6dafe0f35",
+    "seeds": {
+      "0": [
+        4840
+      ]
+    },
+    "fits": [
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "phate",
+        "seconds": 1.3900108330417424,
+        "operation": "baseline",
+        "n_train": 720,
+        "n_units": 31
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "grae",
+        "seconds": 0.8899013749323785,
+        "steps": 300,
+        "n_labels": 0,
+        "operation": "baseline",
+        "n_train": 720,
+        "n_units": 31
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "hybrid",
+        "seconds": 0.2931089580524713,
+        "steps": 300,
+        "n_labels": 720,
+        "operation": "baseline",
+        "n_train": 720,
+        "n_units": 31
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "phate",
+        "seconds": 0.3453153751324862,
+        "operation": "untuned",
+        "n_train": 720,
+        "n_units": 49
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "grae",
+        "seconds": 0.34922412503510714,
+        "steps": 300,
+        "n_labels": 0,
+        "operation": "untuned",
+        "n_train": 720,
+        "n_units": 49
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "hybrid",
+        "seconds": 0.40151450014673173,
+        "steps": 300,
+        "n_labels": 720,
+        "operation": "untuned",
+        "n_train": 720,
+        "n_units": 49
+      }
+    ],
+    "versions": {
+      "python": "3.12.7",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "h5py": "3.16.0",
+      "torch": "2.15.0",
+      "phate": "2.0.0",
+      "graphtools": "2.1.0",
+      "ripser": "0.6.15",
+      "dreimac": "0.3.0",
+      "statsmodels": "0.15.0",
+      "PyYAML": "6.0.4"
+    }
+  }
+}

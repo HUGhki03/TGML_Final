@@ -1,0 +1,17 @@
+# Pinned top-level dependencies (Python 3.12). Full lock: requirements-lock.txt
+# Install: python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pip install -e .
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+pandas==3.1.2
+matplotlib==3.11.2
+h5py==3.16.0
+torch==2.15.0
+phate==2.0.0
+graphtools==2.1.0
+ripser==0.6.15
+dreimac==0.3.0
+pytest==9.2.0
+statsmodels==0.15.0
+pyyaml==6.0.4
+python-pptx==1.0.2

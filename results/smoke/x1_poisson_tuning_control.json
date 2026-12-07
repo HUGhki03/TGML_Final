@@ -1,0 +1,311 @@
+{
+  "status": "exploratory, post hoc (added 2026-12-07 after the stats review)",
+  "coverage": "natural",
+  "error_unit": "degrees",
+  "tuning": "Per-unit H5 occupancy means in 72 angular bins on all guarded training windows, periodically interpolated at each observed angle",
+  "reference_sources": {
+    "G_M": "h5_symmetry.json (natural coverage, real and surrogate)",
+    "G_O_and_paired_windows": "h2_predictions.npz",
+    "sha256": {
+      "h5_symmetry.json": "f432424dab81291cb7162f46721c1cfe802f11a1a2f286b4b201a721510c0335",
+      "h2_predictions.npz": "54a6b0a61f4ba4b5098a8de81d29ee38a6d9803d3d751b44d35843bada9dede0"
+    }
+  },
+  "phate_settings": {
+    "n_components": 2,
+    "knn": 5,
+    "decay": 40,
+    "t": 20,
+    "mds_solver": "smacof"
+  },
+  "training_steps": 300,
+  "ci": 0.95,
+  "block_s": 20.0,
+  "n_boot": 200,
+  "n_test_windows": 1840,
+  "sb_mae_deg": {
+    "ae": {
+      "recorded": {
+        "rigid": 28.635992927592003,
+        "monotone": 23.15044610255468,
+        "knn": 13.195535295341047,
+        "affine": 24.450990898698617
+      },
+      "asymmetric_poisson": {
+        "rigid": 27.564400938804862,
+        "monotone": 19.628420355808995,
+        "knn": 7.955751715566923,
+        "affine": 23.544462115029162
+      },
+      "symmetrized": {
+        "rigid": 7.703820751656757,
+        "monotone": 6.21095409961951,
+        "knn": 6.248101094215432,
+        "affine": 6.326618747144038
+      }
+    },
+    "grae": {
+      "recorded": {
+        "rigid": 17.787333548175344,
+        "monotone": 11.92911622254204,
+        "knn": 11.96197053386235,
+        "affine": 13.774847674847775
+      },
+      "asymmetric_poisson": {
+        "rigid": 15.366594294733957,
+        "monotone": 6.654175032630593,
+        "knn": 6.272088229616262,
+        "affine": 9.785982016580407
+      },
+      "symmetrized": {
+        "rigid": 6.018870692951579,
+        "monotone": 6.0180709353752135,
+        "knn": 6.257067199326586,
+        "affine": 6.018017801355666
+      }
+    }
+  },
+  "grae_gaps_deg": {
+    "recorded": {
+      "G_O": {
+        "diff": -0.03285431132031399,
+        "lo": -0.4294339344467632,
+        "hi": 0.38591168847137564,
+        "p_above_margin": 1.0,
+        "p_below_margin": 0.0,
+        "n_blocks": 20,
+        "classification": "closed",
+        "by_fold": {
+          "0": -0.03285431132031036
+        },
+        "by_seed": {
+          "0": -0.03285431132031036
+        },
+        "fold_range": [
+          -0.03285431132031036,
+          -0.03285431132031036
+        ],
+        "margins": [
+          -5.0,
+          5.0
+        ],
+        "unstable": false
+      },
+      "G_M": {
+        "diff": 5.858217325633308,
+        "lo": 3.8134749520423807,
+        "hi": 7.4471352457448905,
+        "p_above_margin": 0.255,
+        "p_below_margin": 0.745,
+        "n_blocks": 20,
+        "classification": "unresolved",
+        "by_fold": {
+          "0": 5.858217325633303
+        },
+        "by_seed": {
+          "0": 5.858217325633303
+        },
+        "fold_range": [
+          5.858217325633303,
+          5.858217325633303
+        ],
+        "margins": [
+          -5.0,
+          5.0
+        ],
+        "unstable": false
+      }
+    },
+    "asymmetric_poisson": {
+      "G_O": {
+        "diff": 0.38208680301433057,
+        "lo": 0.14814721411999304,
+        "hi": 0.6543356132356954,
+        "p_above_margin": 1.0,
+        "p_below_margin": 0.0,
+        "n_blocks": 20,
+        "classification": "closed",
+        "by_fold": {
+          "0": 0.38208680301433073
+        },
+        "by_seed": {
+          "0": 0.38208680301433073
+        },
+        "fold_range": [
+          0.38208680301433073,
+          0.38208680301433073
+        ],
+        "margins": [
+          -5.0,
+          5.0
+        ],
+        "unstable": false
+      },
+      "G_M": {
+        "diff": 8.712419262103362,
+        "lo": 8.114581981174073,
+        "hi": 9.079020124350345,
+        "p_above_margin": 0.0,
+        "p_below_margin": 1.0,
+        "n_blocks": 20,
+        "classification": "open",
+        "by_fold": {
+          "0": 8.712419262103364
+        },
+        "by_seed": {
+          "0": 8.712419262103364
+        },
+        "fold_range": [
+          8.712419262103364,
+          8.712419262103364
+        ],
+        "margins": [
+          -5.0,
+          5.0
+        ],
+        "unstable": false
+      }
+    },
+    "symmetrized": {
+      "G_O": {
+        "diff": -0.2389962639513721,
+        "lo": -0.4214695848623118,
+        "hi": -0.11400850366315883,
+        "p_above_margin": 1.0,
+        "p_below_margin": 0.0,
+        "n_blocks": 20,
+        "classification": "closed",
+        "by_fold": {
+          "0": -0.23899626395137208
+        },
+        "by_seed": {
+          "0": -0.23899626395137208
+        },
+        "fold_range": [
+          -0.23899626395137208,
+          -0.23899626395137208
+        ],
+        "margins": [
+          -5.0,
+          5.0
+        ],
+        "unstable": false
+      },
+      "G_M": {
+        "diff": 0.0007997575763652611,
+        "lo": -0.048135515689714886,
+        "hi": 0.039015905631206715,
+        "p_above_margin": 1.0,
+        "p_below_margin": 0.0,
+        "n_blocks": 20,
+        "classification": "closed",
+        "by_fold": {
+          "0": 0.000799757576365856
+        },
+        "by_seed": {
+          "0": 0.000799757576365856
+        },
+        "fold_range": [
+          0.000799757576365856,
+          0.000799757576365856
+        ],
+        "margins": [
+          -5.0,
+          5.0
+        ],
+        "unstable": false
+      }
+    }
+  },
+  "paired_G_M_differences_deg": {
+    "recorded_minus_asymmetric_poisson": {
+      "diff": -2.854201936470055,
+      "lo": -5.014670914718328,
+      "hi": -0.9732481315957737,
+      "n_blocks": 20,
+      "by_fold": {
+        "0": -2.8542019364700564
+      },
+      "by_seed_index": {
+        "0": -2.8542019364700564
+      },
+      "fold_range": [
+        -2.8542019364700564,
+        -2.8542019364700564
+      ]
+    },
+    "asymmetric_poisson_minus_symmetrized": {
+      "diff": 8.711619504526999,
+      "lo": 8.096855611233433,
+      "hi": 9.098411239187957,
+      "n_blocks": 20,
+      "by_fold": {
+        "0": 8.711619504526997
+      },
+      "by_seed_index": {
+        "0": 8.711619504526997
+      },
+      "fold_range": [
+        8.711619504526997,
+        8.711619504526997
+      ]
+    }
+  },
+  "runtime_seconds": 2.2881932919844985,
+  "provenance": {
+    "config_path": "configs/frozen.yaml",
+    "smoke": true,
+    "nwb_sha256": "1a919a033305b8f58b5c3e217577256183b14ed5b436d9c70989dee6dafe0f35",
+    "seeds": {
+      "0": [
+        4840
+      ]
+    },
+    "fits": [
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "phate",
+        "seconds": 0.9481200419832021,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "ae",
+        "seconds": 0.8683162918314338,
+        "steps": 300,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "grae",
+        "seconds": 0.23549762507900596,
+        "steps": 300,
+        "n_labels": 0,
+        "population": "surrogate"
+      }
+    ],
+    "versions": {
+      "python": "3.12.7",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "h5py": "3.16.0",
+      "torch": "2.15.0",
+      "phate": "2.0.0",
+      "graphtools": "2.1.0",
+      "ripser": "0.6.15",
+      "dreimac": "0.3.0",
+      "statsmodels": "0.15.0",
+      "PyYAML": "6.0.4"
+    }
+  }
+}

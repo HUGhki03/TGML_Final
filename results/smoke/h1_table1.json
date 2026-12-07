@@ -1,0 +1,191 @@
+{
+  "rows": [
+    {
+      "bin_s": 0.2,
+      "fold": 0,
+      "n_train": 720,
+      "n_test": 1840,
+      "supra_poisson_share_frac": 0.7938390539940823,
+      "supra_poisson_denominator": 174.12315187854443,
+      "denominator_nonpositive": false,
+      "share_above_one": false,
+      "supra_poisson_ci_low_frac": 0.7439360969003317,
+      "supra_poisson_ci_high_frac": 0.8309856408713701,
+      "bootstrap_blocks": 20,
+      "bootstrap_denominator_nonpositive": 0,
+      "bootstrap_above_one": 0,
+      "bootstrap_valid": 200,
+      "sqrt_total_share_frac": 0.6370331378385719,
+      "equal_weight_r2": 0.3461992567940396,
+      "poisson_surrogate_equal_weight_r2": 0.4328435549506036,
+      "bayesian_mae_deg": 10.827901861127259,
+      "dreimac_rigid_mae_deg": 63.223528296563025,
+      "dreimac_monotone_mae_deg": 25.45207924776052,
+      "dreimac_radial_cv": 1.2109883128611812e-16,
+      "seed_min_supra_poisson_share_frac": 0.7938390539940823,
+      "seed_max_supra_poisson_share_frac": 0.7938390539940823,
+      "seed_min_sqrt_total_share_frac": 0.6370331378385719,
+      "seed_max_sqrt_total_share_frac": 0.6370331378385719,
+      "seed_min_equal_weight_r2": 0.3461992567940396,
+      "seed_max_equal_weight_r2": 0.3461992567940396,
+      "seed_min_poisson_surrogate_equal_weight_r2": 0.4328435549506036,
+      "seed_max_poisson_surrogate_equal_weight_r2": 0.4328435549506036,
+      "seed_min_bayesian_mae_deg": 10.827901861127259,
+      "seed_max_bayesian_mae_deg": 10.827901861127259,
+      "seed_min_dreimac_rigid_mae_deg": 63.223528296563025,
+      "seed_max_dreimac_rigid_mae_deg": 63.223528296563025,
+      "seed_min_dreimac_monotone_mae_deg": 25.45207924776052,
+      "seed_max_dreimac_monotone_mae_deg": 25.45207924776052,
+      "seed_min_dreimac_radial_cv": 1.2109883128611812e-16,
+      "seed_max_dreimac_radial_cv": 1.2109883128611812e-16,
+      "coordinate_train_pool": 4367,
+      "coordinate_n_test": 1510,
+      "coordinate_n_train": 720,
+      "winding_number": 1,
+      "winding_ambiguous": false,
+      "readout_status": "ok",
+      "wake_grid_windows": 9794,
+      "tracking_valid_windows": 9176,
+      "density_retained": 7341,
+      "loop_ratio_filtered": 5.257785743652027,
+      "null_max_filtered": 1.5455262716604072,
+      "p_filtered": 0.09090909090909091,
+      "null_undefined_filtered": 0,
+      "loop_ratio_unfiltered": 1.439223145524,
+      "null_max_unfiltered": 1.1536221345233766,
+      "p_unfiltered": 0.09090909090909091,
+      "null_undefined_unfiltered": 0,
+      "coordinate_status": "ok",
+      "coordinate_uncovered": 0,
+      "cover_radius": 1.7364136576652527
+    }
+  ],
+  "per_seed": [
+    {
+      "bin_s": 0.2,
+      "fold": 0,
+      "seed": 4840,
+      "sqrt_total_share_frac": 0.6370331378385719,
+      "equal_weight_r2": 0.3461992567940396,
+      "poisson_surrogate_equal_weight_r2": 0.4328435549506036,
+      "bayesian_mae_deg": 10.827901861127259,
+      "dreimac_rigid_mae_deg": 63.223528296563025,
+      "dreimac_monotone_mae_deg": 25.45207924776052,
+      "dreimac_radial_cv": 1.2109883128611812e-16,
+      "supra_poisson_share_frac": 0.7938390539940823,
+      "share_above_one": false,
+      "denominator_nonpositive": false
+    }
+  ],
+  "timings": [
+    {
+      "step": "setup",
+      "seconds": 0.17555716703645885
+    },
+    {
+      "step": "windowing",
+      "seconds": 0.1303509168792516,
+      "bin_s": 0.2
+    },
+    {
+      "step": "loop_filtered",
+      "seconds": 0.10676275007426739,
+      "bin_s": 0.2
+    },
+    {
+      "step": "null_filtered",
+      "seconds": 1.3123529171571136,
+      "bin_s": 0.2
+    },
+    {
+      "step": "loop_unfiltered",
+      "seconds": 0.04942433396354318,
+      "bin_s": 0.2
+    },
+    {
+      "step": "null_unfiltered",
+      "seconds": 0.5832723330240697,
+      "bin_s": 0.2
+    },
+    {
+      "step": "dreimac",
+      "seconds": 0.6269894170109183,
+      "bin_s": 0.2
+    },
+    {
+      "step": "variance_tuning",
+      "seconds": 1.8331541251391172,
+      "bin_s": 0.2,
+      "fold": 0,
+      "seed": 4840
+    },
+    {
+      "step": "poisson_surrogate",
+      "seconds": 0.011150249978527427,
+      "bin_s": 0.2,
+      "fold": 0,
+      "seed": 4840
+    },
+    {
+      "step": "bayesian_decoder",
+      "seconds": 1.883447292027995,
+      "bin_s": 0.2,
+      "fold": 0,
+      "seed": 4840
+    },
+    {
+      "step": "coordinate_readouts",
+      "seconds": 0.00477941706776619,
+      "bin_s": 0.2,
+      "fold": 0,
+      "seed": 4840
+    },
+    {
+      "step": "block_bootstrap",
+      "seconds": 0.0009630420245230198,
+      "bin_s": 0.2,
+      "fold": 0
+    }
+  ],
+  "n_shuffles": 10,
+  "n_landmarks": 300,
+  "topology_seed": 4840,
+  "n_boot": 200,
+  "ci": 0.95,
+  "block_s": 20.0,
+  "bootstrap_seed_rule": "first registered seed of each fold",
+  "interval": "Percentiles of valid block draws when the observed share is defined.",
+  "window_samples": {
+    "tuning_and_bayesian": "Variance shares, confidence limits, R\u00b2 and Bayesian MAE use n_train natural training windows and n_test windows from the full test block.",
+    "topology": "Independent unit shifts use wake_grid_windows. Observed and null clouds use tracking_valid_windows before density filtering. density_retained is the number of observed filtered windows.",
+    "dreimac": "Rigid and monotone MAE and radial CV use coordinate_n_train and coordinate_n_test covered density-filtered windows. Winding uses coordinate_n_test only."
+  },
+  "coordinate_scope": "Transductive wake cloud. Calibration uses a natural sample of covered training windows. Winding and errors use covered test windows.",
+  "provenance": {
+    "config_path": "configs/frozen.yaml",
+    "smoke": true,
+    "nwb_sha256": "1a919a033305b8f58b5c3e217577256183b14ed5b436d9c70989dee6dafe0f35",
+    "seeds": {
+      "0": [
+        4840
+      ]
+    },
+    "fits": [],
+    "versions": {
+      "python": "3.12.7",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "h5py": "3.16.0",
+      "torch": "2.15.0",
+      "phate": "2.0.0",
+      "graphtools": "2.1.0",
+      "ripser": "0.6.15",
+      "dreimac": "0.3.0",
+      "statsmodels": "0.15.0",
+      "PyYAML": "6.0.4"
+    }
+  }
+}

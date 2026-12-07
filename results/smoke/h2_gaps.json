@@ -1,0 +1,697 @@
+{
+  "grae": {
+    "G_I": {
+      "diff": 0.6352843500226654,
+      "lo": 0.07884768331487867,
+      "hi": 0.9113350455999901,
+      "p_above_margin": 1.0,
+      "p_below_margin": 0.0,
+      "n_blocks": 20,
+      "classification": "closed",
+      "by_fold": {
+        "0": 0.6352843500226655
+      },
+      "by_seed": {
+        "0": 0.6352843500226655
+      },
+      "fold_range": [
+        0.6352843500226655,
+        0.6352843500226655
+      ],
+      "margins": [
+        -5.0,
+        5.0
+      ],
+      "unstable": false,
+      "minuend": [
+        "grae",
+        "knn"
+      ],
+      "subtrahend": [
+        "sup",
+        "knn"
+      ],
+      "by_seed_index": {
+        "0": 0.6352843500226655
+      },
+      "unstable_across_folds": false
+    },
+    "G_O": {
+      "diff": -0.03285431132031399,
+      "lo": -0.4294339344467632,
+      "hi": 0.38591168847137564,
+      "p_above_margin": 1.0,
+      "p_below_margin": 0.0,
+      "n_blocks": 20,
+      "classification": "closed",
+      "by_fold": {
+        "0": -0.03285431132031036
+      },
+      "by_seed": {
+        "0": -0.03285431132031036
+      },
+      "fold_range": [
+        -0.03285431132031036,
+        -0.03285431132031036
+      ],
+      "margins": [
+        -5.0,
+        5.0
+      ],
+      "unstable": false,
+      "minuend": [
+        "grae",
+        "monotone"
+      ],
+      "subtrahend": [
+        "grae",
+        "knn"
+      ],
+      "by_seed_index": {
+        "0": -0.03285431132031036
+      },
+      "unstable_across_folds": false
+    },
+    "G_M": {
+      "diff": 5.858217325633308,
+      "lo": 3.8134749520423807,
+      "hi": 7.4471352457448905,
+      "p_above_margin": 0.255,
+      "p_below_margin": 0.745,
+      "n_blocks": 20,
+      "classification": "unresolved",
+      "by_fold": {
+        "0": 5.858217325633303
+      },
+      "by_seed": {
+        "0": 5.858217325633303
+      },
+      "fold_range": [
+        5.858217325633303,
+        5.858217325633303
+      ],
+      "margins": [
+        -5.0,
+        5.0
+      ],
+      "unstable": false,
+      "minuend": [
+        "grae",
+        "rigid"
+      ],
+      "subtrahend": [
+        "grae",
+        "monotone"
+      ],
+      "by_seed_index": {
+        "0": 5.858217325633303
+      },
+      "unstable_across_folds": false
+    },
+    "decision_row": "Unresolved: no sufficiency claim",
+    "decision_row_notes": []
+  },
+  "ae": {
+    "G_I": {
+      "diff": 1.8688491115013577,
+      "lo": 1.1054805725543089,
+      "hi": 2.388853404664276,
+      "p_above_margin": 1.0,
+      "p_below_margin": 0.0,
+      "n_blocks": 20,
+      "classification": "closed",
+      "by_fold": {
+        "0": 1.868849111501362
+      },
+      "by_seed": {
+        "0": 1.868849111501362
+      },
+      "fold_range": [
+        1.868849111501362,
+        1.868849111501362
+      ],
+      "margins": [
+        -5.0,
+        5.0
+      ],
+      "unstable": false,
+      "minuend": [
+        "ae",
+        "knn"
+      ],
+      "subtrahend": [
+        "sup",
+        "knn"
+      ],
+      "by_seed_index": {
+        "0": 1.868849111501362
+      },
+      "unstable_across_folds": false
+    },
+    "G_O": {
+      "diff": 9.954910807213642,
+      "lo": 7.557476012730754,
+      "hi": 12.468831844445667,
+      "p_above_margin": 0.0,
+      "p_below_margin": 1.0,
+      "n_blocks": 20,
+      "classification": "open",
+      "by_fold": {
+        "0": 9.954910807213635
+      },
+      "by_seed": {
+        "0": 9.954910807213635
+      },
+      "fold_range": [
+        9.954910807213635,
+        9.954910807213635
+      ],
+      "margins": [
+        -5.0,
+        5.0
+      ],
+      "unstable": false,
+      "minuend": [
+        "ae",
+        "monotone"
+      ],
+      "subtrahend": [
+        "ae",
+        "knn"
+      ],
+      "by_seed_index": {
+        "0": 9.954910807213635
+      },
+      "unstable_across_folds": false
+    },
+    "G_M": {
+      "diff": 5.485546825037315,
+      "lo": 3.8330379905730823,
+      "hi": 6.841289568775014,
+      "p_above_margin": 0.35,
+      "p_below_margin": 0.65,
+      "n_blocks": 20,
+      "classification": "unresolved",
+      "by_fold": {
+        "0": 5.485546825037321
+      },
+      "by_seed": {
+        "0": 5.485546825037321
+      },
+      "fold_range": [
+        5.485546825037321,
+        5.485546825037321
+      ],
+      "margins": [
+        -5.0,
+        5.0
+      ],
+      "unstable": false,
+      "minuend": [
+        "ae",
+        "rigid"
+      ],
+      "subtrahend": [
+        "ae",
+        "monotone"
+      ],
+      "by_seed_index": {
+        "0": 5.485546825037321
+      },
+      "unstable_across_folds": false
+    },
+    "decision_row": "Unresolved: no sufficiency claim",
+    "decision_row_notes": []
+  },
+  "C1": {
+    "diff": 0.6352843500226654,
+    "lo": 0.07884768331487867,
+    "hi": 0.9113350455999901,
+    "p_raw": 0.0,
+    "minuend": [
+      "grae",
+      "knn"
+    ],
+    "subtrahend": [
+      "sup",
+      "knn"
+    ],
+    "by_fold": {
+      "0": 0.6352843500226655
+    },
+    "by_seed": {
+      "0": 0.6352843500226655
+    },
+    "fold_range": [
+      0.6352843500226655,
+      0.6352843500226655
+    ],
+    "margins": [
+      5.0
+    ],
+    "unstable": false
+  },
+  "C2": {
+    "G_O": {
+      "diff": -0.03285431132031399,
+      "lo": -0.4294339344467632,
+      "hi": 0.38591168847137564,
+      "p_raw": 0.0,
+      "minuend": [
+        "grae",
+        "monotone"
+      ],
+      "subtrahend": [
+        "grae",
+        "knn"
+      ],
+      "by_fold": {
+        "0": -0.03285431132031036
+      },
+      "by_seed": {
+        "0": -0.03285431132031036
+      },
+      "fold_range": [
+        -0.03285431132031036,
+        -0.03285431132031036
+      ],
+      "margins": [
+        5.0
+      ],
+      "unstable": false
+    },
+    "G_M": {
+      "diff": 5.858217325633308,
+      "lo": 3.8134749520423807,
+      "hi": 7.4471352457448905,
+      "p_raw": 0.255,
+      "minuend": [
+        "grae",
+        "rigid"
+      ],
+      "subtrahend": [
+        "grae",
+        "monotone"
+      ],
+      "by_fold": {
+        "0": 5.858217325633303
+      },
+      "by_seed": {
+        "0": 5.858217325633303
+      },
+      "fold_range": [
+        5.858217325633303,
+        5.858217325633303
+      ],
+      "margins": [
+        5.0
+      ],
+      "unstable": false
+    },
+    "p_raw": 0.255,
+    "unstable": false
+  },
+  "provenance": {
+    "config_path": "configs/frozen.yaml",
+    "smoke": true,
+    "nwb_sha256": "1a919a033305b8f58b5c3e217577256183b14ed5b436d9c70989dee6dafe0f35",
+    "seeds": {
+      "0": [
+        4840
+      ]
+    },
+    "fits": [
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "phate",
+        "seconds": 0.8586361249908805,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "ae",
+        "seconds": 0.847062167013064,
+        "steps": 300,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "grae",
+        "seconds": 0.2314823749475181,
+        "steps": 300,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "sup",
+        "seconds": 0.267574958037585,
+        "steps": 300,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "hybrid",
+        "seconds": 0.27209791704081,
+        "steps": 300,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "pca",
+        "seconds": 0.0007329168729484081,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "ridge",
+        "seconds": 0.00038212514482438564,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "bayes",
+        "seconds": 5.193642083788291,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "shifted",
+        "seconds": 0.0011071248445659876,
+        "n_labels": 720,
+        "shift_s": 60.0,
+        "n_gap_targets": 36,
+        "max_extra_s": 2.4000000000000004,
+        "n_wrapped_targets": 117,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "phate",
+        "seconds": 0.07708579185418785,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "ae",
+        "seconds": 0.2587209588382393,
+        "steps": 300,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "natural",
+        "seed": 4840,
+        "model": "grae",
+        "seconds": 0.23551670811139047,
+        "steps": 300,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "balanced",
+        "seed": 4840,
+        "model": "phate",
+        "seconds": 0.08755020797252655,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "balanced",
+        "seed": 4840,
+        "model": "ae",
+        "seconds": 0.2559923748485744,
+        "steps": 300,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "balanced",
+        "seed": 4840,
+        "model": "grae",
+        "seconds": 0.236897167051211,
+        "steps": 300,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "balanced",
+        "seed": 4840,
+        "model": "sup",
+        "seconds": 0.26385954208672047,
+        "steps": 300,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "balanced",
+        "seed": 4840,
+        "model": "hybrid",
+        "seconds": 0.26602833392098546,
+        "steps": 300,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "balanced",
+        "seed": 4840,
+        "model": "pca",
+        "seconds": 0.0007127500139176846,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "balanced",
+        "seed": 4840,
+        "model": "ridge",
+        "seconds": 0.00036566704511642456,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "balanced",
+        "seed": 4840,
+        "model": "bayes",
+        "seconds": 5.279399791965261,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "balanced",
+        "seed": 4840,
+        "model": "shifted",
+        "seconds": 0.0010420831385999918,
+        "n_labels": 720,
+        "shift_s": 60.0,
+        "n_gap_targets": 37,
+        "max_extra_s": 4.4,
+        "n_wrapped_targets": 108,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "balanced",
+        "seed": 4840,
+        "model": "phate",
+        "seconds": 0.07713075005449355,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "balanced",
+        "seed": 4840,
+        "model": "ae",
+        "seconds": 0.2560733340214938,
+        "steps": 300,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "balanced",
+        "seed": 4840,
+        "model": "grae",
+        "seconds": 0.23515933309681714,
+        "steps": 300,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "13to1",
+        "seed": 4840,
+        "model": "phate",
+        "seconds": 0.07895062491297722,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "13to1",
+        "seed": 4840,
+        "model": "ae",
+        "seconds": 0.25853283307515085,
+        "steps": 300,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "13to1",
+        "seed": 4840,
+        "model": "grae",
+        "seconds": 0.2356203340459615,
+        "steps": 300,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "13to1",
+        "seed": 4840,
+        "model": "sup",
+        "seconds": 0.267525166971609,
+        "steps": 300,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "13to1",
+        "seed": 4840,
+        "model": "hybrid",
+        "seconds": 0.2680036248639226,
+        "steps": 300,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "13to1",
+        "seed": 4840,
+        "model": "sup_iw",
+        "seconds": 0.27160370792262256,
+        "steps": 300,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "13to1",
+        "seed": 4840,
+        "model": "pca",
+        "seconds": 0.0006379589904099703,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "13to1",
+        "seed": 4840,
+        "model": "ridge",
+        "seconds": 0.0003782501444220543,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "13to1",
+        "seed": 4840,
+        "model": "bayes",
+        "seconds": 6.7575777501333505,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "13to1",
+        "seed": 4840,
+        "model": "shifted",
+        "seconds": 0.0010140840895473957,
+        "n_labels": 720,
+        "shift_s": 60.0,
+        "n_gap_targets": 37,
+        "max_extra_s": 3.8000000000000003,
+        "n_wrapped_targets": 110,
+        "population": "real"
+      },
+      {
+        "fold": 0,
+        "coverage": "13to1",
+        "seed": 4840,
+        "model": "phate",
+        "seconds": 0.08963066595606506,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "13to1",
+        "seed": 4840,
+        "model": "ae",
+        "seconds": 0.25372416712343693,
+        "steps": 300,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 0,
+        "coverage": "13to1",
+        "seed": 4840,
+        "model": "grae",
+        "seconds": 0.23857191600836813,
+        "steps": 300,
+        "n_labels": 0,
+        "population": "surrogate"
+      }
+    ],
+    "versions": {
+      "python": "3.12.7",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "h5py": "3.16.0",
+      "torch": "2.15.0",
+      "phate": "2.0.0",
+      "graphtools": "2.1.0",
+      "ripser": "0.6.15",
+      "dreimac": "0.3.0",
+      "statsmodels": "0.15.0",
+      "PyYAML": "6.0.4"
+    }
+  }
+}

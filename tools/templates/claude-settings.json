@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/python:*)",
+      "Bash(.venv/bin/pytest:*)",
+      "Bash(./run_all.sh:*)",
+      "Bash(make -C report:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(tools/codex-task.sh:*)",
+      "Bash(./tools/codex-task.sh:*)",
+      "Bash(tools/codex-batch.sh:*)",
+      "Bash(./tools/codex-batch.sh:*)",
+      "Bash(tools/claude-task.sh:*)",
+      "Bash(./tools/claude-task.sh:*)",
+      "Bash(tools/sync-skills.sh:*)",
+      "Bash(./tools/sync-skills.sh:*)",
+      "Bash(tools/board-summary.sh:*)",
+      "Bash(./tools/board-summary.sh:*)"
+    ],
+    "ask": [
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(.venv/bin/pip install:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(./docs/course/**)",
+      "Edit(./feasibility_probe/**)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/tools/board-summary.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+# Data (re-downloadable with scripts/download_data.py)
+data/raw/*
+!data/raw/.gitkeep
+*.nwb
+
+# Large or regenerable outputs (small JSON/CSV summaries are tracked)
+results/**/*.npz
+results/**/*.pt
+results/**/cache/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+
+# Agent run logs (briefs themselves are tracked)
+.agents/handoffs/logs/
+
+# Personal settings and secrets
+.claude/settings.local.json
+.env
+.env.*
+
+# OS
+.DS_Store
+.cache/
+
+# Course material and TA feedback (not ours to publish; kept locally)
+docs/course/

@@ -1,0 +1,143 @@
+# Frozen configuration for the TGML final project.
+#
+# Every hyperparameter, threshold and seed used by src/tgml/ and experiments/
+# lives here. Values mirror docs/proposal.md and
+# .agents/skills/tgml-methods/SKILL.md; change all three together, and only
+# with the human's approval (these are pre-registered).
+#
+# `smoke:` holds overrides for a fast end-to-end run (--smoke). They are
+# deep-merged over the full values by tgml.config.load_config(smoke=True).
+#
+# Four values were not fixed by the proposal. They were frozen on 2026-12-07,
+# before the full run, by scripts/freeze_provisional.py (label-free; output in
+# results/calibration/freeze.json) or kept at their a-priori value; see the
+# comment on each.
+
+data:
+  nwb_path: data/raw/Mouse32-140822.nwb
+  sha256: 1a919a033305b8f58b5c3e217577256183b14ed5b436d9c70989dee6dafe0f35
+  url: https://osf.io/jb2gd/download
+  bin_s: 0.2
+  min_tracking_samples: 3
+  expected_wake_windows: 9176
+  expected_units: {adn: 31, other: 18}
+
+preprocess:
+  mode: sqrt_center          # primary; "zscore" is a sensitivity analysis
+  zscore_var_floor: 0.01     # frozen a priori: floor on per-unit variance of sqrt
+                             # counts. Active in 21 of 620 (unit, draw) pairs
+                             # (results/calibration/freeze.json); z-score only.
+
+splits:
+  n_blocks: 5
+  guard_s: 20.0
+  n_train: 720
+  n_sectors: 12
+  balanced_per_sector: 60
+  imbalanced: {scarce_per_sector: 6, common_per_sector: 78, scarce_width: 3}
+
+seeds:
+  base: 4840                 # every other seed is derived from this
+  n_seeds: 4                 # seed s uses 13:1 placement s mod 4 (C4 orbit)
+
+phate:
+  n_components: 2
+  knn: 5
+  decay: 40
+  t: 20                      # frozen: median of PHATE's label-free auto-t (von Neumann
+                             # entropy knee) over fold 0's four natural draws: 19, 21, 18, 20
+  mds_solver: smacof
+
+model:
+  hidden: [64, 32]
+  latent: 2
+  lr: 0.001
+  steps: 650                 # frozen: argmin of the AE's seed-mean validation
+                             # reconstruction MSE on fold 1 over 50..3000 (0.1395 at
+                             # 650 vs 0.1614 at 3000); label-free
+  r_min: 0.05
+  arms:
+    ae: {lam_g: 0.0, lam_s: 0.0}
+    grae: {lam_g: 0.1, lam_s: 0.0}
+    sup: {lam_g: 0.0, lam_s: 1.0}
+    hybrid: {lam_g: 0.1, lam_s: 1.0}
+  sensitivity_lambdas: [0.01, 0.1, 1.0]
+
+readouts:
+  rigid_harmonics: 4
+  monotone_knots: 6
+  knn_max_k: 10
+  affine_alpha: 1.0          # frozen a priori; not tuned (tuning would need labels)
+  embed_knn: 5               # PCA-2 / PHATE-2 out-of-sample: mean of 5 nearest training windows
+
+decoders:
+  tuning_harmonics_max: 8    # per-unit K chosen by validation Poisson deviance, K in 1..8
+  poisson_alpha: 0.0001
+  n_angle_bins: 360
+  ridge_alpha: 1.0           # frozen a priori; not tuned (tuning would need labels)
+
+topology:
+  pca_dims: 6
+  density_drop: 0.2
+  density_k: 20
+  n_landmarks: 1000
+  maxdim: 1
+  n_shuffles: 200
+  min_shift_s: 20.0
+
+nuisance:
+  decoy_lag_s: 60.0
+  decoy_k: [16, 24, 31]
+  max_lag_corr: 0.05
+  label_shift_s: 60.0        # time-shifted-label control
+
+calibration:
+  # Search range for the label-free step count (scripts/freeze_provisional.py).
+  # Kept separate from model.steps, which holds the frozen result.
+  max_steps: 3000
+
+sensitivity:
+  # Proposal (Evaluation, scope limits): sensitivity runs use fold 1 at
+  # natural occupancy only. The time-shifted-label control already runs in
+  # H2's baselines on every fold.
+  fold: 1
+
+label_budget:
+  n_labels: [12, 48, 180, 720]
+  redraws_at_12: 10
+
+stats:
+  margin_deg: 5.0
+  block_s: 20.0
+  n_boot: 10000
+  ci: 0.95
+
+audit:
+  bin_widths_s: [0.2, 0.4, 1.0]
+  # H1 residual regression (B6e): session-time drift as a cubic B-spline with
+  # this many interior knots over the wake epoch (~5 min spacing). Fixed by
+  # Claude before any residual result was seen.
+  residual_time_knots: 6
+
+smoke:
+  folds: [0]
+  seeds:
+    n_seeds: 1
+  model:
+    steps: 300
+  topology:
+    n_landmarks: 300
+    n_shuffles: 10
+  stats:
+    n_boot: 200
+  label_budget:
+    n_labels: [12, 720]
+    redraws_at_12: 2
+  nuisance:
+    decoy_k: [16, 31]            # 31 is needed for contrast C4 (rho = 1)
+  audit:
+    bin_widths_s: [0.2]
+  sensitivity:
+    fold: 0                      # smoke runs fold 0 only
+  calibration:
+    max_steps: 300

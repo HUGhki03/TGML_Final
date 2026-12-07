@@ -1,0 +1,44 @@
+# Project-level Codex configuration for TGML_Final.
+#
+# Codex loads this file ONLY when the project is trusted (open the folder in
+# the Codex app and accept the trust prompt, or run
+# `tools/codex-task.sh --trust ...` once). Untrusted projects silently skip it.
+#
+# Precedence: CLI flags (-c, -m, -s) > this file > ~/.codex/config.toml.
+# tools/codex-task.sh passes effort and sandbox as CLI flags from
+# tools/agents.env, so for delegated runs edit tools/agents.env instead.
+# This file sets the defaults for sessions you open yourself (Codex app or
+# `codex` in this folder).
+#
+# Customize: every value below is a project default. Comment a line out to
+# fall back to your user config.
+
+# Model. Commented out = inherit from ~/.codex/config.toml.
+# model = "gpt-6.2-astra"
+
+# Reasoning effort for interactive sessions here:
+# low | medium | high | xhigh | max | ultra
+model_reasoning_effort = "high"
+
+# Ask before running commands that need to leave the sandbox.
+# Values: "on-request" | "never"
+approval_policy = "on-request"
+
+# Codex may write inside this folder but not elsewhere.
+# Values: "read-only" | "workspace-write" | "danger-full-access"
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+# The human approved network access (PyPI, OSF data download, NeurIPS style
+# files). Set to false to keep Codex offline.
+network_access = true
+# Extra writable folders outside the project, if any (absolute paths).
+writable_roots = []
+
+[agents]
+# How many sub-agents (.codex/agents/*.toml) one Codex session may run at once.
+# Parallelism ACROSS sessions is set by MAX_PARALLEL in tools/agents.env.
+max_concurrent_threads_per_session = 3
+# Optional defaults for sub-agents that do not pin their own:
+# default_subagent_model = "gpt-6.2-astra"
+# default_subagent_reasoning_effort = "high"

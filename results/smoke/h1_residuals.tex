@@ -1,0 +1,56 @@
+\noindent\begin{minipage}{\linewidth}\footnotesize
+\makeatletter
+\@ifundefined{@captype}{\@makecaption{\tablename~1b}}{\@firstofone}%
+{ADn residuals at 200 ms, fold 0. Unique shares subtract the reduced model score from the full model score. The label-informed ring and the Table~1 DREiMac coordinate use different calibration and test windows, so their comparison is descriptive.}\par
+\makeatother\smallskip\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrr}
+\toprule
+Measure & Source & Seed 4840 & Mean [min, max] \\
+\midrule
+\multicolumn{4}{l}{\textit{In-sample adjusted $R^2$}} \\
+All predictors & Recorded & 0.01430 & 0.01430 [0.01430, 0.01430] \\
+ & Poisson & -0.00499 & -0.00499 [-0.00499, -0.00499] \\
+AHV, unique $\Delta R^2$ & Recorded & 0.00792 & 0.00792 [0.00792, 0.00792] \\
+ & Poisson & -0.00055 & -0.00055 [-0.00055, -0.00055] \\
+Session time, unique $\Delta R^2$ & Recorded & 0.00497 & 0.00497 [0.00497, 0.00497] \\
+ & Poisson & -0.00349 & -0.00349 [-0.00349, -0.00349] \\
+Other units, unique $\Delta R^2$ & Recorded & -0.00046 & -0.00046 [-0.00046, -0.00046] \\
+ & Poisson & -0.00082 & -0.00082 [-0.00082, -0.00082] \\
+\midrule
+\multicolumn{4}{l}{\textit{Held-out $R^2$ (AHV and other units)}} \\
+All predictors & Recorded & -0.02919 & -0.02919 [-0.02919, -0.02919] \\
+ & Poisson & -0.02783 & -0.02783 [-0.02783, -0.02783] \\
+AHV, unique $\Delta R^2$ & Recorded & 0.00824 & 0.00824 [0.00824, 0.00824] \\
+ & Poisson & -0.00198 & -0.00198 [-0.00198, -0.00198] \\
+Other units, unique $\Delta R^2$ & Recorded & -0.02581 & -0.02581 [-0.02581, -0.02581] \\
+ & Poisson & -0.02407 & -0.02407 [-0.02407, -0.02407] \\
+\midrule
+\multicolumn{4}{l}{\textit{Held-out residual energy (\%)}} \\
+Tangent & Recorded & 26.19 & 26.19 [26.19, 26.19] \\
+ & Poisson & 6.60 & 6.60 [6.60, 6.60] \\
+Gain & Recorded & 14.32 & 14.32 [14.32, 14.32] \\
+ & Poisson & 6.37 & 6.37 [6.37, 6.37] \\
+Isotropic reference & Both & 3.23 & 3.23 [3.23, 3.23] \\
+\midrule
+\multicolumn{4}{l}{\textit{Window counts}} \\
+Tuning and surrogate training & Both & 720 & 720 [720, 720] \\
+Regression training & Both & 720 & 720 [720, 720] \\
+Regression test & Both & 1840 & 1840 [1840, 1840] \\
+Missing AHV, training & Both & 0 & 0 [0, 0] \\
+Missing AHV, test & Both & 0 & 0 [0, 0] \\
+\midrule
+\multicolumn{4}{l}{\textit{Population coordinates}} \\
+Calibration windows & Ring & 720 & 720 [720, 720] \\
+ & DREiMac & 720 & 720 [720, 720] \\
+Test windows & Ring & 1840 & 1840 [1840, 1840] \\
+ & DREiMac & 1510 & 1510 [1510, 1510] \\
+Winding & Ring & 1 & 1 [1, 1] \\
+ & DREiMac & 1 & 1 [1, 1] \\
+Rigid MAE (deg) & Ring & 13.68 & 13.68 [13.68, 13.68] \\
+ & DREiMac & 63.22 & 63.22 [63.22, 63.22] \\
+Monotone MAE (deg) & Ring & 10.88 & 10.88 [10.88, 10.88] \\
+ & DREiMac & 25.45 & 25.45 [25.45, 25.45] \\
+\bottomrule
+\end{tabular}
+\end{minipage}

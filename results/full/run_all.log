@@ -1,0 +1,807 @@
+........................................................................ [ 47%]
+........................................................................ [ 94%]
+........                                                                 [100%]
+=============================== warnings summary ===============================
+tests/test_s1_sensitivity.py::test_training_inputs_references_and_label_boundary
+  /Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/phate/phate.py:919: RuntimeWarning: Graph is disconnected with 2 connected components. This may indicate that your knn parameter (currently 5) is too small, or that your data contains distinct clusters. PHATE may not accurately represent relationships between disconnected components.
+    warnings.warn(
+
+tests/test_topology.py::test_circular_coordinate_reports_landmark_coverage[1.0-False]
+  /Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/dreimac/emcoords.py:179: UserWarning: There are 861 point not covered by a landmark
+    warnings.warn("There are {} point not covered by a landmark".format(nzero))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+152 passed, 2 warnings in 18.83s
+pytest: 20s (exit 0)
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+Wrote 15 Table 1 row(s) to results/full
+h1_audit: 742s (exit 0)
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+Wrote 15 Table 1b row(s) to results/full
+h1_residuals: 334s (exit 0)
+Completed fold 0, seed 4840, natural
+Completed fold 0, seed 4840, balanced
+Completed fold 0, seed 4840, 13to1
+Completed fold 0, seed 4841, natural
+Completed fold 0, seed 4841, balanced
+Completed fold 0, seed 4841, 13to1
+Completed fold 0, seed 4842, natural
+Completed fold 0, seed 4842, balanced
+Completed fold 0, seed 4842, 13to1
+Completed fold 0, seed 4843, natural
+Completed fold 0, seed 4843, balanced
+Completed fold 0, seed 4843, 13to1
+Completed fold 1, seed 5840, natural
+Completed fold 1, seed 5840, balanced
+Completed fold 1, seed 5840, 13to1
+Completed fold 1, seed 5841, natural
+Completed fold 1, seed 5841, balanced
+Completed fold 1, seed 5841, 13to1
+Completed fold 1, seed 5842, natural
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/graphtools/graphs.py:803: RuntimeWarning: Detected zero distance between samples 50 and 703. Consider removing duplicates to avoid errors in downstream processing.
+  warnings.warn(
+Completed fold 1, seed 5842, balanced
+Completed fold 1, seed 5842, 13to1
+Completed fold 1, seed 5843, natural
+Completed fold 1, seed 5843, balanced
+Completed fold 1, seed 5843, 13to1
+Completed fold 2, seed 6840, natural
+Completed fold 2, seed 6840, balanced
+Completed fold 2, seed 6840, 13to1
+Completed fold 2, seed 6841, natural
+Completed fold 2, seed 6841, balanced
+Completed fold 2, seed 6841, 13to1
+Completed fold 2, seed 6842, natural
+Completed fold 2, seed 6842, balanced
+Completed fold 2, seed 6842, 13to1
+Completed fold 2, seed 6843, natural
+Completed fold 2, seed 6843, balanced
+Completed fold 2, seed 6843, 13to1
+Completed fold 3, seed 7840, natural
+Completed fold 3, seed 7840, balanced
+Completed fold 3, seed 7840, 13to1
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+Completed fold 3, seed 7841, natural
+Completed fold 3, seed 7841, balanced
+Completed fold 3, seed 7841, 13to1
+Completed fold 3, seed 7842, natural
+Completed fold 3, seed 7842, balanced
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/graphtools/graphs.py:803: RuntimeWarning: Detected zero distance between samples 172 and 332. Consider removing duplicates to avoid errors in downstream processing.
+  warnings.warn(
+Completed fold 3, seed 7842, 13to1
+Completed fold 3, seed 7843, natural
+Completed fold 3, seed 7843, balanced
+Completed fold 3, seed 7843, 13to1
+Completed fold 4, seed 8840, natural
+Completed fold 4, seed 8840, balanced
+Completed fold 4, seed 8840, 13to1
+Completed fold 4, seed 8841, natural
+Completed fold 4, seed 8841, balanced
+Completed fold 4, seed 8841, 13to1
+Completed fold 4, seed 8842, natural
+Completed fold 4, seed 8842, balanced
+Completed fold 4, seed 8842, 13to1
+Completed fold 4, seed 8843, natural
+Completed fold 4, seed 8843, balanced
+Completed fold 4, seed 8843, 13to1
+380 encoder fits, median 0.528 s per fit, 774.7 s total. Right topology, wrong metric: labels are needed only for calibration
+h2_models_by_readouts: 777s (exit 0)
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/sklearn/linear_model/_glm/glm.py:296: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result(
+ n_labels  model readout  n_draws  n_test  sb_mae_deg    lo_deg    hi_deg  head_diff_fold_min_deg  head_diff_fold_max_deg  labeled_sector_mae_deg  unlabeled_sector_mae_deg
+       12    sup    head       10    9176   22.263560 21.044769 23.646453                5.004163                6.191140               17.703309                 29.674859
+       12 hybrid    head       10    9176   16.395540 15.552683 17.236182                5.004163                6.191140               15.081248                 18.391395
+       12   grae     knn       10    9176   23.909095 23.094583 24.680987                5.004163                6.191140               16.726170                 35.377394
+       12   grae   rigid       10    9176   20.767814 19.514711 21.981100                5.004163                6.191140               19.983768                 22.159136
+       12  ridge  direct       10    9176   26.614154 25.378703 27.821821                5.004163                6.191140               19.797038                 37.437018
+       12  bayes  direct       10    9176   26.878050 25.791963 28.011273                5.004163                6.191140               18.838856                 39.092262
+       48    sup    head        1    9176   14.352217 13.840106 14.896794                0.512471                1.913275                     NaN                       NaN
+       48 hybrid    head        1    9176   13.049347 12.549496 13.564165                0.512471                1.913275                     NaN                       NaN
+       48   grae     knn        1    9176   14.290003 13.812843 14.771611                0.512471                1.913275                     NaN                       NaN
+       48   grae   rigid        1    9176   20.282380 19.033368 21.511935                0.512471                1.913275                     NaN                       NaN
+       48  ridge  direct        1    9176   17.464255 16.944371 17.939270                0.512471                1.913275                     NaN                       NaN
+       48  bayes  direct        1    9176   13.261973 12.837826 13.669022                0.512471                1.913275                     NaN                       NaN
+      180    sup    head        1    9176   12.287819 11.842853 12.743378                0.040585                0.764795                     NaN                       NaN
+      180 hybrid    head        1    9176   11.856525 11.420728 12.291998                0.040585                0.764795                     NaN                       NaN
+      180   grae     knn        1    9176   12.365672 11.908733 12.800109                0.040585                0.764795                     NaN                       NaN
+      180   grae   rigid        1    9176   20.096784 18.823484 21.354809                0.040585                0.764795                     NaN                       NaN
+      180  ridge  direct        1    9176   14.722377 14.194348 15.235347                0.040585                0.764795                     NaN                       NaN
+      180  bayes  direct        1    9176   11.308042 10.871728 11.729449                0.040585                0.764795                     NaN                       NaN
+      720    sup    head        1    9176   11.333177 10.906732 11.764345                0.031989                0.384347                     NaN                       NaN
+      720 hybrid    head        1    9176   11.141834 10.721680 11.569290                0.031989                0.384347                     NaN                       NaN
+      720   grae     knn        1    9176   11.959614 11.511534 12.397772                0.031989                0.384347                     NaN                       NaN
+      720   grae   rigid        1    9176   20.144956 18.888826 21.383573                0.031989                0.384347                     NaN                       NaN
+      720  ridge  direct        1    9176   13.702812 13.191604 14.199935                0.031989                0.384347                     NaN                       NaN
+      720  bayes  direct        1    9176   10.651228 10.211407 11.078979                0.031989                0.384347                     NaN                       NaN
+C3 = 5.87° [4.56, 7.37], raw p = 0.1078, unstable = False
+Bayes at 12 labels: 5.94 s/fit (200 measured, 200 full-run fits)
+Bayes at 48 labels: 11.64 s/fit (20 measured, 20 full-run fits)
+Bayes at 180 labels: 7.78 s/fit (20 measured, 20 full-run fits)
+Bayes at 720 labels: 5.41 s/fit (20 measured, 20 full-run fits)
+Projected serial Bayes fit time: 0.47 h
+h3_label_budget: 2011s (exit 0)
+H4 eligible training windows by fold: {0: 4264, 1: 2962, 2: 2867, 3: 4107, 4: 2870}
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/graphtools/graphs.py:803: RuntimeWarning: Detected zero distance between samples 94 and 716. Consider removing duplicates to avoid errors in downstream processing.
+  warnings.warn(
+operation  k   rho  B_deg  B_lo_deg  B_hi_deg  B_fold_min_deg  B_fold_max_deg  grae_decoy_mae_deg  grae_share_following  sup_decoy_mae_deg  sup_share_following  hybrid_decoy_mae_deg  hybrid_share_following  share_following  C4_fold_min_deg  C4_fold_max_deg
+ baseline  0 0.000  0.461     0.305     0.621           0.027           0.721              92.623                 0.000             92.430                0.000                92.535                   0.000            0.000              NaN              NaN
+  untuned 18 0.213  0.288     0.114     0.458           0.121           0.460              92.334                 0.000             92.565                0.000                92.521                   0.000            0.000              NaN              NaN
+ decoy_16 16 0.558  7.441     6.179     8.767           1.449          13.356              62.833                 0.000             58.849                0.000                62.546                   0.000            0.000              NaN              NaN
+ decoy_24 24 0.803 19.240    17.864    20.665          16.624          21.275              45.799                 0.050             51.572                0.000                57.255                   0.000            0.017              NaN              NaN
+ decoy_31 31 0.994 24.255    22.761    25.687          20.073          25.205              37.511                 0.600             52.111                0.000                55.150                   0.000            0.200           12.702           21.679
+scrambled 31 1.001  5.700     5.028     6.380           3.092           8.417              91.265                 0.000             91.413                0.000                91.559                   0.000            0.000              NaN              NaN
+60 s lag, session_wide max |r| 0.0353 (threshold 0.05)
+Fold 0 lag max |r|, sampled training by seed {4840: 0.1413, 4841: 0.1081, 4842: 0.1228, 4843: 0.0848}, test 0.2301
+Fold 1 lag max |r|, sampled training by seed {5840: 0.1940, 5841: 0.1875, 5842: 0.2070, 5843: 0.1350}, test 0.1472
+Fold 2 lag max |r|, sampled training by seed {6840: 0.1190, 6841: 0.1590, 6842: 0.1037, 6843: 0.1658}, test 0.1474
+Fold 3 lag max |r|, sampled training by seed {7840: 0.1486, 7841: 0.1539, 7842: 0.1534, 7843: 0.1090}, test 0.1830
+Fold 4 lag max |r|, sampled training by seed {8840: 0.0820, 8841: 0.0753, 8842: 0.0409, 8843: 0.1209}, test 0.1412
+C4 18.555° [16.898, 20.145], raw p 0
+360 model fits, mean 0.762 s/fit, total 294.68 s
+h4_titration: 298s (exit 0)
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/phate/phate.py:919: RuntimeWarning: Graph is disconnected with 3 connected components. This may indicate that your knn parameter (currently 5) is too small, or that your data contains distinct clusters. PHATE may not accurately represent relationships between disconnected components.
+  warnings.warn(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/phate/phate.py:919: RuntimeWarning: Graph is disconnected with 2 connected components. This may indicate that your knn parameter (currently 5) is too small, or that your data contains distinct clusters. PHATE may not accurately represent relationships between disconnected components.
+  warnings.warn(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/phate/phate.py:919: RuntimeWarning: Graph is disconnected with 3 connected components. This may indicate that your knn parameter (currently 5) is too small, or that your data contains distinct clusters. PHATE may not accurately represent relationships between disconnected components.
+  warnings.warn(
+/Users/qianxiuqi/Desktop/TGML_Final/.venv/lib/python3.12/site-packages/phate/phate.py:919: RuntimeWarning: Graph is disconnected with 2 connected components. This may indicate that your knn parameter (currently 5) is too small, or that your data contains distinct clusters. PHATE may not accurately represent relationships between disconnected components.
+  warnings.warn(
+Fold 1, 64 encoder fits, median 0.577 s per fit, 39.6 s total.
+s1_sensitivity: 42s (exit 0)
+real 4223.93
+user 9443.91
+sys 20316.75

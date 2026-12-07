@@ -1,0 +1,1801 @@
+{
+  "rows": [
+    {
+      "coverage": "natural",
+      "model": "ae",
+      "rigid": 35.87924799508263,
+      "monotone": 26.270096831221917,
+      "knn": 12.617416610481861,
+      "affine": 26.552148607366362,
+      "head": null,
+      "recon_mse": 0.14726989927498102,
+      "radial_cv": 0.42247019250830153
+    },
+    {
+      "coverage": "natural",
+      "model": "grae",
+      "rigid": 26.683588262095498,
+      "monotone": 16.34512741030566,
+      "knn": 12.442063485516625,
+      "affine": 18.52201114163237,
+      "head": null,
+      "recon_mse": 0.14860757229107954,
+      "radial_cv": 0.2539446912916557
+    },
+    {
+      "coverage": "natural",
+      "model": "sup",
+      "rigid": 25.206019063849507,
+      "monotone": 12.410315417380751,
+      "knn": 11.594502235831165,
+      "affine": 15.073973413513698,
+      "head": 11.772730579528421,
+      "recon_mse": 0.14789381980262542,
+      "radial_cv": 0.1940808666497182
+    },
+    {
+      "coverage": "natural",
+      "model": "hybrid",
+      "rigid": 17.730066445728436,
+      "monotone": 11.989331370816139,
+      "knn": 11.56530334224477,
+      "affine": 13.259054541515887,
+      "head": 11.548289157687849,
+      "recon_mse": 0.1484824029650487,
+      "radial_cv": 0.27858278192813074
+    },
+    {
+      "coverage": "natural",
+      "model": "pca",
+      "rigid": 41.58759116008872,
+      "monotone": 32.27933941029797,
+      "knn": 16.54571897212026,
+      "affine": 31.416068493535747,
+      "head": null,
+      "recon_mse": 0.2890032170044918,
+      "radial_cv": 0.19641224649984648
+    },
+    {
+      "coverage": "natural",
+      "model": "phate",
+      "rigid": 26.817220626051924,
+      "monotone": 15.732375046230556,
+      "knn": 12.527131362710618,
+      "affine": 18.521739770277964,
+      "head": null,
+      "recon_mse": null,
+      "radial_cv": 0.14610931639449817
+    },
+    {
+      "coverage": "natural",
+      "model": "ridge",
+      "rigid": null,
+      "monotone": null,
+      "knn": null,
+      "affine": null,
+      "head": 13.436682688839282,
+      "recon_mse": null,
+      "radial_cv": null
+    },
+    {
+      "coverage": "natural",
+      "model": "bayes",
+      "rigid": null,
+      "monotone": null,
+      "knn": null,
+      "affine": null,
+      "head": 10.912991022650885,
+      "recon_mse": null,
+      "radial_cv": null
+    },
+    {
+      "coverage": "natural",
+      "model": "chance",
+      "rigid": null,
+      "monotone": null,
+      "knn": null,
+      "affine": null,
+      "head": 90.18566237027723,
+      "recon_mse": null,
+      "radial_cv": null
+    },
+    {
+      "coverage": "natural",
+      "model": "shifted",
+      "rigid": null,
+      "monotone": null,
+      "knn": 84.34025332846296,
+      "affine": null,
+      "head": null,
+      "recon_mse": null,
+      "radial_cv": null
+    },
+    {
+      "coverage": "balanced",
+      "model": "ae",
+      "rigid": 40.19193517255615,
+      "monotone": 32.11719319813144,
+      "knn": 13.42364408733374,
+      "affine": 31.203257095155166,
+      "head": null,
+      "recon_mse": 0.15123458758837957,
+      "radial_cv": 0.45987955852006074
+    },
+    {
+      "coverage": "balanced",
+      "model": "grae",
+      "rigid": 18.643417541821353,
+      "monotone": 12.326954422802558,
+      "knn": 11.75387299776965,
+      "affine": 14.436441590763385,
+      "head": null,
+      "recon_mse": 0.1474095669527249,
+      "radial_cv": 0.288987818540256
+    },
+    {
+      "coverage": "balanced",
+      "model": "sup",
+      "rigid": 26.12667560973574,
+      "monotone": 12.824094808625384,
+      "knn": 11.326856884477003,
+      "affine": 16.115584350376377,
+      "head": 11.503460136781904,
+      "recon_mse": 0.14982380717110907,
+      "radial_cv": 0.21027702622269012
+    },
+    {
+      "coverage": "balanced",
+      "model": "hybrid",
+      "rigid": 15.07096055011849,
+      "monotone": 11.535892009496308,
+      "knn": 11.367551401346212,
+      "affine": 12.903413935851773,
+      "head": 11.297349887303573,
+      "recon_mse": 0.15120753511846544,
+      "radial_cv": 0.28748856417080004
+    },
+    {
+      "coverage": "balanced",
+      "model": "pca",
+      "rigid": 43.976150634675264,
+      "monotone": 37.50939053422882,
+      "knn": 16.976075372358935,
+      "affine": 35.075582925456246,
+      "head": null,
+      "recon_mse": 0.29594962539832115,
+      "radial_cv": 0.2127521194433587
+    },
+    {
+      "coverage": "balanced",
+      "model": "phate",
+      "rigid": 17.68083217656834,
+      "monotone": 12.161295711397003,
+      "knn": 11.784433455417448,
+      "affine": 13.863293952811775,
+      "head": null,
+      "recon_mse": null,
+      "radial_cv": 0.17171135954481553
+    },
+    {
+      "coverage": "balanced",
+      "model": "ridge",
+      "rigid": null,
+      "monotone": null,
+      "knn": null,
+      "affine": null,
+      "head": 13.368578804590497,
+      "recon_mse": null,
+      "radial_cv": null
+    },
+    {
+      "coverage": "balanced",
+      "model": "bayes",
+      "rigid": null,
+      "monotone": null,
+      "knn": null,
+      "affine": null,
+      "head": 11.067784362106037,
+      "recon_mse": null,
+      "radial_cv": null
+    },
+    {
+      "coverage": "balanced",
+      "model": "chance",
+      "rigid": null,
+      "monotone": null,
+      "knn": null,
+      "affine": null,
+      "head": 90.18566237027723,
+      "recon_mse": null,
+      "radial_cv": null
+    },
+    {
+      "coverage": "balanced",
+      "model": "shifted",
+      "rigid": null,
+      "monotone": null,
+      "knn": 82.98192835094977,
+      "affine": null,
+      "head": null,
+      "recon_mse": null,
+      "radial_cv": null
+    },
+    {
+      "coverage": "13to1",
+      "model": "ae",
+      "rigid": 30.620891948132954,
+      "monotone": 25.26525456182452,
+      "knn": 16.084160906981495,
+      "affine": 26.79431354011086,
+      "head": null,
+      "recon_mse": 0.15722872988045658,
+      "radial_cv": 0.3583480811218245
+    },
+    {
+      "coverage": "13to1",
+      "model": "grae",
+      "rigid": 27.99392351344932,
+      "monotone": 22.06515074494895,
+      "knn": 15.346924050784997,
+      "affine": 24.98693133183618,
+      "head": null,
+      "recon_mse": 0.1577096962116956,
+      "radial_cv": 0.3634999084974013
+    },
+    {
+      "coverage": "13to1",
+      "model": "sup",
+      "rigid": 27.511531067085887,
+      "monotone": 15.092835308618485,
+      "knn": 13.204183064880242,
+      "affine": 18.922963327798414,
+      "head": 13.526581034424566,
+      "recon_mse": 0.15761395019412788,
+      "radial_cv": 0.23191785106709908
+    },
+    {
+      "coverage": "13to1",
+      "model": "hybrid",
+      "rigid": 21.434581525881615,
+      "monotone": 15.776716756623605,
+      "knn": 13.229170433469209,
+      "affine": 15.569036838766772,
+      "head": 13.09822640792892,
+      "recon_mse": 0.1575883566936784,
+      "radial_cv": 0.3532067744737433
+    },
+    {
+      "coverage": "13to1",
+      "model": "sup_iw",
+      "rigid": 25.781278277650898,
+      "monotone": 15.306761685262835,
+      "knn": 13.313052941737155,
+      "affine": 18.87207221671084,
+      "head": 13.152544557475666,
+      "recon_mse": 0.15883701666014852,
+      "radial_cv": 0.25363563176787113
+    },
+    {
+      "coverage": "13to1",
+      "model": "pca",
+      "rigid": 38.87968615567661,
+      "monotone": 34.56664520760659,
+      "knn": 20.302946764008365,
+      "affine": 36.82933279997925,
+      "head": null,
+      "recon_mse": 0.3426807395653091,
+      "radial_cv": 0.3386296066963303
+    },
+    {
+      "coverage": "13to1",
+      "model": "phate",
+      "rigid": 27.669350782311003,
+      "monotone": 17.3929572159466,
+      "knn": 14.004496586930324,
+      "affine": 20.341559918802705,
+      "head": null,
+      "recon_mse": null,
+      "radial_cv": 0.2417989335079396
+    },
+    {
+      "coverage": "13to1",
+      "model": "ridge",
+      "rigid": null,
+      "monotone": null,
+      "knn": null,
+      "affine": null,
+      "head": 15.497833223978729,
+      "recon_mse": null,
+      "radial_cv": null
+    },
+    {
+      "coverage": "13to1",
+      "model": "bayes",
+      "rigid": null,
+      "monotone": null,
+      "knn": null,
+      "affine": null,
+      "head": 11.324746690924657,
+      "recon_mse": null,
+      "radial_cv": null
+    },
+    {
+      "coverage": "13to1",
+      "model": "chance",
+      "rigid": null,
+      "monotone": null,
+      "knn": null,
+      "affine": null,
+      "head": 90.18566237027723,
+      "recon_mse": null,
+      "radial_cv": null
+    },
+    {
+      "coverage": "13to1",
+      "model": "shifted",
+      "rigid": null,
+      "monotone": null,
+      "knn": 86.6943118236285,
+      "affine": null,
+      "head": null,
+      "recon_mse": null,
+      "radial_cv": null
+    }
+  ],
+  "error_unit": "degrees",
+  "head_column": "Angle head, or direct ridge/Bayes/chance decoder",
+  "diagnostics": "Test-window weighted mean over fits; radial CV about each training center",
+  "figure_fold": 1,
+  "figure_seed_index": 0,
+  "provenance": {
+    "config_path": "configs/frozen.yaml",
+    "smoke": false,
+    "nwb_sha256": "1a919a033305b8f58b5c3e217577256183b14ed5b436d9c70989dee6dafe0f35",
+    "seeds": {
+      "1": [
+        5840,
+        5841,
+        5842,
+        5843
+      ]
+    },
+    "fits": [
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5840,
+        "model": "phate",
+        "seconds": 1.050082417204976,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5840,
+        "model": "ae",
+        "seconds": 1.4536286250222474,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5840,
+        "model": "grae",
+        "seconds": 0.5450855419039726,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5840,
+        "model": "sup",
+        "seconds": 0.7440646670293063,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5840,
+        "model": "hybrid",
+        "seconds": 0.7546442919410765,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5840,
+        "model": "pca",
+        "seconds": 0.0007940838113427162,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5840,
+        "model": "ridge",
+        "seconds": 0.0005714998114854097,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5840,
+        "model": "bayes",
+        "seconds": 24.914810750167817,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5840,
+        "model": "shifted",
+        "seconds": 0.001469166949391365,
+        "n_labels": 720,
+        "shift_s": 60.0,
+        "n_gap_targets": 42,
+        "max_extra_s": 7.0,
+        "n_wrapped_targets": 104,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5840,
+        "model": "phate",
+        "seconds": 0.10135379200801253,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5840,
+        "model": "ae",
+        "seconds": 0.6634454580489546,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5840,
+        "model": "grae",
+        "seconds": 0.6573750420939177,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5840,
+        "model": "phate",
+        "seconds": 0.09735916601493955,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5840,
+        "model": "ae",
+        "seconds": 0.6220931659918278,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5840,
+        "model": "grae",
+        "seconds": 0.5475518330931664,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5840,
+        "model": "sup",
+        "seconds": 0.5869096249807626,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5840,
+        "model": "hybrid",
+        "seconds": 0.612652915995568,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5840,
+        "model": "pca",
+        "seconds": 0.0007387499790638685,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5840,
+        "model": "ridge",
+        "seconds": 0.0004108329303562641,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5840,
+        "model": "bayes",
+        "seconds": 7.734680500114337,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5840,
+        "model": "shifted",
+        "seconds": 0.0014122920110821724,
+        "n_labels": 720,
+        "shift_s": 60.0,
+        "n_gap_targets": 35,
+        "max_extra_s": 5.2,
+        "n_wrapped_targets": 105,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5840,
+        "model": "phate",
+        "seconds": 0.08146729203872383,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5840,
+        "model": "ae",
+        "seconds": 0.5299993329681456,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5840,
+        "model": "grae",
+        "seconds": 0.6753542919177562,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5840,
+        "model": "phate",
+        "seconds": 0.11081204121001065,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5840,
+        "model": "ae",
+        "seconds": 0.5888630000408739,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5840,
+        "model": "grae",
+        "seconds": 0.6563085420057178,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5840,
+        "model": "sup",
+        "seconds": 0.664121582871303,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5840,
+        "model": "hybrid",
+        "seconds": 0.7519557499326766,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5840,
+        "model": "sup_iw",
+        "seconds": 0.7604646671097726,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5840,
+        "model": "pca",
+        "seconds": 0.0009820838458836079,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5840,
+        "model": "ridge",
+        "seconds": 0.0007219158578664064,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5840,
+        "model": "bayes",
+        "seconds": 12.127011082833633,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5840,
+        "model": "shifted",
+        "seconds": 0.0011635420378297567,
+        "n_labels": 720,
+        "shift_s": 60.0,
+        "n_gap_targets": 39,
+        "max_extra_s": 7.0,
+        "n_wrapped_targets": 129,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5840,
+        "model": "phate",
+        "seconds": 0.10705308290198445,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5840,
+        "model": "ae",
+        "seconds": 0.518928166013211,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5840,
+        "model": "grae",
+        "seconds": 0.5354830420110375,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5841,
+        "model": "phate",
+        "seconds": 0.09314212505705655,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5841,
+        "model": "ae",
+        "seconds": 0.6220003340858966,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5841,
+        "model": "grae",
+        "seconds": 0.598532667150721,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5841,
+        "model": "sup",
+        "seconds": 0.7730234591290355,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5841,
+        "model": "hybrid",
+        "seconds": 0.7915677498094738,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5841,
+        "model": "pca",
+        "seconds": 0.0007280420977622271,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5841,
+        "model": "ridge",
+        "seconds": 0.0003993748687207699,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5841,
+        "model": "bayes",
+        "seconds": 16.187084625009447,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5841,
+        "model": "shifted",
+        "seconds": 0.0013485827948898077,
+        "n_labels": 720,
+        "shift_s": 60.0,
+        "n_gap_targets": 40,
+        "max_extra_s": 6.4,
+        "n_wrapped_targets": 125,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5841,
+        "model": "phate",
+        "seconds": 0.09689912502653897,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5841,
+        "model": "ae",
+        "seconds": 0.8560351668857038,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5841,
+        "model": "grae",
+        "seconds": 1.0081669581122696,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5841,
+        "model": "phate",
+        "seconds": 0.11072541610337794,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5841,
+        "model": "ae",
+        "seconds": 1.0024074579123408,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5841,
+        "model": "grae",
+        "seconds": 1.0302341668866575,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5841,
+        "model": "sup",
+        "seconds": 1.1140871248207986,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5841,
+        "model": "hybrid",
+        "seconds": 1.2015644998755306,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5841,
+        "model": "pca",
+        "seconds": 0.0007607501465827227,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5841,
+        "model": "ridge",
+        "seconds": 0.0006021659355610609,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5841,
+        "model": "bayes",
+        "seconds": 90.02043779217638,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5841,
+        "model": "shifted",
+        "seconds": 0.0018934581894427538,
+        "n_labels": 720,
+        "shift_s": 60.0,
+        "n_gap_targets": 43,
+        "max_extra_s": 5.4,
+        "n_wrapped_targets": 128,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5841,
+        "model": "phate",
+        "seconds": 0.09712545899674296,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5841,
+        "model": "ae",
+        "seconds": 0.7526413330342621,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5841,
+        "model": "grae",
+        "seconds": 0.8455264160875231,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5841,
+        "model": "phate",
+        "seconds": 0.19639758300036192,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5841,
+        "model": "ae",
+        "seconds": 0.7170507498085499,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5841,
+        "model": "grae",
+        "seconds": 0.6921487080398947,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5841,
+        "model": "sup",
+        "seconds": 0.8431054579559714,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5841,
+        "model": "hybrid",
+        "seconds": 1.0648842919617891,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5841,
+        "model": "sup_iw",
+        "seconds": 0.8318762499839067,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5841,
+        "model": "pca",
+        "seconds": 0.0013359999284148216,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5841,
+        "model": "ridge",
+        "seconds": 0.00045541604049503803,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5841,
+        "model": "bayes",
+        "seconds": 46.342841167002916,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5841,
+        "model": "shifted",
+        "seconds": 0.001453917007893324,
+        "n_labels": 720,
+        "shift_s": 60.0,
+        "n_gap_targets": 37,
+        "max_extra_s": 5.6000000000000005,
+        "n_wrapped_targets": 117,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5841,
+        "model": "phate",
+        "seconds": 0.10092029208317399,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5841,
+        "model": "ae",
+        "seconds": 0.6513593748677522,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5841,
+        "model": "grae",
+        "seconds": 0.6610444579273462,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5842,
+        "model": "phate",
+        "seconds": 0.13462050002999604,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5842,
+        "model": "ae",
+        "seconds": 0.6640481250360608,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5842,
+        "model": "grae",
+        "seconds": 0.6556535840500146,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5842,
+        "model": "sup",
+        "seconds": 0.759195625083521,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5842,
+        "model": "hybrid",
+        "seconds": 0.7577304160222411,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5842,
+        "model": "pca",
+        "seconds": 0.000737916911020875,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5842,
+        "model": "ridge",
+        "seconds": 0.0003903750330209732,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5842,
+        "model": "bayes",
+        "seconds": 39.84110995801166,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5842,
+        "model": "shifted",
+        "seconds": 0.0014100419357419014,
+        "n_labels": 720,
+        "shift_s": 60.0,
+        "n_gap_targets": 39,
+        "max_extra_s": 5.0,
+        "n_wrapped_targets": 118,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5842,
+        "model": "phate",
+        "seconds": 0.10049324994906783,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5842,
+        "model": "ae",
+        "seconds": 0.672653250163421,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5842,
+        "model": "grae",
+        "seconds": 0.6777695000637323,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5842,
+        "model": "phate",
+        "seconds": 0.10342454118654132,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5842,
+        "model": "ae",
+        "seconds": 0.7415572081226856,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5842,
+        "model": "grae",
+        "seconds": 0.7211457081139088,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5842,
+        "model": "sup",
+        "seconds": 0.744855834171176,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5842,
+        "model": "hybrid",
+        "seconds": 0.7584649589844048,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5842,
+        "model": "pca",
+        "seconds": 0.0006562080234289169,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5842,
+        "model": "ridge",
+        "seconds": 0.00042033405043184757,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5842,
+        "model": "bayes",
+        "seconds": 24.854455250082538,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5842,
+        "model": "shifted",
+        "seconds": 0.0012388329487293959,
+        "n_labels": 720,
+        "shift_s": 60.0,
+        "n_gap_targets": 39,
+        "max_extra_s": 6.800000000000001,
+        "n_wrapped_targets": 96,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5842,
+        "model": "phate",
+        "seconds": 0.08441033284179866,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5842,
+        "model": "ae",
+        "seconds": 0.6671739590819925,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5842,
+        "model": "grae",
+        "seconds": 0.6727965839672834,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5842,
+        "model": "phate",
+        "seconds": 0.10498008294962347,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5842,
+        "model": "ae",
+        "seconds": 0.6652070418931544,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5842,
+        "model": "grae",
+        "seconds": 0.6727889168541878,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5842,
+        "model": "sup",
+        "seconds": 0.7500695830676705,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5842,
+        "model": "hybrid",
+        "seconds": 0.7517815001774579,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5842,
+        "model": "sup_iw",
+        "seconds": 0.7461557080969214,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5842,
+        "model": "pca",
+        "seconds": 0.0006554580759257078,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5842,
+        "model": "ridge",
+        "seconds": 0.00037929206155240536,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5842,
+        "model": "bayes",
+        "seconds": 26.2093176250346,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5842,
+        "model": "shifted",
+        "seconds": 0.001063541043549776,
+        "n_labels": 720,
+        "shift_s": 60.0,
+        "n_gap_targets": 34,
+        "max_extra_s": 3.0,
+        "n_wrapped_targets": 97,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5842,
+        "model": "phate",
+        "seconds": 0.09253933280706406,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5842,
+        "model": "ae",
+        "seconds": 0.6723254998214543,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5842,
+        "model": "grae",
+        "seconds": 0.6845969168934971,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5843,
+        "model": "phate",
+        "seconds": 0.08996179094538093,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5843,
+        "model": "ae",
+        "seconds": 0.6699975831434131,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5843,
+        "model": "grae",
+        "seconds": 0.6756547910626978,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5843,
+        "model": "sup",
+        "seconds": 0.7457658329512924,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5843,
+        "model": "hybrid",
+        "seconds": 0.7614143330138177,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5843,
+        "model": "pca",
+        "seconds": 0.0007338749710470438,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5843,
+        "model": "ridge",
+        "seconds": 0.000380875077098608,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5843,
+        "model": "bayes",
+        "seconds": 22.77101329085417,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5843,
+        "model": "shifted",
+        "seconds": 0.0010457499884068966,
+        "n_labels": 720,
+        "shift_s": 60.0,
+        "n_gap_targets": 34,
+        "max_extra_s": 4.800000000000001,
+        "n_wrapped_targets": 111,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5843,
+        "model": "phate",
+        "seconds": 0.0845840408001095,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5843,
+        "model": "ae",
+        "seconds": 0.6719785418827087,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "natural",
+        "seed": 5843,
+        "model": "grae",
+        "seconds": 0.6765214160550386,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5843,
+        "model": "phate",
+        "seconds": 0.09056425001472235,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5843,
+        "model": "ae",
+        "seconds": 0.672876707976684,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5843,
+        "model": "grae",
+        "seconds": 0.6854156251065433,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5843,
+        "model": "sup",
+        "seconds": 0.8118621250614524,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5843,
+        "model": "hybrid",
+        "seconds": 0.830355416983366,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5843,
+        "model": "pca",
+        "seconds": 0.0006599589250981808,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5843,
+        "model": "ridge",
+        "seconds": 0.0003774580545723438,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5843,
+        "model": "bayes",
+        "seconds": 19.990310332970694,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5843,
+        "model": "shifted",
+        "seconds": 0.0010222080163657665,
+        "n_labels": 720,
+        "shift_s": 60.0,
+        "n_gap_targets": 50,
+        "max_extra_s": 7.0,
+        "n_wrapped_targets": 114,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5843,
+        "model": "phate",
+        "seconds": 0.07683341717347503,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5843,
+        "model": "ae",
+        "seconds": 0.711086249910295,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "balanced",
+        "seed": 5843,
+        "model": "grae",
+        "seconds": 0.6656615838874131,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5843,
+        "model": "phate",
+        "seconds": 0.09083116706460714,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5843,
+        "model": "ae",
+        "seconds": 0.6607449580915272,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5843,
+        "model": "grae",
+        "seconds": 0.6599932920653373,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5843,
+        "model": "sup",
+        "seconds": 0.7143867497798055,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5843,
+        "model": "hybrid",
+        "seconds": 0.7460229580756277,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5843,
+        "model": "sup_iw",
+        "seconds": 0.7423653749283403,
+        "steps": 650,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5843,
+        "model": "pca",
+        "seconds": 0.0007043748628348112,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5843,
+        "model": "ridge",
+        "seconds": 0.00037458306178450584,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5843,
+        "model": "bayes",
+        "seconds": 19.30441933288239,
+        "n_labels": 720,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5843,
+        "model": "shifted",
+        "seconds": 0.0010130000300705433,
+        "n_labels": 720,
+        "shift_s": 60.0,
+        "n_gap_targets": 42,
+        "max_extra_s": 6.2,
+        "n_wrapped_targets": 108,
+        "population": "real"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5843,
+        "model": "phate",
+        "seconds": 0.08869162504561245,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5843,
+        "model": "ae",
+        "seconds": 0.661451832856983,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      },
+      {
+        "fold": 1,
+        "coverage": "13to1",
+        "seed": 5843,
+        "model": "grae",
+        "seconds": 0.6603181250393391,
+        "steps": 650,
+        "n_labels": 0,
+        "population": "surrogate"
+      }
+    ],
+    "versions": {
+      "python": "3.12.7",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "h5py": "3.16.0",
+      "torch": "2.15.0",
+      "phate": "2.0.0",
+      "graphtools": "2.1.0",
+      "ripser": "0.6.15",
+      "dreimac": "0.3.0",
+      "statsmodels": "0.15.0",
+      "PyYAML": "6.0.4"
+    }
+  }
+}

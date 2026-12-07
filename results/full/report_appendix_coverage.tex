@@ -1,0 +1,45 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2.5pt}%
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Model & R0 rigid & R1 monotone & R2 kNN & Affine & Head & Recon. MSE \\
+\midrule
+\multicolumn{7}{@{}l@{}}{Balanced coverage, MAE ($^\circ$) and reconstruction MSE} \\
+AE & 47.1 & 35.8 & 12.9 & 31.2 & -- & 0.144 \\
+GRAE & 19.5 & 12.9 & 11.5 & 14.8 & -- & 0.140 \\
+Supervised AE & 24.0 & 12.4 & 11.2 & 15.0 & 11.1 & 0.143 \\
+Hybrid & 15.3 & 11.4 & 11.2 & 12.5 & 11.1 & 0.143 \\
+Bayes (31-D) & -- & -- & -- & -- & 10.7 & -- \\
+Time-shifted labels & -- & -- & 94.5 & -- & -- & -- \\
+\midrule
+\multicolumn{7}{@{}l@{}}{13:1 coverage, MAE ($^\circ$) and reconstruction MSE} \\
+AE & 44.5 & 36.2 & 16.4 & 30.6 & -- & 0.157 \\
+GRAE & 26.1 & 21.2 & 14.8 & 23.7 & -- & 0.155 \\
+Supervised AE & 29.9 & 16.6 & 13.4 & 18.2 & 13.4 & 0.154 \\
+Hybrid & 19.0 & 14.7 & 13.2 & 15.2 & 12.9 & 0.154 \\
+Supervised AE (IW) & 27.6 & 15.9 & 13.4 & 19.0 & 13.1 & 0.155 \\
+Bayes (31-D) & -- & -- & -- & -- & 10.9 & -- \\
+Time-shifted labels & -- & -- & 93.2 & -- & -- & -- \\
+\midrule
+\multicolumn{7}{@{}l@{}}{Scarce-quadrant penalty, 13:1 minus balanced ($^\circ$)} \\
+AE & 34.7 & 34.8 & 17.6 & 33.0 & -- & -- \\
+GRAE & 25.1 & 31.4 & 14.1 & 36.0 & -- & -- \\
+Supervised AE & 20.6 & 17.1 & 10.0 & 16.8 & 9.7 & -- \\
+Hybrid & 15.6 & 13.6 & 9.3 & 12.8 & 7.8 & -- \\
+PCA-2 & 26.3 & 43.9 & 26.6 & 53.4 & -- & -- \\
+PHATE-2 & 17.5 & 18.8 & 13.0 & 24.4 & -- & -- \\
+Ridge (31-D) & -- & -- & -- & -- & 11.3 & -- \\
+Bayes (31-D) & -- & -- & -- & -- & 1.2 & -- \\
+Time-shifted labels & -- & -- & $-$1.5 & -- & -- & -- \\
+Chance & -- & -- & -- & -- & 0.0 & -- \\
+Supervised AE (IW) & 15.6 & 14.1 & 10.0 & 19.4 & 8.4 & -- \\
+\midrule
+\multicolumn{7}{@{}l@{}}{Density exponent $\gamma$ [95\% CI]\quad 0.063 [0.055, 0.071]} \\
+\multicolumn{7}{@{}l@{}}{Arc-length share vs Fisher speed, GRAE, natural: Spearman $\rho$ 0.69 (0.46--0.94, 20 fits)} \\
+\multicolumn{7}{@{}l@{}}{Arc-length share vs Fisher speed, GRAE, balanced: Spearman $\rho$ 0.73 (0.31--0.90, 20 fits)} \\
+\multicolumn{7}{@{}l@{}}{Arc-length share vs Fisher speed, GRAE, 13:1: Spearman $\rho$ 0.65 (0.31--0.88, 20 fits)} \\
+\multicolumn{7}{@{}l@{}}{GRAE metric gap ($^\circ$), paired estimates [95\% CI]} \\
+Coverage & \multicolumn{2}{@{}l@{}}{Recorded} & \multicolumn{2}{@{}l@{}}{Symmetrized} & \multicolumn{2}{@{}l@{}}{Recorded $-$ symmetrized} \\
+Natural & \multicolumn{2}{@{}l@{}}{6.4 [5.5, 7.4]} & \multicolumn{2}{@{}l@{}}{0.3 [0.2, 0.3]} & \multicolumn{2}{@{}l@{}}{6.2 [5.2, 7.1]} \\
+Balanced & \multicolumn{2}{@{}l@{}}{6.6 [5.9, 7.3]} & \multicolumn{2}{@{}l@{}}{0.3 [0.3, 0.3]} & \multicolumn{2}{@{}l@{}}{6.3 [5.6, 7.0]} \\
+13:1 & \multicolumn{2}{@{}l@{}}{4.9 [4.4, 5.4]} & \multicolumn{2}{@{}l@{}}{0.3 [0.2, 0.4]} & \multicolumn{2}{@{}l@{}}{4.6 [4.1, 5.1]} \\
+\bottomrule
+\end{tabular}\endgroup%

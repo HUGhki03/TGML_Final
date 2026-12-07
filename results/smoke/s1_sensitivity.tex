@@ -1,0 +1,54 @@
+\begingroup\fontsize{8}{9}\selectfont\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}l@{}}
+Fold 0, natural occupancy. Sector-balanced circular MAE in degrees. \\
+MAE [seed min, max] above paired difference from registered [95\% CI]. \\
+\begin{tabular}{@{}l*{5}{p{68pt}}@{}}\toprule
+Encoder & Rigid & Monotone & kNN & Affine & Head \\
+\midrule\multicolumn{6}{@{}l}{\textbf{Registered}} \\
+AE & 28.6 \mbox{[28.6, 28.6]} & 23.2 \mbox{[23.2, 23.2]} & 13.2 \mbox{[13.2, 13.2]} & 24.5 \mbox{[24.5, 24.5]} & -- \\
+GRAE & 17.8 \mbox{[17.8, 17.8]} & 11.9 \mbox{[11.9, 11.9]} & 12.0 \mbox{[12.0, 12.0]} & 13.8 \mbox{[13.8, 13.8]} & -- \\
+Sup. AE & 23.8 \mbox{[23.8, 23.8]} & 12.0 \mbox{[12.0, 12.0]} & 11.3 \mbox{[11.3, 11.3]} & 14.5 \mbox{[14.5, 14.5]} & 11.3 \mbox{[11.3, 11.3]} \\
+Hybrid & 16.5 \mbox{[16.5, 16.5]} & 11.8 \mbox{[11.8, 11.8]} & 11.5 \mbox{[11.5, 11.5]} & 12.3 \mbox{[12.3, 12.3]} & 11.6 \mbox{[11.6, 11.6]} \\
+\midrule\multicolumn{6}{@{}l}{\textbf{Z-scored inputs}} \\
+AE & 90.3 \mbox{[90.3, 90.3]} & 90.3 \mbox{[90.3, 90.3]} & 18.3 \mbox{[18.3, 18.3]} & 44.6 \mbox{[44.6, 44.6]} & -- \\
+ & 61.6 \mbox{[58.8, 65.3]} & 67.1 \mbox{[64.7, 69.8]} & 5.1 \mbox{[3.9, 6.2]} & 20.1 \mbox{[17.9, 22.4]} &  \\[1pt]
+GRAE & 67.3 \mbox{[67.3, 67.3]} & 50.6 \mbox{[50.6, 50.6]} & 17.7 \mbox{[17.7, 17.7]} & 29.8 \mbox{[29.8, 29.8]} & -- \\
+ & 49.5 \mbox{[46.4, 52.8]} & 38.7 \mbox{[36.2, 40.9]} & 5.7 \mbox{[4.2, 6.8]} & 16.0 \mbox{[14.5, 17.6]} &  \\[1pt]
+Sup. AE & 69.2 \mbox{[69.2, 69.2]} & 41.0 \mbox{[41.0, 41.0]} & 13.8 \mbox{[13.8, 13.8]} & 14.6 \mbox{[14.6, 14.6]} & 13.5 \mbox{[13.5, 13.5]} \\
+ & 45.4 \mbox{[43.6, 47.8]} & 28.9 \mbox{[26.2, 31.2]} & 2.5 \mbox{[1.7, 3.1]} & 0.1 \mbox{[-1.5, 1.9]} & 2.1 \mbox{[1.4, 2.6]} \\[1pt]
+Hybrid & 57.3 \mbox{[57.3, 57.3]} & 33.6 \mbox{[33.6, 33.6]} & 14.0 \mbox{[14.0, 14.0]} & 13.7 \mbox{[13.7, 13.7]} & 13.8 \mbox{[13.8, 13.8]} \\
+ & 40.8 \mbox{[37.9, 43.9]} & 21.8 \mbox{[19.6, 23.8]} & 2.5 \mbox{[1.9, 3.0]} & 1.4 \mbox{[0.2, 2.4]} & 2.3 \mbox{[1.8, 2.5]} \\[1pt]
+\midrule\multicolumn{6}{@{}l}{\textbf{$\lambda_g=0.01$}} \\
+GRAE & 29.5 \mbox{[29.5, 29.5]} & 24.2 \mbox{[24.2, 24.2]} & 12.2 \mbox{[12.2, 12.2]} & 32.1 \mbox{[32.1, 32.1]} & -- \\
+ & 11.7 \mbox{[10.3, 13.2]} & 12.2 \mbox{[10.9, 13.4]} & 0.2 \mbox{[-0.4, 0.8]} & 18.3 \mbox{[17.1, 19.6]} &  \\[1pt]
+Hybrid & 25.1 \mbox{[25.1, 25.1]} & 12.1 \mbox{[12.1, 12.1]} & 11.7 \mbox{[11.7, 11.7]} & 15.3 \mbox{[15.3, 15.3]} & 11.6 \mbox{[11.6, 11.6]} \\
+ & 8.6 \mbox{[7.7, 9.2]} & 0.3 \mbox{[-0.1, 0.7]} & 0.2 \mbox{[0.0, 0.3]} & 3.0 \mbox{[2.1, 3.7]} & 0.0 \mbox{[-0.3, 0.3]} \\[1pt]
+\midrule\multicolumn{6}{@{}l}{\textbf{$\lambda_g=1.0$}} \\
+GRAE & 17.6 \mbox{[17.6, 17.6]} & 11.7 \mbox{[11.7, 11.7]} & 11.8 \mbox{[11.8, 11.8]} & 13.7 \mbox{[13.7, 13.7]} & -- \\
+ & -0.2 \mbox{[-0.6, 0.3]} & -0.2 \mbox{[-0.4, 0.0]} & -0.1 \mbox{[-0.3, 0.1]} & -0.1 \mbox{[-0.4, 0.2]} &  \\[1pt]
+Hybrid & 14.1 \mbox{[14.1, 14.1]} & 11.5 \mbox{[11.5, 11.5]} & 11.4 \mbox{[11.4, 11.4]} & 12.2 \mbox{[12.2, 12.2]} & 12.6 \mbox{[12.6, 12.6]} \\
+ & -2.4 \mbox{[-2.8, -1.8]} & -0.3 \mbox{[-0.6, -0.1]} & -0.1 \mbox{[-0.3, 0.1]} & -0.1 \mbox{[-0.3, 0.3]} & 1.0 \mbox{[0.0, 1.9]} \\[1pt]
+\midrule\multicolumn{6}{@{}l}{\textbf{$\lambda_s=0.01$}} \\
+Sup. AE & 16.7 \mbox{[16.7, 16.7]} & 13.3 \mbox{[13.3, 13.3]} & 11.7 \mbox{[11.7, 11.7]} & 13.9 \mbox{[13.9, 13.9]} & 15.1 \mbox{[15.1, 15.1]} \\
+ & -7.2 \mbox{[-7.8, -6.1]} & 1.3 \mbox{[0.3, 2.2]} & 0.4 \mbox{[-0.2, 0.7]} & -0.6 \mbox{[-1.3, 0.6]} & 3.7 \mbox{[2.9, 4.7]} \\[1pt]
+Hybrid & 16.6 \mbox{[16.6, 16.6]} & 11.8 \mbox{[11.8, 11.8]} & 11.8 \mbox{[11.8, 11.8]} & 13.4 \mbox{[13.4, 13.4]} & 15.1 \mbox{[15.1, 15.1]} \\
+ & 0.2 \mbox{[-0.2, 0.6]} & 0.0 \mbox{[-0.5, 0.5]} & 0.2 \mbox{[-0.1, 0.5]} & 1.1 \mbox{[0.7, 1.6]} & 3.5 \mbox{[1.8, 5.0]} \\[1pt]
+\midrule\multicolumn{6}{@{}l}{\textbf{$\lambda_s=0.1$}} \\
+Sup. AE & 18.4 \mbox{[18.4, 18.4]} & 12.0 \mbox{[12.0, 12.0]} & 11.6 \mbox{[11.6, 11.6]} & 13.4 \mbox{[13.4, 13.4]} & 11.9 \mbox{[11.9, 11.9]} \\
+ & -5.4 \mbox{[-5.7, -5.0]} & -0.1 \mbox{[-0.4, 0.4]} & 0.2 \mbox{[-0.2, 0.5]} & -1.1 \mbox{[-1.5, -0.6]} & 0.6 \mbox{[0.2, 1.0]} \\[1pt]
+Hybrid & 15.3 \mbox{[15.3, 15.3]} & 11.6 \mbox{[11.6, 11.6]} & 11.6 \mbox{[11.6, 11.6]} & 12.6 \mbox{[12.6, 12.6]} & 13.1 \mbox{[13.1, 13.1]} \\
+ & -1.2 \mbox{[-1.4, -0.9]} & -0.2 \mbox{[-0.4, 0.1]} & 0.1 \mbox{[-0.2, 0.4]} & 0.3 \mbox{[0.0, 0.7]} & 1.5 \mbox{[0.3, 2.4]} \\[1pt]
+\bottomrule\end{tabular} \\[4pt]
+GRAE gaps in degrees [95\% CI] and classification. \\
+\begin{tabular}{@{}lrrr@{}}\toprule
+Condition & $G_I$ & $G_O$ & $G_M$ \\\midrule
+Registered & 0.64 \mbox{[0.08, 0.91]} & -0.03 \mbox{[-0.43, 0.39]} & 5.86 \mbox{[3.81, 7.45]} \\
+ & closed & closed & unresolved \\
+Z-scored inputs & 3.90 \mbox{[2.54, 4.97]} & 32.90 \mbox{[30.99, 35.00]} & 16.71 \mbox{[13.75, 19.18]} \\
+ & closed & open & open \\
+$\lambda_g=0.01$ & 0.85 \mbox{[0.02, 1.46]} & 11.97 \mbox{[10.57, 13.30]} & 5.33 \mbox{[3.71, 6.86]} \\
+ & closed & open & unresolved \\
+$\lambda_g=1.0$ & 0.52 \mbox{[0.14, 0.79]} & -0.10 \mbox{[-0.48, 0.20]} & 5.88 \mbox{[3.85, 7.50]} \\
+ & closed & closed & unresolved \\
+\bottomrule\end{tabular}
+\end{tabular}\endgroup
