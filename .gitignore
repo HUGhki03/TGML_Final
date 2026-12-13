@@ -39,3 +39,6 @@ report/*.synctex.gz
 
 # Course material and TA feedback (not ours to publish; kept locally)
 docs/course/
+
+# Course knowledge map (105 MB, built from course material; kept locally)
+knowledgebackground/

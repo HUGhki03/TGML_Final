@@ -9,6 +9,15 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 
+needs_full = pytest.mark.skipif(
+    not (ROOT / "results/full/h2_predictions.npz").is_file(),
+    reason="Full h2_predictions.npz is git-ignored and written by ./run_all.sh",
+)
+needs_smoke = pytest.mark.skipif(
+    not (ROOT / "results/smoke/h2_predictions.npz").is_file(),
+    reason="Smoke h2_predictions.npz is git-ignored and written by ./run_all.sh --smoke",
+)
+
 
 @pytest.fixture
 def generator(monkeypatch):
@@ -62,6 +71,7 @@ def full_run(tmp_path, monkeypatch, generator):
     return folder
 
 
+@needs_full
 def test_missing_48_label_scores(generator, full_run, tmp_path, capsys):
     path = full_run / "h3_budget.json"
     data = json.loads(path.read_text())
@@ -75,6 +85,7 @@ def test_missing_48_label_scores(generator, full_run, tmp_path, capsys):
     assert not list((tmp_path / "figures").rglob("report_fig*"))
 
 
+@needs_full
 def test_missing_decoy_24(generator, full_run, tmp_path, capsys):
     path = full_run / "h4_titration.json"
     data = json.loads(path.read_text())
@@ -100,6 +111,7 @@ def test_clipped_budget_endpoint(generator, capsys):
     assert "Ridge" in message and "12" in message and "30.98" in message
 
 
+@needs_smoke
 def test_codes_use_figure_fold_and_seed(generator):
     folder = ROOT / "results/smoke"
     meta = json.loads((folder / "h2_table2.json").read_text())
@@ -115,12 +127,11 @@ def test_codes_use_figure_fold_and_seed(generator):
 
 def test_interval_excluding_estimate_draws(generator, tmp_path):
     """A percentile interval above its estimate must still draw (B14f review)."""
-    import matplotlib.pyplot as plt
+    from matplotlib.figure import Figure
     budgets = np.array([12])
     scores = [dict(model=m, readout=r, n_labels=12, sb_mae_deg=28.9, lo_deg=29.88, hi_deg=33.8)
               for (m, r) in generator.SERIES]
-    fig, ax = plt.subplots()
+    ax = Figure().subplots()
     generator._budget(ax, scores, budgets)
     for line in ax.lines[:1]:
         assert np.allclose(line.get_ydata(), [28.9])
-    plt.close(fig)

@@ -1,5 +1,6 @@
 """Checks for configuration, recording integrity, and NWB windowing."""
 
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -30,9 +31,13 @@ def test_download_preserves_existing_file_on_hash_mismatch(tmp_path):
     root = Path(__file__).resolve().parents[1]
     path = tmp_path / "Mouse32-140822.nwb"
     path.write_bytes(b"bad checksum")
+    # Absolute src path: the subprocess runs from tmp_path, and a relative
+    # PYTHONPATH (or a hidden editable-install .pth on iCloud) would not resolve.
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(
+        [str(root / "src"), os.environ.get("PYTHONPATH", "")]).rstrip(os.pathsep)}
     result = subprocess.run(
         [sys.executable, str(root / "scripts/download_data.py"), "--out", str(tmp_path)],
-        capture_output=True, text=True, cwd=tmp_path,
+        capture_output=True, text=True, cwd=tmp_path, env=env,
     )
     assert result.returncode == 1
     assert "sha256" in (result.stdout + result.stderr).lower()

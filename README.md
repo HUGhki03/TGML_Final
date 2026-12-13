@@ -13,10 +13,10 @@ circular loss, and their hybrid. Every 2-D code is scored by a readout
 ladder (rigid, monotone map, kNN) that separates metric, topology and
 information. The full design is in [`docs/proposal.md`](docs/proposal.md).
 
-> Status (2026-12-07): configuration frozen; full run complete and verified
-> (`results/full/`, `figures/full/`); report draft in `report/main.pdf`.
-> Numbers in `results/smoke/` come from a tiny smoke configuration and are not
-> results.
+> Status: final submission (2026-12-13). Full run complete and verified
+> (`results/full/`, `figures/full/`); the submitted report is
+> `report/main.pdf`. Numbers in `results/smoke/` come from a tiny smoke
+> configuration and are not results.
 
 ## Install
 
@@ -35,7 +35,7 @@ tutorial file, 36.6 MB). The download script fetches it from OSF and checks
 its SHA-256:
 
 ```bash
-.venv/bin/python scripts/download_data.py      # -> data/raw/Mouse32-140822.nwb
+PYTHONPATH=src .venv/bin/python scripts/download_data.py   # -> data/raw/Mouse32-140822.nwb
 ```
 
 ## Reproduce
@@ -43,7 +43,24 @@ its SHA-256:
 ```bash
 ./run_all.sh --smoke   # end-to-end check in about 4 minutes (tiny settings)
 ./run_all.sh           # full run, about 1-2 hours: every table and figure
-make -C report         # report/main.pdf (numbers come from results/<run>/numbers.tex)
+make -C report         # report/main.pdf; needs TeX (latexmk or pdflatex)
+```
+
+`make -C report` regenerates numbers and tables from `results/full/`. It
+redraws Fig. 2 only when `results/full/h2_predictions.npz` (written by the full
+run, not tracked) exists; otherwise it keeps the tracked figures.
+
+Single steps need the repository on the Python path (`run_all.sh` sets this
+itself):
+
+```bash
+export PYTHONPATH=src:.
+.venv/bin/python experiments/h3_label_budget.py --smoke    # any one experiment
+.venv/bin/python scripts/freeze_provisional.py             # label-free calibration -> results/calibration/
+.venv/bin/python experiments/h2_models_by_readouts.py --folds 1 \
+    --out results/calibration/h2_fold1 --figdir figures/calibration/h2_fold1   # margin check
+.venv/bin/python slides/animations.py                      # video animations -> figures/full/anim/
+.venv/bin/pytest -q
 ```
 
 Four values the proposal left open were frozen before the full run, without
@@ -60,25 +77,28 @@ Figure and table numbers below are those of `report/main.pdf`.
 | Report output | Script that computes it |
 | --- | --- |
 | Table 1 (H1 audit), appendix Table 8 (bin widths) | `experiments/h1_audit.py` |
-| Table 1 residual and tuning-curve-ring rows | `experiments/h1_residuals.py` |
+| H1 residual analysis (`results/full/h1_residuals.*`; not in the report tables) | `experiments/h1_residuals.py` |
 | Table 2, Table 3 rows G_I/G_O/G_M and C1–C2, Figs. 2 and 4, appendix Table 4 (coverage, H5 symmetrized surrogate, γ, Fisher speed) | `experiments/h2_models_by_readouts.py` |
 | Winding numbers and loop ratios of every code (prose, H2) | `experiments/h2_code_diagnostics.py` |
 | Fig. 3a, Table 3 row C3, appendix Table 5 (label budget, H3) | `experiments/h3_label_budget.py` |
 | Fig. 3b, Table 3 row C4, appendix Fig. 5 and Table 6 (nuisance titration, H4) | `experiments/h4_titration.py` |
 | Untuned units under z-scoring (prose, H4) | `experiments/h4_untuned_zscore.py` |
 | Post-hoc asymmetric-Poisson control (prose, H5; exploratory) | `experiments/x1_poisson_tuning_control.py` |
+| Post-hoc curvature of the code curves and the neural ring (appendix Fig. 6 and Table 9; exploratory) | `experiments/x2_curvature.py` (measures in `src/tgml/curvature.py`) |
 | Appendix Table 7 (fold 1: z-scored inputs, λ grids) | `experiments/s1_sensitivity.py` |
 | Fig. 1 (model schematic) | `report/make_schematic.py` |
 | Compact Figs. 2–3 from the saved results | `report/make_figures.py` |
-| LaTeX for Tables 1–8 | `report/make_tables.py` |
+| LaTeX for Tables 1–9 | `report/make_tables.py` |
 | Every number in the report text (`\rv{...}` macros) | `report/make_numbers.py` |
 | Video animations and slides | `slides/animations.py`, `slides/build_slides.py` |
 
 `./run_all.sh` runs the experiment scripts in order; `make -C report` runs the
 four `report/make_*.py` scripts and builds the PDF.
 
-Every hyperparameter, threshold and seed is in
-[`configs/frozen.yaml`](configs/frozen.yaml). Outputs go to `results/full/`
+Every registered hyperparameter, threshold and seed is in
+[`configs/frozen.yaml`](configs/frozen.yaml); a few numerical constants (bin
+counts for the surrogate and winding diagnostics, quadrature nodes, solver
+tolerances) are function defaults in `src/tgml/`. Outputs go to `results/full/`
 and `figures/full/` (smoke runs: `results/smoke/`, `figures/smoke/`).
 
 ## Layout
@@ -95,6 +115,10 @@ tests/           pytest suite (.venv/bin/pytest -q)
 report/          NeurIPS-format report (LaTeX)
 slides/          video slides
 docs/            proposal, design and plans (course material in docs/course/ is kept locally, not in the repository)
+feasibility_probe/  exploratory probe from the proposal stage; its numbers are not results,
+                 but experiments/h4_titration.py reads probe_results.json (ADn preferred directions)
+tools/, .agents/, .claude/, .codex/, AGENTS.md, CLAUDE.md, AGENT_SETUP.md
+                 AI-agent orchestration and its audit trail; not needed to reproduce anything
 ```
 
 ## How this repository was built

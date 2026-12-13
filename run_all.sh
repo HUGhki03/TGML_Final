@@ -21,7 +21,7 @@ run_step() {
 }
 
 run_step pytest .venv/bin/pytest -q
-for module in h1_audit h1_residuals h2_models_by_readouts h2_code_diagnostics x1_poisson_tuning_control h3_label_budget h4_titration h4_untuned_zscore s1_sensitivity; do
+for module in h1_audit h1_residuals h2_models_by_readouts h2_code_diagnostics x1_poisson_tuning_control x2_curvature h3_label_budget h4_titration h4_untuned_zscore s1_sensitivity; do
     if [[ -f "experiments/$module.py" ]]; then
         run_step "$module" .venv/bin/python "experiments/$module.py" "$@"
     else

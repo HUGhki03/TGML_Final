@@ -15,6 +15,12 @@ from tempfile import NamedTemporaryFile
 from tgml.config import load_config, project_root
 
 
+CURVATURE_MODELS = {
+    "ae": "Ae", "grae": "Grae", "sup": "Sup", "hybrid": "Hyb",
+    "poisson_grae": "Pois", "surrogate_grae": "Surr",
+}
+
+
 ALIASES = {
     "phateT": "cfg-phate-t",
     "steps": "cfg-model-steps",
@@ -199,6 +205,100 @@ def _fold_lag_max(lag: dict, folds: set[str], n_seeds: int) -> float | None:
     return max(peaks, default=None)
 
 
+def _curvature_aliases(source: dict) -> dict[str, str | None]:
+    """Expose descriptive curvature summaries for all fits and matched unit turns."""
+    values: dict[str, str | None] = {}
+
+    def add(alias, path, places=2):
+        *parents, key = path.split(".")
+        location = f"x2_curvature.json {path}"
+        value = _numeric(_mapping(source, *parents).get(key), location)
+        if places == 0 and value is not None and type(value) is not int:
+            print(f"Warning: {location} requires an integer", file=sys.stderr)
+            value = None
+        if value is None:
+            values[alias] = None
+        else:
+            text = str(value) if places == 0 else f"{value:.{places}f}"
+            values[alias] = text.replace("-", "$-$")
+        return value
+
+    def spread(alias, path, places=2):
+        for suffix, field in (("", "mean"), ("Min", "min"), ("Max", "max")):
+            add(alias + suffix, f"{path}.{field}", places)
+
+    primary = add("curvK", "harmonics.primary", 0)
+    if not source:
+        return values
+    sensitivity = add("curvKsens", "harmonics.sensitivity", 0)
+    q = "isoperimetric_quotient"
+    unit_q = "isoperimetric_quotient_unit_turning"
+    turns = "total_abs_curvature"
+    arms = ("ae", "grae", "sup", "hybrid")
+    if primary is not None:
+        natural = f"summary.K{primary}.natural"
+        paired = f"paired.K{primary}.natural"
+        add("curvFits", f"{natural}.grae.n_fits", 0)
+        for model, suffix in CURVATURE_MODELS.items():
+            path = f"{natural}.{model}"
+            spread("curvQ" + suffix, f"{path}.{unit_q}")
+            add("curvQall" + suffix, f"{path}.{q}.mean")
+            spread("curvT" + suffix, f"{path}.{turns}")
+            add("curvUnit" + suffix, f"{path}.n_unit_turning", 0)
+            add("curvNullQ" + suffix, f"{path}.noise_floor.{q}.min")
+            add("curvNullT" + suffix, f"{path}.noise_floor.{turns}.max")
+            if model in arms:
+                add("curvGapQ" + suffix, f"{path}.noise_gap.{q}.min")
+                add("curvGapT" + suffix, f"{path}.noise_gap.{turns}.min")
+                add("curvBelow" + suffix, f"{path}.noise_gap.{q}.n_below", 0)
+            if model in ("grae", "poisson_grae", "surrogate_grae"):
+                add("curvScat" + suffix, f"{path}.rms_residual_rel.mean")
+
+        ordering = f"{natural}.grae.ordering_gap_deg"
+        add("curvGOunitMax", f"{ordering}.unit_turning.max", 1)
+        add("curvGOloopMin", f"{ordering}.other_turning.min", 1)
+        add("curvGOloopMax", f"{ordering}.other_turning.max", 1)
+        add("curvGOloopN", f"{ordering}.other_turning.n_fits", 0)
+        add("curvDScatSurrPoisPos",
+            f"{paired}.surrogate_grae_minus_poisson_grae.rms_residual_rel.n_positive", 0)
+        for pair, suffix in (
+            ("hybrid_minus_grae", "HybGrae"),
+            ("sup_minus_grae", "SupGrae"),
+            ("poisson_grae_minus_grae", "PoisGrae"),
+            ("surrogate_grae_minus_poisson_grae", "SurrPois"),
+            ("surrogate_grae_minus_grae", "SurrGrae"),
+        ):
+            path = f"{paired}.{pair}"
+            spread("curvDQ" + suffix, f"{path}.{q}")
+            add(f"curvDQ{suffix}Pos", f"{path}.{q}.n_positive", 0)
+            if pair != "surrogate_grae_minus_grae":
+                spread("curvDQU" + suffix, f"{path}.{unit_q}")
+                add(f"curvDQU{suffix}Pos", f"{path}.{unit_q}.n_positive", 0)
+                add(f"curvDQU{suffix}N", f"{path}.{unit_q}.n_fits", 0)
+
+        scarce = f"paired.K{primary}.13to1.hybrid_minus_grae"
+        add("curvDQUHybGraeScarce", f"{scarce}.{unit_q}.mean")
+        add("curvDQUHybGraeScarcePos", f"{scarce}.{unit_q}.n_positive", 0)
+        add("curvDQUHybGraeScarceN", f"{scarce}.{unit_q}.n_fits", 0)
+        add("curvDQHybGraeScarcePos", f"{scarce}.{q}.n_positive", 0)
+        add("curvUnitGraeScarce", f"summary.K{primary}.13to1.grae.n_unit_turning", 0)
+
+    if sensitivity is not None and f"K{sensitivity}" in _mapping(source, "summary"):
+        for model, suffix in CURVATURE_MODELS.items():
+            path = f"summary.K{sensitivity}.natural.{model}"
+            add(f"curvQ{suffix}Sens", f"{path}.{unit_q}.mean")
+            add(f"curvT{suffix}Sens", f"{path}.{turns}.mean")
+            if model in arms:
+                add(f"curvGapQ{suffix}Sens", f"{path}.noise_gap.{q}.min")
+        add("curvDQUHybGraeSens", f"paired.K{sensitivity}.natural.hybrid_minus_grae.{unit_q}.mean")
+
+    add("neuralK", "neural_ring.harmonics_max", 0)
+    add("neuralFits", "neural_ring.recorded.summary.natural.n_fits", 0)
+    for population, alias in (("recorded", "neuralT"), ("symmetrized", "neuralTSym")):
+        spread(alias, f"neural_ring.{population}.summary.natural.{turns}", 1)
+    return values
+
+
 def _prose_aliases(data: dict, macros: dict, config: dict, full: bool) -> dict[str, str]:
     # make_tables imports _number for its percentage and p-value formatting.
     from make_tables import NA, _fmt
@@ -250,6 +350,8 @@ def _prose_aliases(data: dict, macros: dict, config: dict, full: bool) -> dict[s
         ("hybHeadTwelve", 12, "hybrid", "head"), ("supHeadTwelve", 12, "sup", "head"),
         ("bayesTwelve", 12, "bayes", "direct"), ("graeRigidTwelve", 12, "grae", "rigid"),
         ("graeRigidFull", config["splits"]["n_train"], "grae", "rigid"),
+        ("hybHeadFull", config["splits"]["n_train"], "hybrid", "head"),
+        ("supHeadFull", config["splits"]["n_train"], "sup", "head"),
     ):
         score = _record(budget, "scores", n_labels=labels, model=model, readout=readout)
         values[alias] = _fmt(_numeric(score.get("sb_mae_deg"),
@@ -324,6 +426,7 @@ def _prose_aliases(data: dict, macros: dict, config: dict, full: bool) -> dict[s
         penalty = _record(symmetry, "scarce_quadrant_penalties", model=model, readout=readout)
         values[alias] = _fmt(_numeric(penalty.get("diff"), f"h5_symmetry.json {model}.{readout}.diff"))
 
+    values.update(_curvature_aliases(_mapping(data, "x2_curvature")))
     if full:
         calibration = _mapping(data, "calibration_fold1", "C1")
         lo, hi = (_numeric(calibration.get(k), f"calibration/h2_fold1/h2_gaps.json C1.{k}")

@@ -9,7 +9,7 @@ from pathlib import Path
 from statistics import mean
 from tempfile import NamedTemporaryFile
 
-from make_numbers import _number
+from make_numbers import CURVATURE_MODELS, _mapping, _number
 from tgml.config import load_config, project_root
 
 
@@ -27,8 +27,9 @@ READOUTS = ("rigid", "monotone", "knn", "affine", "head")
 MODEL_HEADER = ("Model", "R0 rigid", "R1 monotone", "R2 kNN", "Affine", "Head", "Recon. MSE")
 GAPS = ("G_I", "G_O", "G_M")
 C3_DEFINITION = "Sup. $-$ hybrid head, 12"
-SOURCES = ("h1_table1", "h1_residuals", "h2_table2", "h2_gaps", "contrasts",
-           "contrasts_holm", "h3_budget", "h4_titration", "h5_symmetry", "s1_sensitivity")
+SOURCES = ("h1_table1", "h2_table2", "h2_gaps", "contrasts", "contrasts_holm",
+           "h3_budget", "h4_titration", "h5_symmetry", "s1_sensitivity",
+           "x1_poisson_tuning_control")
 
 
 def _finite(value):
@@ -97,48 +98,32 @@ def _loop_cell(rows, key):
     return f"{ratio} ({null}, {p})"
 
 
-def _audit(data, residuals, width):
+def _audit(data, width):
     audit = _at_width(data, width)
-    residual = _at_width(residuals, width)
     lines = [_row("Quantity", "Estimate"), RULE,
              _row(r"HD share of supra-Poisson variance (\%), mean (fold range)",
                   _summary(audit, "supra_poisson_share_frac", "pct", spread=True)),
              _row(r"HD share of square-root-count variance (\%)",
-                  _summary(audit, "sqrt_total_share_frac", "pct")),
-             _row(r"Equal-weight HD $R^2$, recorded / Poisson",
-                  " / ".join(_summary(audit, k, "decimal") for k in
-                             ("equal_weight_r2", "poisson_surrogate_equal_weight_r2")))]
+                  _summary(audit, "sqrt_total_share_frac", "pct"))]
     for key in ("filtered", "unfiltered"):
         lines.append(_row(f"Loop ratio, {key} (null maximum, $p$)", _loop_cell(audit, key)))
-    for label, records, prefix in (("DREiMac", audit, "dreimac"),
-                                   ("Tuning-curve ring", residual, "ring")):
-        lines.append(_row(f"{label}, rigid / monotone MAE ({DEG})",
-                          " / ".join(_summary(records, f"{prefix}_{r}_mae_deg")
-                                     for r in ("rigid", "monotone"))))
-    for label, prefix in (("recorded", ""), ("Poisson", "poisson_")):
-        lines.append(_row(rf"Residual energy, tangent / gain (\%), {label}",
-                          " / ".join(_summary(residual, f"{prefix}{k}_frac", "pct")
-                                     for k in ("tangent", "gain"))))
-    lows = [r.get("supra_poisson_ci_low_frac") for r in audit]
-    highs = [r.get("supra_poisson_ci_high_frac") for r in audit]
-    envelope = NA
-    if lows and all(map(_finite, lows + highs)):
-        envelope = _range(min(lows), max(highs), "pct")
-    lines += [_row(f"Bayesian decoder MAE ({DEG}), fold mean", _summary(audit, "bayesian_mae_deg")),
-              _row(r"Supra-Poisson share, range of fold 95\% CIs (\%)", envelope)]
+    lines.append(_row(f"Circular coordinate (DREiMac), rigid / monotone MAE ({DEG})",
+                      " / ".join(_summary(audit, f"dreimac_{r}_mae_deg")
+                                 for r in ("rigid", "monotone"))))
     return _table("lr", lines)
 
 
-def _model_row(index, coverage, model):
+def _model_row(index, coverage, model, labels=MODELS):
     row = index.get((coverage, model), {})
-    return _row(MODELS[model], *(_fmt(row.get(k)) for k in READOUTS),
+    return _row(labels[model], *(_fmt(row.get(k)) for k in READOUTS),
                 _fmt(row.get("recon_mse"), "decimal"))
 
 
 def _models(index):
-    lines = [_row(*MODEL_HEADER)]
+    labels = {**MODELS, "sup": "Sup. AE", "shifted": "Shifted labels"}
+    lines = [_row("Model", "R0", "R1", "R2", "Aff.", "Head", "MSE")]
     for group in (ARMS, ("pca", "phate"), ("ridge", "bayes", "shifted", "chance")):
-        lines += [RULE, *(_model_row(index, "natural", model) for model in group)]
+        lines += [RULE, *(_model_row(index, "natural", model, labels) for model in group)]
     return _table("lrrrrrr", lines)
 
 
@@ -149,6 +134,15 @@ def _fold_range(record):
     if len(record.get("by_fold", {})) == 1:
         return _fmt(bounds[0])
     return _range(*bounds)
+
+
+def _seed_range(scores):
+    if not scores or not all(map(_finite, scores.values())):
+        return NA
+    values = scores.values()
+    if len(values) == 1:
+        return _fmt(min(values))
+    return _range(min(values), max(values))
 
 
 def _contrast_reading(p, margin, stability, *conditions):
@@ -175,11 +169,11 @@ def _contrasts(data, margin):
     gaps = data["h2_gaps"]
     raw, holm = data["contrasts"], data["contrasts_holm"]
     lines = [_row("Quantity", "Definition", rf"Estimate [95\% CI] ({DEG})",
-                  f"Fold range ({DEG})", "$p$ raw", "$p$ Holm", "Reading"), RULE]
+                  f"Fold range ({DEG})", f"Seed range ({DEG})", "$p$ raw", "$p$ Holm", "Reading"), RULE]
 
-    def add(label, definition, record, spread, p, adjusted, reading):
+    def add(label, definition, record, spread, seeds, p, adjusted, reading):
         lines.append(_row(label, definition, _ci(record), _fold_range(spread),
-                          _fmt(p, "p"), _fmt(adjusted, "p"), reading))
+                          _seed_range(seeds), _fmt(p, "p"), _fmt(adjusted, "p"), reading))
 
     for model in ("grae", "ae"):
         if model == "ae":
@@ -196,8 +190,7 @@ def _contrasts(data, margin):
                 p, adjusted = raw.get("C1"), holm.get("C1")
                 c1 = gaps.get("C1", {})
                 reading += "; C1 " + _contrast_reading(adjusted, margin, c1, (c1, lt))
-            # A paragraph column wraps the combined C1 reading at full-run widths.
-            add(label, definition, record, record, p, adjusted, reading)
+            add(label, definition, record, record, record.get("by_seed_index"), p, adjusted, reading)
         if model == "grae":
             c2 = gaps.get("C2", {})
             c3 = data["h3_budget"].get("C3", {})
@@ -211,12 +204,13 @@ def _contrasts(data, margin):
             )
             for label, definition, record, spread, conditions in records:
                 adjusted = holm.get(label)
-                add(label, definition, record, spread, raw.get(label), adjusted,
+                seeds = None if label == "C2" else spread.get("by_seed")
+                add(label, definition, record, spread, seeds, raw.get(label), adjusted,
                     _contrast_reading(adjusted, margin, spread, *conditions))
-    return _table("llrrrrl", lines)
+    return _table("llrrrrrl", lines)
 
 
-def _coverage(index, symmetry):
+def _coverage(index, symmetry, control):
     lines = [_row(*MODEL_HEADER)]
     for key, title in (("balanced", "Balanced"), ("13to1", "13:1")):
         lines += [RULE, _row(_span(7, f"{title} coverage, MAE ({DEG}) and reconstruction MSE"))]
@@ -244,7 +238,7 @@ def _coverage(index, symmetry):
             estimate = (f"{rho['mean']:.2f} ({rho['min']:.2f}--{rho['max']:.2f}, "
                         f"{count} {fit_label})")
         lines.append(_row(_span(7, rf"Arc-length share vs Fisher speed, GRAE, {label.lower()}: "
-                                   rf"Spearman $\rho$ {estimate}")))
+                                   rf"Spearman $r_s$ {estimate}")))
     lines += [_row(_span(7, rf"GRAE metric gap ({DEG}), paired estimates [95\% CI]")),
               _row("Coverage", _span(2, "Recorded"), _span(2, "Symmetrized"),
                    _span(2, "Recorded $-$ symmetrized"))]
@@ -252,7 +246,61 @@ def _coverage(index, symmetry):
         gaps = symmetry.get("grae_metric_gap_deg", {}).get(coverage, {})
         lines.append(_row(label, *(_span(2, _ci(gaps.get(key, {})))
                                    for key in ("real", "surrogate", "real_minus_surrogate"))))
+    poisson = control.get("grae_gaps_deg", {}).get("asymmetric_poisson", {})
+    lines.append(_row(_span(7, "Natural, own tuning with Poisson noise (post hoc): $G_M$ "
+                            + _ci(poisson.get("G_M", {})))))
     return _table("lrrrrrr", lines)
+
+
+def _curvature_range(record, places=2):
+    values = [record.get(key) for key in ("mean", "min", "max")]
+    if not all(_finite(v) and not isinstance(v, bool) for v in values):
+        return NA
+    avg, lo, hi = (f"{v:.{places}f}".replace("-", "$-$") for v in values)
+    return f"{avg} ({lo}--{hi})"
+
+
+def _neural_ring(ring):
+    recorded = _mapping(ring, "recorded", "summary", "natural")
+    symmetrized = _mapping(ring, "symmetrized", "summary", "natural")
+    units, limit, fits = ring.get("n_units"), ring.get("harmonics_max"), recorded.get("n_fits")
+    dimension = f"{units}-D" if type(units) is int else "--{}-D"
+    bound = rf"$K\le{limit}$" if type(limit) is int else r"$K\le$--"
+    count = str(fits) if type(fits) is int else NA
+    recorded_t = _curvature_range(_mapping(recorded, "total_abs_curvature"), 1)
+    symmetrized_t = _curvature_range(_mapping(symmetrized, "total_abs_curvature"), 1)
+    return (f"Neural tuning ring ({dimension}, per-unit {bound}, {count} fits), "
+            rf"total abs.\ curvature in turns: recorded {recorded_t}; symmetrized {symmetrized_t}"
+            r"; any non-planar ring has $T>1$, so not comparable with the codes")
+
+
+def _curvature(data):
+    labels = {**MODELS, "poisson_grae": "GRAE, Poisson, recorded tuning",
+              "surrogate_grae": "GRAE, Poisson, symmetrized tuning"}
+    lines = [_row("Code", r"Turning $\pm1$", r"Isoperimetric $Q$ (turning $\pm1$ fits)",
+                  r"Total abs.\ curvature (turns)")]
+    orders = _mapping(data, "harmonics")
+    primary, sensitivity = orders.get("primary"), orders.get("sensitivity")
+    if type(primary) is not int:
+        # Without the primary order, even a partial export gets the empty template.
+        data, primary = {}, None
+    blocks = [(primary, "as the arc-length shares")]
+    if type(sensitivity) is int and f"K{sensitivity}" in _mapping(data, "summary"):
+        blocks.append((sensitivity, "sensitivity"))
+    for order, title in blocks:
+        label = f"$K={order}$" if order is not None else "$K=$" + NA
+        lines += [RULE, _row(_span(4, f"Fourier order {label} ({title})"))]
+        natural = _mapping(data, "summary", f"K{order}", "natural")
+        for model in CURVATURE_MODELS:
+            record = _mapping(natural, model)
+            unit, fits = record.get("n_unit_turning"), record.get("n_fits")
+            count = f"{unit}/{fits}" if type(unit) is int and type(fits) is int else NA
+            q = _mapping(record, "isoperimetric_quotient_unit_turning")
+            turns = _mapping(record, "total_abs_curvature")
+            lines.append(_row(labels[model], count, _curvature_range(q), _curvature_range(turns)))
+
+    lines += [RULE, _row(_span(4, _neural_ring(_mapping(data, "neural_ring"))))]
+    return _table("lrrr", lines)
 
 
 def _budget(data, budgets):
@@ -375,17 +423,18 @@ def _sensitivity(data, config):
 
 
 def write_tables(directory: Path, config: dict) -> None:
-    """Write eight tabular snippets, replacing each file atomically in directory."""
+    """Write nine tabular snippets, replacing each file atomically in directory."""
     data = {}
-    for name in SOURCES:
+    for name in (*SOURCES, "x2_curvature"):
         path = directory / f"{name}.json"
         data[name] = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     index = {(r.get("coverage"), r.get("model")): r for r in data["h2_table2"].get("rows", [])}
     tables = {
-        "table1": _audit(data["h1_table1"], data["h1_residuals"], config["data"]["bin_s"]),
+        "table1": _audit(data["h1_table1"], config["data"]["bin_s"]),
         "table2": _models(index),
         "contrasts": _contrasts(data, config["stats"]["margin_deg"]),
-        "appendix_coverage": _coverage(index, data["h5_symmetry"]),
+        "appendix_coverage": _coverage(index, data["h5_symmetry"], data["x1_poisson_tuning_control"]),
+        "appendix_curvature": _curvature(_mapping(data, "x2_curvature")),
         "appendix_budget": _budget(data["h3_budget"], config["label_budget"]["n_labels"]),
         # Keep the registered dose grid visible even when a smoke run skips a dose.
         "appendix_titration": _titration(data["h4_titration"], load_config()),

@@ -7,6 +7,7 @@ from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
 from pptx.slide import Slide
+from pptx.text.text import _Paragraph
 from pptx.util import Inches, Pt
 
 
@@ -38,6 +39,15 @@ def _read_outline(path: Path) -> list[SlideContent]:
     return slides
 
 
+def _set_font(paragraph: _Paragraph, name: str, size: int, color: str) -> None:
+    # PowerPoint can override paragraph defaults with placeholder styles.
+    for font in [paragraph.font, *(run.font for run in paragraph.runs)]:
+        font.name = name
+        font.size = Pt(size)
+        font.color.rgb = RGBColor.from_string(color)
+        font.bold = False
+
+
 def _add_figures(slide: Slide, root: Path, images: list[str]) -> None:
     left, top = Inches(5.28), Inches(1.56)
     width, height = Inches(7.58), Inches(5.45)
@@ -64,9 +74,7 @@ def _add_figures(slide: Slide, root: Path, images: list[str]) -> None:
             frame.text = f"Missing figure\n{relative_path}"
             for p in frame.paragraphs:
                 p.alignment = PP_ALIGN.CENTER
-                p.font.name = "Arial"
-                p.font.size = Pt(18)
-                p.font.color.rgb = RGBColor.from_string("3E5A62")
+                _set_font(p, "Arial", 18, "3E5A62")
 
 
 def _add_content(slide: Slide, content: SlideContent, root: Path, cover: bool) -> None:
@@ -79,10 +87,7 @@ def _add_content(slide: Slide, content: SlideContent, root: Path, cover: bool) -
     title.text_frame.word_wrap = True
     title.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
     heading = title.text_frame.paragraphs[0]
-    heading.font.name = "Georgia"
-    heading.font.size = Pt(43 if cover else 36)
-    heading.font.color.rgb = RGBColor.from_string("FFFFFF" if cover else "104B55")
-    heading.font.bold = False
+    _set_font(heading, "Georgia", 43 if cover else 36, "FFFFFF" if cover else "104B55")
 
     body = slide.placeholders[1]
     body.left = Inches(0.68)
@@ -98,9 +103,7 @@ def _add_content(slide: Slide, content: SlideContent, root: Path, cover: bool) -
         p = frame.paragraphs[0] if i == 0 else frame.add_paragraph()
         p.text = text
         p.level = 0
-        p.font.name = "Arial"
-        p.font.size = Pt(22 if content.images else 27)
-        p.font.color.rgb = RGBColor.from_string("FFFFFF" if cover else "1F323A")
+        _set_font(p, "Arial", 22 if content.images else 27, "FFFFFF" if cover else "1F323A")
         p.space_after = Pt(18)
     if cover:
         fill = slide.background.fill

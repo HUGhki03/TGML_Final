@@ -9,12 +9,14 @@ from tgml.config import load_config
 
 ROOT = Path(__file__).resolve().parents[1]
 SMOKE = ROOT / "results/smoke"
+FULL = ROOT / "results/full"
 NAMES = ("table1", "table2", "contrasts", "appendix_coverage", "appendix_budget",
-         "appendix_titration", "appendix_sensitivity", "appendix_binwidth")
+         "appendix_titration", "appendix_sensitivity", "appendix_binwidth",
+         "appendix_curvature")
 
 
-def read_json(name):
-    return json.loads((SMOKE / f"{name}.json").read_text())
+def read_json(name, directory=SMOKE):
+    return json.loads((directory / f"{name}.json").read_text())
 
 
 @pytest.fixture
@@ -27,7 +29,11 @@ def generate(tmp_path, monkeypatch):
         for source in SMOKE.glob("*.json"):
             (tmp_path / source.name).write_bytes(source.read_bytes())
         for name, data in (replacements or {}).items():
-            (tmp_path / f"{name}.json").write_text(json.dumps(data))
+            path = tmp_path / f"{name}.json"
+            if data is None:
+                path.unlink(missing_ok=True)
+            else:
+                path.write_text(json.dumps(data))
         write_tables(tmp_path, load_config(smoke=True))
         return {key: (tmp_path / f"report_{key}.tex").read_text() for key in NAMES}
 
@@ -39,6 +45,83 @@ def rows(table):
             if " & " in line and line.endswith(r" \\")]
 
 
+CURVATURE_LABELS = ["AE", "GRAE", "Supervised AE", "Hybrid",
+                    "GRAE, Poisson, recorded tuning", "GRAE, Poisson, symmetrized tuning"]
+
+
+@pytest.fixture
+def curvature():
+    def block(q, turns):
+        models = ("ae", "grae", "sup", "hybrid", "poisson_grae", "surrogate_grae")
+        return {"natural": {
+            model: {
+                "n_fits": 20, "n_unit_turning": n,
+                "isoperimetric_quotient": {"mean": .62, "min": .42, "max": .92},
+                "isoperimetric_quotient_unit_turning": {"mean": q, "min": q - .1, "max": q + .1},
+                "total_abs_curvature": {"mean": turns, "min": turns - .1, "max": turns + .2},
+            } for model, n in zip(models, (16, 17, 18, 19, 20, 15), strict=True)
+        }}
+
+    def population(avg, lo, hi):
+        return {"summary": {"natural": {
+            "n_fits": 20, "total_abs_curvature": {"mean": avg, "min": lo, "max": hi}}}}
+
+    return {
+        "harmonics": {"primary": 6, "sensitivity": 4},
+        "summary": {"K4": block(.744, 1.131), "K6": block(.8, 1.2)},
+        "neural_ring": {"n_units": 31, "harmonics_max": 8,
+                        "recorded": population(3, 2.5, 3.5),
+                        "symmetrized": population(2.32, 2.18, 2.4)},
+    }
+
+
+def test_curvature_blocks_and_neural_ring(generate, curvature):
+    table = generate({"x2_curvature": curvature})["appendix_curvature"]
+    assert r"\begin{tabular}{@{}lrrr@{}}" in table
+    head, primary, sensitivity, neural = table.split("\\midrule\n")
+    assert rows(head) == [["Code", r"Turning $\pm1$", r"Isoperimetric $Q$ (turning $\pm1$ fits)",
+                           r"Total abs.\ curvature (turns)"]]
+    for block, title, q, turns in (
+        (primary, "$K=6$ (as the arc-length shares)", "0.80 (0.70--0.90)", "1.20 (1.10--1.40)"),
+        (sensitivity, "$K=4$ (sensitivity)", "0.74 (0.64--0.84)", "1.13 (1.03--1.33)"),
+    ):
+        assert block.startswith(r"\multicolumn{4}{@{}l@{}}{Fourier order " + title + r"} \\")
+        assert rows(block) == [[label, count, q, turns] for label, count in zip(
+            CURVATURE_LABELS, ("16/20", "17/20", "18/20", "19/20", "20/20", "15/20"), strict=True)]
+    assert neural.startswith(
+        r"\multicolumn{4}{@{}l@{}}{Neural tuning ring (31-D, per-unit $K\le8$, 20 fits), "
+        r"total abs.\ curvature in turns: recorded 3.0 (2.5--3.5); symmetrized 2.3 (2.2--2.4)"
+        r"; any non-planar ring has $T>1$, so not comparable with the codes} \\")
+
+
+def test_curvature_missing_cells_and_no_sensitivity_summary(generate, curvature):
+    del curvature["summary"]["K4"]
+    models = curvature["summary"]["K6"]["natural"]
+    del models["hybrid"]
+    models["ae"]["n_unit_turning"] = 0
+    models["ae"]["isoperimetric_quotient_unit_turning"] = dict.fromkeys(("mean", "min", "max"))
+    models["grae"]["total_abs_curvature"]["max"] = float("inf")
+    table = generate({"x2_curvature": curvature})["appendix_curvature"]
+    assert table.count("Fourier order") == 1 and "sensitivity" not in table
+    assert rows(table)[1] == ["AE", "0/20", "--", "1.20 (1.10--1.40)"]
+    assert rows(table)[2] == ["GRAE", "17/20", "0.80 (0.70--0.90)", "--"]
+    assert rows(table)[4] == ["Hybrid", "--", "--", "--"]
+
+
+def test_curvature_absent_or_missing_primary_preserves_other_tables(generate, curvature):
+    present = generate({"x2_curvature": curvature})
+    del curvature["harmonics"]["primary"]
+    for source in (None, curvature):
+        output = generate({"x2_curvature": source})
+        table = output.pop("appendix_curvature")
+        assert len(output) == 8 and output == {k: present[k] for k in output}
+        assert table.count("Fourier order") == 1
+        assert "Fourier order $K=$-- (as the arc-length shares)" in table
+        assert rows(table)[1:] == [[label, "--", "--", "--"] for label in CURVATURE_LABELS]
+        assert (r"Neural tuning ring (--{}-D, per-unit $K\le$--, -- fits), "
+                r"total abs.\ curvature in turns: recorded --; symmetrized --") in table
+
+
 def degree(x):
     return f"{x:.1f}".replace("-", "$-$")
 
@@ -47,14 +130,15 @@ def pval(x):
     return "$<$0.001" if x < 0.001 else f"{x:.3f}"
 
 
-def test_every_table2_cell_uses_the_natural_pooled_score(generate):
-    output = rows(generate()["table2"])[1:]
-    data = {r["model"]: r for r in read_json("h2_table2")["rows"]
+def check_table2(table, directory):
+    header, *output = rows(table)
+    assert header == ["Model", "R0", "R1", "R2", "Aff.", "Head", "MSE"]
+    data = {r["model"]: r for r in read_json("h2_table2", directory)["rows"]
             if r["coverage"] == "natural"}
-    models = [("AE", "ae"), ("GRAE", "grae"), ("Supervised AE", "sup"),
+    models = [("AE", "ae"), ("GRAE", "grae"), ("Sup. AE", "sup"),
               ("Hybrid", "hybrid"), ("PCA-2", "pca"), ("PHATE-2", "phate"),
               ("Ridge (31-D)", "ridge"), ("Bayes (31-D)", "bayes"),
-              ("Time-shifted labels", "shifted"), ("Chance", "chance")]
+              ("Shifted labels", "shifted"), ("Chance", "chance")]
     assert [row[0] for row in output] == [label for label, key in models]
     for (_, model), (_, *cells) in zip(models, output, strict=True):
         r = data[model]
@@ -62,6 +146,10 @@ def test_every_table2_cell_uses_the_natural_pooled_score(generate):
         expected = ["--" if x is None else degree(x) for x in values]
         expected.append("--" if r["recon_mse"] is None else f"{r['recon_mse']:.3f}")
         assert cells == expected
+
+
+def test_every_table2_cell_uses_the_natural_pooled_score(generate):
+    check_table2(generate()["table2"], SMOKE)
 
 
 def test_shifted_coverage_scores_and_penalty_use_knn(generate):
@@ -76,7 +164,7 @@ def test_shifted_coverage_scores_and_penalty_use_knn(generate):
 
 
 def test_contrasts_reading_column_is_single_line(generate):
-    assert r"\begin{tabular}{@{}llrrrrl@{}}" in generate()["contrasts"]
+    assert r"\begin{tabular}{@{}llrrrrrl@{}}" in generate()["contrasts"]
 
 
 def test_every_contrast_uses_paired_interval_range_and_direction(generate):
@@ -106,22 +194,25 @@ def test_every_contrast_uses_paired_interval_range_and_direction(generate):
         if r:
             interval = f"{degree(r['diff'])} [{degree(r['lo'])}, {degree(r['hi'])}]"
         assert row[0] == label
-        assert row[2:] == [interval, degree(spread[0]) if spread else "--",
-                           pval(p) if p is not None else "--",
-                           pval(adjusted) if adjusted is not None else "--", reading]
+        assert row[2:4] == [interval, degree(spread[0]) if spread else "--"]
+        assert row[5:] == [pval(p) if p is not None else "--",
+                          pval(adjusted) if adjusted is not None else "--", reading]
 
 
 def test_missing_keys_and_unstable_fold_range(generate):
     models = read_json("h2_table2")
     del models["rows"][0]["rigid"]
     c3 = read_json("h3_budget")
+    del c3["C3"]["by_seed"]
     c3["C3"].update(fold_range=[2, 9], by_fold={"0": 2, "1": 9}, unstable=True)
     out = generate({"h2_table2": models, "h3_budget": c3, "contrasts_holm": {},
-                    "s1_sensitivity": {}, "h1_table1": {}, "h5_symmetry": {}})
+                    "s1_sensitivity": {}, "h1_table1": {}, "h5_symmetry": {},
+                    "x1_poisson_tuning_control": {}})
     assert rows(out["table2"])[1][1] == "--"
     row = next(row for row in rows(out["contrasts"]) if row[0] == "C3")
     assert row[3] == "2.0--9.0"
-    assert row[5] == "--" and "unstable" in row[6]
+    assert row[4] == row[6] == "--" and "unstable" in row[7]
+    assert r"(post hoc): $G_M$ --" in out["appendix_coverage"]
     assert "--" in out["appendix_sensitivity"]
 
 
@@ -185,17 +276,15 @@ def test_opposing_interval_and_contrasts_own_instability(
     assert row[-1] == f"{prefix}{expected}; unstable"
 
 
-def test_fold_summaries_exclude_other_widths_and_envelope_the_cis(generate):
+def test_fold_summaries_exclude_other_widths(generate):
     data = {"rows": [
-        dict(bin_s=width, fold=i, supra_poisson_share_frac=value,
-             supra_poisson_ci_low_frac=value-.05, supra_poisson_ci_high_frac=value+.10)
+        dict(bin_s=width, fold=i, supra_poisson_share_frac=value)
         for width, i, value in [(0.2, 0, .50), (.2, 1, .70), (1., 0, .10)]]}
     tables = generate({"h1_table1": data})
     result = rows(tables["table1"])
     assert result[1][0].endswith(r"(\%), mean (fold range)")
     assert r"Supra-Poisson share (\%), mean (fold range)" in tables["appendix_binwidth"]
     assert result[1][1] == "60.0 (50.0--70.0)"
-    assert result[-1][1] == "45.0--80.0"
 
 
 def test_appendices_preserve_distinct_seed_ranges_and_missing_dose(generate):
@@ -269,7 +358,7 @@ def full_tables(tmp_path, monkeypatch):
     from make_tables import SOURCES, write_tables
 
     for name in SOURCES:
-        source = ROOT / "results/full" / f"{name}.json"
+        source = FULL / f"{name}.json"
         if not source.exists():
             pytest.skip(f"Full output {source.name} is absent")
         (tmp_path / source.name).write_bytes(source.read_bytes())
@@ -277,8 +366,42 @@ def full_tables(tmp_path, monkeypatch):
     return {key: (tmp_path / f"report_{key}.tex").read_text() for key in NAMES}
 
 
-def test_full_table1_names_bayes_fold_mean(full_tables):
-    assert [r"Bayesian decoder MAE ($^\circ$), fold mean", "10.6"] in rows(full_tables["table1"])
+def test_full_table1_audit_rows(full_tables):
+    assert [row[0] for row in rows(full_tables["table1"])] == [
+        "Quantity",
+        r"HD share of supra-Poisson variance (\%), mean (fold range)",
+        r"HD share of square-root-count variance (\%)",
+        "Loop ratio, filtered (null maximum, $p$)",
+        "Loop ratio, unfiltered (null maximum, $p$)",
+        r"Circular coordinate (DREiMac), rigid / monotone MAE ($^\circ$)",
+    ]
+
+
+def test_full_table2_headers_labels_and_scores(full_tables):
+    check_table2(full_tables["table2"], FULL)
+    assert rows(full_tables["appendix_sensitivity"])[0] == [
+        "Encoder", "R0 rigid", "R1 monotone", "R2 kNN", "Affine", "Head"]
+
+
+def test_full_contrast_seed_ranges(full_tables):
+    header, *body = rows(full_tables["contrasts"])
+    assert header[3:5] == [r"Fold range ($^\circ$)", r"Seed range ($^\circ$)"]
+    gaps = read_json("h2_gaps", FULL)
+    seeds = {}
+    for model in ("grae", "ae"):
+        for gap in ("G_I", "G_O", "G_M"):
+            label = f"{model.upper()} ${gap}$"
+            if (model, gap) == ("grae", "G_I"):
+                label += " (C1)"
+            seeds[label] = gaps[model][gap]["by_seed_index"]
+    seeds["C3"] = read_json("h3_budget", FULL)["C3"]["by_seed"]
+    seeds["C4"] = read_json("h4_titration", FULL)["C4"]["spread"]["by_seed"]
+    expected = {"C2": "--"}
+    for label, scores in seeds.items():
+        low, *_, high = sorted(scores.values())
+        expected[label] = f"{degree(low)}--{degree(high)}"
+    assert len(body) == len(expected)
+    assert {row[0]: row[4] for row in body} == expected
 
 
 def test_full_coverage_reports_fisher_speed_after_gamma(full_tables):
@@ -288,7 +411,17 @@ def test_full_coverage_reports_fisher_speed_after_gamma(full_tables):
                                    ("0.69 (0.46--0.94", "0.73 (0.31--0.90", "0.65 (0.31--0.88"),
                                    strict=True):
         assert r"\multicolumn{7}" in line
-        assert rf"Arc-length share vs Fisher speed, GRAE, {label}: Spearman $\rho$ {values}, 20 fits)" in line
+        assert rf"Arc-length share vs Fisher speed, GRAE, {label}: Spearman $r_s$ {values}, 20 fits)" in line
+
+
+def test_full_coverage_poisson_control_follows_13to1(full_tables):
+    control = read_json("x1_poisson_tuning_control", FULL)
+    gap = control["grae_gaps_deg"]["asymmetric_poisson"]["G_M"]
+    estimate = f"{degree(gap['diff'])} [{degree(gap['lo'])}, {degree(gap['hi'])}]"
+    lines = full_tables["appendix_coverage"].splitlines()
+    i = next(i for i, line in enumerate(lines) if line.startswith("13:1 &"))
+    assert lines[i + 1] == (r"\multicolumn{7}{@{}l@{}}{Natural, own tuning with Poisson noise "
+                            r"(post hoc): $G_M$ " + estimate + r"} \\")
 
 
 def test_full_budget_reports_sector_errors(full_tables):

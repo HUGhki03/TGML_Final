@@ -70,6 +70,151 @@ def generate(generator, monkeypatch, tmp_path, capsys):
     return run
 
 
+@pytest.fixture
+def curvature_source(tmp_path):
+    smoke = tmp_path / "results/smoke"
+    smoke.mkdir(parents=True)
+    path = smoke / "x2_curvature.json"
+    for source in (ROOT / "results/smoke").glob("*.json"):
+        if source.name != path.name:
+            (smoke / source.name).symlink_to(source)
+    (smoke / "h3_budget.csv").symlink_to(ROOT / "results/smoke/h3_budget.csv")
+
+    def block(offset):
+        models = ("ae", "grae", "sup", "hybrid", "poisson_grae", "surrogate_grae")
+        natural = {}
+        for i, model in enumerate(models):
+            x = offset + i / 100
+            natural[model] = {
+                "n_fits": 19 + i, "n_unit_turning": 16 + i,
+                "isoperimetric_quotient_unit_turning": {
+                    "mean": .80 + x, "min": .70 + x, "max": .90 + x},
+                "isoperimetric_quotient": {"mean": .60 + x, "min": .50, "max": .99},
+                "total_abs_curvature": {"mean": 1.2 + x, "min": 1.1 + x, "max": 1.4 + x},
+                "noise_floor": {"isoperimetric_quotient": {"mean": .99, "min": .92 + x},
+                                "total_abs_curvature": {"mean": 1., "max": 1.02 + x}},
+                "noise_gap": {"isoperimetric_quotient": {"min": .2 + x, "n_below": 14 + i},
+                              "total_abs_curvature": {"min": .3 + x}},
+                "rms_residual_rel": {"mean": .4 + x},
+            }
+        natural["grae"]["ordering_gap_deg"] = {
+            "unit_turning": {"max": 3.24},
+            "other_turning": {"min": 7.86, "max": 11.01, "n_fits": 3}}
+        return {"natural": natural, "13to1": {"grae": {"n_unit_turning": 12}}}
+
+    pairs = ("hybrid_minus_grae", "poisson_grae_minus_grae",
+             "surrogate_grae_minus_poisson_grae", "surrogate_grae_minus_grae", "sup_minus_grae")
+    paired = {key: {"n_fits": 20, "isoperimetric_quotient": {
+        "mean": .04 + i / 100, "min": -.06 - i / 100, "max": .25 + i / 100,
+        "n_positive": 13 + i}, "isoperimetric_quotient_unit_turning": {
+            "mean": .01 + i / 100, "min": -.2 - i / 100, "max": .3 + i / 100,
+            "n_positive": 8 + i, "n_fits": 15 + i},
+        "rms_residual_rel": {"n_positive": 5 + i}} for i, key in enumerate(pairs)}
+    scarce = {"hybrid_minus_grae": {
+        "isoperimetric_quotient": {"n_positive": 9},
+        "isoperimetric_quotient_unit_turning": {"mean": -.013, "n_positive": 5, "n_fits": 11}}}
+    data = {
+        "harmonics": {"primary": 7, "sensitivity": 3}, "rows": [{}] * 21,
+        "summary": {"K7": block(0), "K3": block(-.1)},
+        "paired": {"K7": {"natural": paired, "13to1": scarce},
+                   "K3": {"natural": {"hybrid_minus_grae": {
+                       "isoperimetric_quotient_unit_turning": {"mean": .066}}}}},
+        "neural_ring": {
+            "n_units": 31, "harmonics_max": 8,
+            "recorded": {"summary": {"natural": {"n_fits": 18, "total_abs_curvature": {
+                "mean": 3.01, "min": 2.53, "max": 3.5}}}},
+            "symmetrized": {"summary": {"natural": {"n_fits": 18, "total_abs_curvature": {
+                "mean": 2.3, "min": 2.2, "max": 2.39}}}},
+        },
+    }
+    path.write_text(json.dumps(data))
+    return path
+
+
+def test_all_curvature_aliases_and_absent_source(generate, curvature_source):
+    values, warnings = generate("smoke")
+    assert "x2_curvature.json" not in warnings
+    expected = {
+        "curvK": "7", "curvKsens": "3", "curvFits": "20", "neuralK": "8", "neuralFits": "18",
+        "neuralT": "3.0", "neuralTMin": "2.5", "neuralTMax": "3.5",
+        "neuralTSym": "2.3", "neuralTSymMin": "2.2", "neuralTSymMax": "2.4",
+        "curvDQUHybGraeSens": "0.07", "curvDQUHybGraeScarce": "$-$0.01",
+        "curvDQUHybGraeScarcePos": "5", "curvDQUHybGraeScarceN": "11",
+        "curvDQHybGraeScarcePos": "9", "curvUnitGraeScarce": "12",
+        "curvScatGrae": "0.41", "curvScatPois": "0.44", "curvScatSurr": "0.45",
+        "curvDScatSurrPoisPos": "7", "curvGOunitMax": "3.2", "curvGOloopMin": "7.9",
+        "curvGOloopMax": "11.0", "curvGOloopN": "3",
+    }
+    for i, suffix in enumerate(("Ae", "Grae", "Sup", "Hyb", "Pois", "Surr")):
+        expected.update({
+            f"curvQ{suffix}": f"0.8{i}", f"curvQ{suffix}Min": f"0.7{i}",
+            f"curvQ{suffix}Max": f"0.9{i}", f"curvQall{suffix}": f"0.6{i}",
+            f"curvT{suffix}": f"1.2{i}", f"curvT{suffix}Min": f"1.1{i}",
+            f"curvT{suffix}Max": f"1.4{i}", f"curvUnit{suffix}": str(16 + i),
+            f"curvNullQ{suffix}": f"0.9{2 + i}", f"curvNullT{suffix}": f"1.0{2 + i}",
+            f"curvQ{suffix}Sens": f"0.7{i}", f"curvT{suffix}Sens": f"1.1{i}",
+        })
+    for i, suffix in enumerate(("Ae", "Grae", "Sup", "Hyb")):
+        expected.update({f"curvGapQ{suffix}": f"0.2{i}", f"curvGapQ{suffix}Sens": f"0.1{i}",
+                         f"curvGapT{suffix}": f"0.3{i}", f"curvBelow{suffix}": str(14 + i)})
+    for i, suffix in enumerate(("HybGrae", "PoisGrae", "SurrPois", "SurrGrae", "SupGrae")):
+        prefix = "curvDQ" + suffix
+        expected.update({prefix: f"0.0{4 + i}", prefix + "Min": f"$-$0.{6 + i:02d}",
+                         prefix + "Max": f"0.2{5 + i}", prefix + "Pos": str(13 + i)})
+        if suffix != "SurrGrae":
+            prefix = "curvDQU" + suffix
+            expected.update({prefix: f"0.0{1 + i}", prefix + "Min": f"$-$0.2{i}",
+                             prefix + "Max": f"0.3{i}", prefix + "Pos": str(8 + i),
+                             prefix + "N": str(15 + i)})
+    assert {k: v for k, v in values.items() if k.startswith(("curv", "neural"))} == expected
+
+    curvature_source.unlink()
+    absent, warnings = generate("smoke")
+    assert "x2_curvature.json" in warnings
+    assert "fisherRho" in absent
+    assert absent == {k: v for k, v in values.items()
+                      if k not in expected and not k.startswith("x2_curvature-")}
+
+
+def test_partial_curvature_warns_at_json_location_and_keeps_siblings(generate, curvature_source):
+    data = json.loads(curvature_source.read_text())
+    del data["summary"]["K3"]
+    natural = data["summary"]["K7"]["natural"]
+    natural["grae"]["isoperimetric_quotient_unit_turning"]["mean"] = None
+    natural["sup"]["noise_floor"]["total_abs_curvature"]["max"] = float("inf")
+    natural["ae"]["n_unit_turning"] = 16.5
+    del natural["grae"]["noise_gap"]
+    del natural["grae"]["ordering_gap_deg"]["other_turning"]["min"]
+    del natural["poisson_grae"]["rms_residual_rel"]
+    del data["paired"]["K7"]["natural"]["sup_minus_grae"]["isoperimetric_quotient_unit_turning"]
+    del data["paired"]["K7"]["13to1"]
+    del natural["hybrid"]
+    data["paired"]["K7"]["natural"]["hybrid_minus_grae"]["isoperimetric_quotient"]["min"] = None
+    data["neural_ring"]["recorded"]["summary"]["natural"]["total_abs_curvature"]["min"] = None
+    curvature_source.write_text(json.dumps(data))
+    values, warnings = generate("smoke")
+    assert values["curvKsens"] == "3" and "summary.K3" not in warnings
+    assert not any(k.startswith("curv") and k.endswith("Sens") for k in values)
+    assert values["curvQallGrae"] == "0.61" and values["neuralT"] == "3.0"
+    for alias, path in (
+        ("curvQGrae", "summary.K7.natural.grae.isoperimetric_quotient_unit_turning.mean"),
+        ("curvNullTSup", "summary.K7.natural.sup.noise_floor.total_abs_curvature.max"),
+        ("curvUnitAe", "summary.K7.natural.ae.n_unit_turning"),
+        ("curvUnitHyb", "summary.K7.natural.hybrid.n_unit_turning"),
+        ("curvGapQGrae", "summary.K7.natural.grae.noise_gap.isoperimetric_quotient.min"),
+        ("curvGOloopMin", "summary.K7.natural.grae.ordering_gap_deg.other_turning.min"),
+        ("curvScatPois", "summary.K7.natural.poisson_grae.rms_residual_rel.mean"),
+        ("curvDQUSupGraeN", "paired.K7.natural.sup_minus_grae."
+                            "isoperimetric_quotient_unit_turning.n_fits"),
+        ("curvDQHybGraeScarcePos", "paired.K7.13to1.hybrid_minus_grae.isoperimetric_quotient."
+                                   "n_positive"),
+        ("curvDQHybGraeMin", "paired.K7.natural.hybrid_minus_grae.isoperimetric_quotient.min"),
+        ("neuralTMin", "neural_ring.recorded.summary.natural.total_abs_curvature.min"),
+    ):
+        assert alias not in values and alias in warnings
+        assert f"x2_curvature.json {path}" in warnings
+
+
 @pytest.mark.skipif(not (ROOT / "results/full/h2_gaps.json").is_file(),
                     reason="full gap results unavailable")
 def test_full_prose_aliases_match_source_json(generate, tmp_path):
@@ -157,6 +302,31 @@ def test_full_prose_aliases_match_source_json(generate, tmp_path):
     assert {name: macros.get(name) for name in expected} == expected
 
 
+def test_full_head_aliases_match_budget_and_table2(generate, tmp_path):
+    from make_tables import write_tables
+    from tgml.config import load_config
+
+    run = tmp_path / "results/full"
+    run.mkdir(parents=True)
+    for name in ("h2_table2.json", "h3_budget.json"):
+        source = ROOT / "results/full" / name
+        if not source.is_file():
+            pytest.skip(f"full {name} unavailable")
+        (run / name).symlink_to(source)
+    config = load_config()
+    write_tables(run, config)
+    table = (run / "report_table2.tex").read_text().splitlines()
+    scores = json.loads((run / "h3_budget.json").read_text())["scores"]
+    values, _ = generate("full")
+    for alias, model, label in (("hybHeadFull", "hybrid", "Hybrid"),
+                                ("supHeadFull", "sup", "Sup. AE")):
+        score = next(r["sb_mae_deg"] for r in scores
+                     if r["n_labels"] == config["splits"]["n_train"]
+                     and r["model"] == model and r["readout"] == "head")
+        head = next(row for row in table if row.startswith(label + " &")).split(" & ")[5]
+        assert values[alias] == f"{score:.1f}" == head
+
+
 def test_partial_smoke_run_keeps_only_available_aliases(generate, tmp_path):
     smoke = tmp_path / "results/smoke"
     smoke.mkdir(parents=True)
@@ -173,6 +343,7 @@ def test_partial_smoke_run_keeps_only_available_aliases(generate, tmp_path):
     assert (values.get("xGM"), values.get("xGMhi")) == ("3.2", "4.1")
     assert "marginHW" not in values
     for name in ("xGMlo", "followThirtyOne", "hdShare", "bayes", "Bscrambled",
+                 "hybHeadFull", "supHeadFull",
                  "windAE", "windGRAE", "zUntunedDB", "zUntunedDBlo", "zUntunedDBhi", "zUntunedShare"):
         assert name not in values
         assert name in warnings

@@ -9,7 +9,7 @@ TEXFLAGS := -interaction=nonstopmode -halt-on-error -file-line-error
 RUN := $(or $(shell sed -n 's/^\\newcommand{\\run}{\([^}]*\)}.*/\1/p' main.tex),smoke)
 NUMBERS := ../results/$(RUN)/numbers.tex
 TABLE_NAMES := table1 table2 contrasts appendix_coverage appendix_budget \
-               appendix_titration appendix_sensitivity appendix_binwidth
+               appendix_titration appendix_sensitivity appendix_binwidth appendix_curvature
 TABLES := $(addprefix ../results/$(RUN)/report_,$(addsuffix .tex,$(TABLE_NAMES)))
 
 REPORT_FIGURES := $(foreach name,report_fig2_codes report_fig3_budget_titration,$(addprefix ../figures/$(RUN)/$(name).,pdf png))
@@ -41,7 +41,11 @@ $(REPORT_FIGURES): report-figures
 	@test -f $@
 
 report-figures: make_figures.py
-	cd .. && .venv/bin/python report/make_figures.py --run $(RUN)
+	if test -f ../results/$(RUN)/h2_predictions.npz; then \
+		cd .. && .venv/bin/python report/make_figures.py --run $(RUN); \
+	else \
+		echo "h2_predictions.npz absent: keeping the tracked report figures"; \
+	fi
 
 $(SCHEMATIC).pdf: make_schematic.py ../configs/frozen.yaml
 	cd .. && .venv/bin/python report/make_schematic.py
