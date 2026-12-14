@@ -4,6 +4,9 @@ What a geometry-regularized autoencoder recovers of the head-direction circle.
 Final project for CPSC 4840/6440 Geometric and Topological Methods in Machine
 Learning (Fall 2026).
 
+**Video (5 min):** https://youtu.be/3JBnRTl49c0 ·
+**Report:** [`report/main.pdf`](report/main.pdf)
+
 The project asks at which level (information, topology, metric) the
 label-free geometry of thalamic head-direction (HD) activity matches the HD
 circle, and when behavioral labels become necessary. One autoencoder family
@@ -116,6 +119,8 @@ tolerances) are function defaults in `src/tgml/`. Outputs go to `results/full/`
 and `figures/full/` (smoke runs: `results/smoke/`, `figures/smoke/`).
 
 ## Video
+
+Watch: https://youtu.be/3JBnRTl49c0
 
 The course video is built by code from [`video/script.yaml`](video/script.yaml)
 (narration, on-screen text and storyboard; every number on screen is a macro of
