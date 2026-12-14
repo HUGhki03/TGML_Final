@@ -46,6 +46,19 @@ PYTHONPATH=src .venv/bin/python scripts/download_data.py   # -> data/raw/Mouse32
 make -C report         # report/main.pdf; needs TeX (latexmk or pdflatex)
 ```
 
+Each `experiments/*.py` script fits what it needs and evaluates on the held-out
+blocks in the same command; there is no separate checkpoint or evaluation
+step. Four scripts also read a prediction archive that is not tracked, so run
+the script that writes it first, as `run_all.sh` does: `h2_code_diagnostics`,
+`x1_poisson_tuning_control` and `x2_curvature` read
+`results/full/h2_predictions.npz` (from `h2_models_by_readouts`), and
+`h4_untuned_zscore` reads `results/full/h4_predictions.npz` (from
+`h4_titration`). The tracked `results/full/run_all.log` is the console output
+of the registered full run (`./run_all.sh 2>&1 | tee results/full/run_all.log`:
+tests, `h1_audit`, `h1_residuals`, `h2_models_by_readouts`, `h3_label_budget`,
+`h4_titration`, `s1_sensitivity`); the scripts added to `run_all.sh` afterwards
+(`h2_code_diagnostics`, `h4_untuned_zscore`, `x1_poisson_tuning_control`,
+`x2_curvature`) were run one at a time and are not in that log.
 `make -C report` regenerates numbers and tables from `results/full/`. It
 redraws Fig. 2 only when `results/full/h2_predictions.npz` (written by the full
 run, not tracked) exists; otherwise it keeps the tracked figures.
@@ -59,7 +72,7 @@ export PYTHONPATH=src:.
 .venv/bin/python scripts/freeze_provisional.py             # label-free calibration -> results/calibration/
 .venv/bin/python experiments/h2_models_by_readouts.py --folds 1 \
     --out results/calibration/h2_fold1 --figdir figures/calibration/h2_fold1   # margin check
-.venv/bin/python slides/animations.py                      # video animations -> figures/full/anim/
+.venv/bin/python slides/animations.py                      # animations for the fallback slides -> figures/full/anim/
 .venv/bin/pytest -q
 ```
 
@@ -83,14 +96,15 @@ Figure and table numbers below are those of `report/main.pdf`.
 | Fig. 3a, Table 3 row C3, appendix Table 5 (label budget, H3) | `experiments/h3_label_budget.py` |
 | Fig. 3b, Table 3 row C4, appendix Fig. 5 and Table 6 (nuisance titration, H4) | `experiments/h4_titration.py` |
 | Untuned units under z-scoring (prose, H4) | `experiments/h4_untuned_zscore.py` |
-| Post-hoc asymmetric-Poisson control (prose, H5; exploratory) | `experiments/x1_poisson_tuning_control.py` |
+| Post-hoc asymmetric-Poisson control (prose, H5, and the last row of appendix Table 4; exploratory) | `experiments/x1_poisson_tuning_control.py` |
 | Post-hoc curvature of the code curves and the neural ring (appendix Fig. 6 and Table 9; exploratory) | `experiments/x2_curvature.py` (measures in `src/tgml/curvature.py`) |
 | Appendix Table 7 (fold 1: z-scored inputs, λ grids) | `experiments/s1_sensitivity.py` |
 | Fig. 1 (model schematic) | `report/make_schematic.py` |
 | Compact Figs. 2–3 from the saved results | `report/make_figures.py` |
 | LaTeX for Tables 1–9 | `report/make_tables.py` |
 | Every number in the report text (`\rv{...}` macros) | `report/make_numbers.py` |
-| Video animations and slides | `slides/animations.py`, `slides/build_slides.py` |
+| Video (narrated and silent mp4, built by code; see below) | `video/make_video.sh` (`video/build.py`, `video/blender/render_all.sh`) |
+| Fallback slides and their animations | `slides/animations.py`, `slides/build_slides.py` |
 
 `./run_all.sh` runs the experiment scripts in order; `make -C report` runs the
 four `report/make_*.py` scripts and builds the PDF.
@@ -100,6 +114,24 @@ Every registered hyperparameter, threshold and seed is in
 counts for the surrogate and winding diagnostics, quadrature nodes, solver
 tolerances) are function defaults in `src/tgml/`. Outputs go to `results/full/`
 and `figures/full/` (smoke runs: `results/smoke/`, `figures/smoke/`).
+
+## Video
+
+The course video is built by code from [`video/script.yaml`](video/script.yaml)
+(narration, on-screen text and storyboard; every number on screen is a macro of
+`results/full/numbers.tex`). It needs the full run and a second environment,
+kept apart from the pinned analysis environment because Blender's Python module
+needs Python 3.13:
+
+```bash
+python3.13 -m venv .venv-video && .venv-video/bin/pip install -r video/requirements-video.txt
+.venv-video/bin/python video/tts.py    # narration with the local Kokoro voice (model files: see video/README.md) -> video/cache/audio/
+video/blender/render_all.sh            # 3-D shots (Blender Cycles) -> video/cache/blender/
+./video/make_video.sh                  # -> video/out/tgml_final_narrated.mp4 and ..._silent_captioned.mp4
+```
+
+Details, draft mode and how to re-record the narration over the silent version:
+[`video/README.md`](video/README.md). The mp4 files and caches are not tracked.
 
 ## Layout
 
@@ -113,7 +145,8 @@ results/         JSON/CSV/LaTeX outputs (smoke/, full/, calibration/)
 figures/         figures written by the scripts
 tests/           pytest suite (.venv/bin/pytest -q)
 report/          NeurIPS-format report (LaTeX)
-slides/          video slides
+slides/          fallback slides for a live recording
+video/           code-built course video (script, 2-D scenes, Blender shots, composition)
 docs/            proposal, design and plans (course material in docs/course/ is kept locally, not in the repository)
 feasibility_probe/  exploratory probe from the proposal stage; its numbers are not results,
                  but experiments/h4_titration.py reads probe_results.json (ADn preferred directions)

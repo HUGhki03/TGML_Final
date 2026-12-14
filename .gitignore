@@ -7,9 +7,11 @@ data/raw/*
 results/**/*.npz
 results/**/*.pt
 results/**/cache/
+figures/exploratory/
 
 # Python
 .venv/
+.venv-video/
 __pycache__/
 *.pyc
 *.egg-info/
@@ -42,3 +44,7 @@ docs/course/
 
 # Course knowledge map (105 MB, built from course material; kept locally)
 knowledgebackground/
+
+# Video build (frames, audio, mp4; rebuilt by video/make_video.sh)
+video/cache/
+video/out/

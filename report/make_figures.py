@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sys
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -9,9 +10,15 @@ import matplotlib as mpl
 import numpy as np
 from matplotlib.figure import Figure
 
-from tgml.config import load_config
-
 ROOT = Path(__file__).resolve().parents[1]
+if __name__ == "__main__":
+    # The report Makefile puts only src/ on PYTHONPATH.
+    sys.path.insert(0, str(ROOT))
+
+from experiments.h2_models_by_readouts import ARC_HARMONICS
+from tgml.config import load_config
+from tgml.decoders import harmonics
+
 BUDGET_CEILING_DEG = 30
 STYLE = {"font.size": 7, "axes.titlesize": 8, "axes.linewidth": 0.55,
          "xtick.major.size": 2.5, "ytick.major.size": 2.5, "pdf.fonttype": 42}
@@ -51,10 +58,15 @@ def codes(folder: Path) -> Figure:
     path = folder / "h2_predictions.npz"
     with _source(path, f"{fold}_theta and {prefix}_*_code"), np.load(path) as arrays:
         angle = np.mod(arrays[f"{fold}_theta"], 2 * np.pi)
+        design = harmonics(angle, ARC_HARMONICS)
+        sectors = harmonics(np.arange(12) * np.pi / 6, ARC_HARMONICS)
         for ax, (key, title) in zip(axes, MODELS.items(), strict=True):
             z = arrays[f"{prefix}_{key}_code"]
             cloud = ax.scatter(*z.T, c=angle, cmap="twilight", vmin=0, vmax=2*np.pi,
                                s=.8, linewidths=0, rasterized=True)
+            coefs = np.linalg.lstsq(design, z, rcond=None)[0]
+            ax.plot(*(sectors @ coefs).T, "o", ms=3, mfc="white", mec="black",
+                    mew=0.5, zorder=3)
             ax.set(aspect="equal", adjustable="datalim", title=title)
             ax.set_axis_off()
     fig.text(.025, .14, "Code axes\n(arbitrary units)", va="center")

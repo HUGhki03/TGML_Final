@@ -101,13 +101,13 @@ def _loop_cell(rows, key):
 def _audit(data, width):
     audit = _at_width(data, width)
     lines = [_row("Quantity", "Estimate"), RULE,
-             _row(r"HD share of supra-Poisson variance (\%), mean (fold range)",
+             _row(r"HD share, supra-Poisson var. (\%)",
                   _summary(audit, "supra_poisson_share_frac", "pct", spread=True)),
-             _row(r"HD share of square-root-count variance (\%)",
+             _row(r"HD share, sqrt-count var. (\%)",
                   _summary(audit, "sqrt_total_share_frac", "pct"))]
     for key in ("filtered", "unfiltered"):
-        lines.append(_row(f"Loop ratio, {key} (null maximum, $p$)", _loop_cell(audit, key)))
-    lines.append(_row(f"Circular coordinate (DREiMac), rigid / monotone MAE ({DEG})",
+        lines.append(_row(f"Loop ratio, {key} (null max, $p$)", _loop_cell(audit, key)))
+    lines.append(_row(f"Circ.\\ coordinate, rigid / monotone ({DEG})",
                       " / ".join(_summary(audit, f"dreimac_{r}_mae_deg")
                                  for r in ("rigid", "monotone"))))
     return _table("lr", lines)
@@ -263,15 +263,12 @@ def _curvature_range(record, places=2):
 def _neural_ring(ring):
     recorded = _mapping(ring, "recorded", "summary", "natural")
     symmetrized = _mapping(ring, "symmetrized", "summary", "natural")
-    units, limit, fits = ring.get("n_units"), ring.get("harmonics_max"), recorded.get("n_fits")
+    units = ring.get("n_units")
     dimension = f"{units}-D" if type(units) is int else "--{}-D"
-    bound = rf"$K\le{limit}$" if type(limit) is int else r"$K\le$--"
-    count = str(fits) if type(fits) is int else NA
     recorded_t = _curvature_range(_mapping(recorded, "total_abs_curvature"), 1)
     symmetrized_t = _curvature_range(_mapping(symmetrized, "total_abs_curvature"), 1)
-    return (f"Neural tuning ring ({dimension}, per-unit {bound}, {count} fits), "
-            rf"total abs.\ curvature in turns: recorded {recorded_t}; symmetrized {symmetrized_t}"
-            r"; any non-planar ring has $T>1$, so not comparable with the codes")
+    return (rf"Neural tuning ring ({dimension}), $T$ in turns: "
+            rf"recorded {recorded_t}; symmetrized {symmetrized_t}")
 
 
 def _curvature(data):

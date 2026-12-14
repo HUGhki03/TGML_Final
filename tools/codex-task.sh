@@ -11,7 +11,9 @@
 #   --local           Run as a separate `codex exec` process (model/effort/
 #                     sandbox options apply).
 #   --model <m>       Override CODEX_MODEL (local runs only).
-#   --effort <e>      Effort for this run: low|medium|high|xhigh|max|ultra.
+#   --effort <e>      Effort for this run: low|medium|high|xhigh|max|ultra,
+#                     or persistent (GPT-6.3-Astra only: keeps working on a
+#                     long task; never reached by auto-escalation).
 #                     If omitted: the brief's "Effort:" line (implementation
 #                     runs), then CODEX_EFFORT_IMPLEMENT, or
 #                     CODEX_EFFORT_VERIFY with --review. Local runs only.
@@ -67,8 +69,8 @@ if [ -z "$effort" ]; then
   effort_from="agents.env"
 fi
 case "$effort" in
-  ''|low|medium|high|xhigh|max|ultra) ;;
-  *) die "unknown effort '$effort' (use low|medium|high|xhigh|max|ultra)" ;;
+  ''|low|medium|high|xhigh|max|ultra|persistent) ;;
+  *) die "unknown effort '$effort' (use low|medium|high|xhigh|max|ultra|persistent)" ;;
 esac
 
 # Pick the transport: flag > agents.env (per mode) > local.

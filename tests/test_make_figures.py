@@ -125,6 +125,32 @@ def test_codes_use_figure_fold_and_seed(generator):
             np.testing.assert_allclose(artist.get_array(), np.mod(predictions[f"{prefix}_theta"], 2*np.pi))
 
 
+@pytest.mark.parametrize("run", [pytest.param("smoke", marks=needs_smoke),
+                                 pytest.param("full", marks=needs_full)])
+def test_codes_show_fourier_means_every_30_degrees(generator, run):
+    from experiments.h2_models_by_readouts import ARC_HARMONICS
+    from tgml.decoders import harmonics
+
+    folder = ROOT / "results" / run
+    meta = json.loads((folder / "h2_table2.json").read_text())
+    fold = f"f{meta['figure_fold']}"
+    models = ("ae", "grae", "sup", "hybrid", "surrogate_grae")
+    panels = generator.codes(folder).axes[:-1]
+    with np.load(folder / "h2_predictions.npz") as predictions:
+        angle = np.mod(predictions[f"{fold}_theta"], 2 * np.pi)
+        design = harmonics(angle, ARC_HARMONICS)
+        sectors = harmonics(np.deg2rad(np.arange(0, 360, 30)), ARC_HARMONICS)
+        for ax, model in zip(panels, models, strict=True):
+            z = predictions[f"{fold}_s{meta['figure_seed_index']}_natural_{model}_code"]
+            expected = sectors @ np.linalg.lstsq(design, z, rcond=None)[0]
+            marks, = ax.lines
+            assert marks.get_marker() == "o" and marks.get_linestyle() == "None"
+            assert marks.get_markerfacecolor() == "white" and marks.get_markersize() == 3
+            assert marks.get_markeredgecolor() == "black" and marks.get_markeredgewidth() == .5
+            assert marks.get_zorder() > ax.collections[0].get_zorder()
+            np.testing.assert_allclose(marks.get_xydata(), expected, atol=1e-12)
+
+
 def test_interval_excluding_estimate_draws(generator, tmp_path):
     """A percentile interval above its estimate must still draw (B14f review)."""
     from matplotlib.figure import Figure

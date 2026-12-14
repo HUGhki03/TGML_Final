@@ -1,0 +1,331 @@
+# Video script and storyboard (written by Claude; built by video/build.py).
+#
+# One entry per scene. `narration` is spoken verbatim, one caption per list
+# item. Text budget (third version): captions carry the words. Besides
+# captions, section tabs, the title card and the end card, a frame shows only
+# the short labels in `on_screen` plus axis titles with units, tick numbers and
+# legend entries; no sentences, no text column, no provenance notes. `{name}`
+# is the macro `name` in results/full/numbers.tex (the verified report
+# numbers) and is never typed by hand. `visual` describes what moves;
+# `must_show` lists what a reviewer will look for in the frames. Total running
+# time must stay at or under 4:55.
+meta:
+  title: "Is the learned ring the head-direction circle?"
+  author: "Xiuqi Qian"
+  course: "CPSC 6440 · Geometric and Topological Methods in Machine Learning"
+  repo: "github.com/HUGhki03/TGML_Final"
+  max_total_s: 295
+  engine: "kokoro"          # local neural voice (kokoro-onnx); "say" selects the macOS voice below
+  kokoro_voice: "af_heart"
+  kokoro_speed: 1.08
+  voice: "Daniel"            # macOS fallback engine; must be listed by `say -v ?`
+  voice_fallbacks: ["Samantha", "Karen"]
+  rate_wpm: 185
+  # Spoken form of words the synthetic voice would spell out (captions keep the written form).
+  pronounce: {GRAE: "gray", "GRAE's": "gray's", PHATE: "fate"}
+
+scenes:
+  - id: s1_hook
+    section: problem
+    lead_in_s: 2.5          # title card
+    heading: "Is the learned ring the head-direction circle?"
+    narration:
+      - "When a mouse turns its head, neurons deep in its thalamus keep track of where it is facing."
+      - "Here are thirty-one of them, recorded while the animal explores."
+      - "Slice their activity into fifths of a second. Each slice is one point. Colour it by head direction, and the points trace a ring."
+      - "The surprising part? Methods that never see the head angle find this ring too."
+    on_screen:
+      - "{meta.author} CPSC 6440"
+    visual: >
+      3-D hero shot (Blender), one short in-scene tag. Left: an arena disc seen from
+      above with a head arrow turning with the tracked angle over a real 20 s
+      clip. Centre: the 31 units as radial bars at their preferred directions,
+      lighting up with the real window counts. Then the camera pulls to the
+      population state space: every held-out window as a point in the first
+      three principal components, coloured by head direction, with the
+      current state as a bright marker that travels round the ring as the
+      head turns. After the title, a large key follows the same tracked
+      angle. It gives way to 25 columns of observed spike counts ordered by
+      preferred direction. A bracket advances every 200 ms, then one
+      column contracts into a point. The grey cloud gains its angle colours
+      as the key returns on the colour cue.
+      The cloud briefly loses its colour as the voice describes learning
+      without the angle, then regains it before the cut.
+    must_show: ["head arrow driven by tracked angle", "31 units firing", "tracked key and 200 ms count strip", "3-D ring of points coloured by head direction", "moving state marker"]
+
+  - id: s2_question
+    section: problem
+    heading: "Three ways a ring can match a circle"
+    narration:
+      - "But is that ring really the head-direction circle? It can match in three ways."
+      - "Information: can you decode the angle from the ring at all?"
+      - "Topology: is it one loop, in the right order?"
+      - "Metric: do equal turns of the head cover equal distances along it?"
+      - "This matters wherever labels are missing. In sleep, for instance, there is no head angle to measure."
+    on_screen:
+      - "Information"
+      - "Topology"
+      - "Metric"
+    visual: >
+      The ring from scene 1 settles into a plane and three large panels light
+      up in turn, each titled by one word and showing the same label-free
+      code ring. Information: a query point and its neighbours vote for an
+      angle on a dial coloured like the head-angle legend. Topology: the ring
+      is swept once in colour order next to a folded figure-eight whose sweep
+      breaks (marked with a cross, no words). Metric: twelve ticks, one per
+      30 degrees of head angle, sit unevenly on the ring and evenly on a
+      reference circle, with matching ticks joined by thin lines. Last
+      caption, no words: the three panels dissolve and a centre vignette shows the
+      arena with the head arrow and the angle dial fading to a question mark
+      while the ring keeps being traced (sleep: activity without a label).
+    must_show: ["three one-word panels, each with its own animation", "even versus uneven ticks for the metric level", "wordless sleep vignette in the last caption"]
+
+  - id: s3_approach
+    section: approach
+    heading: "One autoencoder, four losses, one readout ladder"
+    narration:
+      - "To find out, I train one autoencoder, four ways."
+      - "All four squeeze the thirty-one neurons down to a two-dimensional code. Only the loss changes."
+      - "The plain autoencoder just reconstructs its input."
+      - "GRAE, the geometry-regularized autoencoder, also pulls the code toward PHATE, a label-free diffusion embedding."
+      - "The supervised model fits the tracked angle. The hybrid does both."
+      - "Then every code climbs down the same readout ladder. Nearest neighbours test information. A monotone readout, which stretches but never reorders, tests topology. A rigid readout, just a rotation and a reflection, tests the metric."
+      - "Each step down costs some accuracy. I call that gap real only if its whole interval sits above five degrees, a margin fixed before the main run."
+    on_screen:
+      - "{cfg-data-expected_units-adn} neurons"
+      - "2-D code"
+      - "AE"
+      - "GRAE"
+      - "supervised"
+      - "hybrid"
+      - "PHATE"
+      - "head angle"
+      - "neighbours"
+      - "monotone"
+      - "rigid"
+      - "{margin}°"
+      - "closed"
+      - "unresolved"
+      - "open"
+    visual: >
+      An animated model schematic drawn natively (it replaces the static
+      report figure; it must still read as the model schematic and stay on
+      screen for the whole scene). Captions 0-1: 31 input bars driven by real
+      window counts feed an encoder funnel, a 2-D code panel with real
+      held-out code points coloured by head angle, and a decoder funnel to 31
+      illustrative reconstructed bars; activity pulses travel along the arrows. Four chips
+      AE, GRAE, supervised, hybrid sit above and light as each arm is named.
+      Caption 2: the reconstruction comparison (input bars against output
+      bars) glows. Caption 3: a plain ring icon stands for PHATE and
+      springs pull the code points toward it. Caption 4: a head-angle dial
+      connects to the code (supervised), then both links glow (hybrid).
+      Caption 5: the schematic shrinks to the upper part and three rungs
+      appear as animated icons, one per sentence: neighbours (a query point
+      polls its nearest neighbours), monotone (ticks slide along the ring,
+      order kept), rigid (the whole ring turns and flips onto the reference
+      circle). Caption 6: under the ladder, a degree axis with the 5 degree
+      margin line appears before three example intervals tagged closed, unresolved and
+      open.
+    must_show: ['animated model schematic with encoder, 2-D code and decoder on screen for the whole scene', four arms lit as named, three readout rungs as animated icons, decision-rule graphic with the 5 degree margin during the last caption]
+
+  - id: s4_codes
+    section: approach       # tabs advance in one direction; scoring starts in s6
+    tail_s: 2.0             # hold the final codes
+    heading: "Codes form a ring without labels"
+    narration:
+      - "Watch two label-free codes take shape during one training run, coloured by a head direction neither model ever sees."
+      - "The plain autoencoder keeps the information, but folds the circle over itself."
+      - "Add the geometry term, and the code opens into one ordered ring."
+    on_screen:
+      - "AE"
+      - "GRAE"
+      - "step {steps}"
+    visual: >
+      Two large panels, AE and GRAE, held-out codes of one fit, filling the
+      width. Points move smoothly from initialization to the last step
+      (dense snapshots, eased), with a counter of the form 'step 320 / 650'
+      and a thin progress bar. A head-angle wheel with four ticks, a 0°
+      mark and a counterclockwise arrow sits in the heading band. Second caption: the fold of the
+      AE code is traced by a pulsing outline with an arrow (no words). Third
+      caption: a colour-ordered sweep runs once round the GRAE ring and its
+      open centre shows two expanding ripples. Both marks stay to the end.
+    must_show: [points moving through training, step counter, AE fold marked without words as its caption starts, GRAE ring sweep as its caption starts]
+
+  - id: s5_challenges
+    section: challenges
+    heading: "What was hard, and what failed"
+    narration:
+      - "Three things were hard."
+      - "First, the supervised model is trained on the very angle it is scored on. So the deciding comparisons are ones where that gives it no advantage."
+      - "Second, neighbouring windows are correlated. So I test on contiguous blocks with twenty-second guards, and bootstrap in blocks of the same length."
+      - "Third, at this window length, persistent homology finds one clear loop only after sparse points are filtered away."
+      - "And some things simply failed. Three predictions, about rare directions, sampling density, and the decoy you will see shortly. The label-free circular coordinate also did worse than in my pilot. All of it is reported, with no re-tuning."
+    on_screen:
+      - "{guard} s guards"
+      - "filtered {loopF}"
+      - "unfiltered {loopU}"
+      - "null"
+      - "rare directions {aeScarceKnn}°"
+      - "density γ={gamma}"
+      - "{cfg-nuisance-decoy_k-0} decoys {BdecoySixteen}°"
+      - "pilot {pilot}° → {dreiRigid}°"
+    visual: >
+      Three large cards appear one at a time and share the stage, numbered
+      1, 2, 3 by a badge, with no card titles or sentences; each animation
+      fills its card. Card 1: the supervised arm's own angle head is struck
+      out and the shared readout ladder lights instead. Card 2: the real
+      session timeline (tgml.splits) cut into five contiguous blocks with
+      guard bands, the test block highlighted in turn, then bootstrap blocks
+      being resampled; one short label, '20 s guards'. Card 3: a point cloud
+      loses its sparse points and a loop closes, next to two pairs of
+      persistence-ratio bars (filtered, unfiltered) against the null maximum.
+      Last caption: the cards shrink to a strip and four mini-graphics hop in
+      as their clauses are spoken, each with one short label: a wheel with
+      one faint quadrant (rare directions), a tilted trend line (density), a
+      second ring pulling on the code (decoy), each with a red cross, then
+      two bars, pilot and full run, joined by an amber 'not equal' sign.
+    must_show: ['three challenges, each with a large animation and no sentences', session timeline with five blocks and guards, 'three failed predictions and the pilot discrepancy as mini-graphics, each with its number']
+
+  - id: s6_main
+    section: results
+    pauses: {3: 1.2, 5: 1.2}   # time for the morph and for the surrogate swap
+    heading: "Right topology, wrong metric"
+    narration:
+      - "Now, the main result."
+      - "GRAE's label-free code decodes head direction with a twelve-degree average error. That is only half a degree behind the supervised code."
+      - "And it is an ordered ring: the ordering gap is under two degrees."
+      - "But it is not metric. Equal turns of the head are not equal steps along the ring. Read it with a rotation alone, and you lose over six degrees more."
+      - "Pooled over the five test blocks, that gap clears the five-degree margin, though in two blocks it does not."
+      - "Why? Simulate cells that all respond alike, with evenly spaced preferred directions, and the gap vanishes. The ring becomes almost a perfect circle."
+      - "So the distortion follows the uneven tuning of the recorded cells."
+    on_screen:
+      - "GRAE {graeKnn}°"
+      - "supervised {supervisedKnn}°"
+      - "Bayes {bayes}°"
+      - "information {GI}°"
+      - "ordering {GO}°"
+      - "metric {GM}°"
+      - "{margin}°"
+      - "simulated {surGM}°"
+    visual: >
+      3-D hero shot (Blender): the code ring with a bead every 30 degrees of
+      head angle, its morph to a circle by arc length with offset arcs, then
+      the recorded and the simulated ring side by side. In-scene text is
+      limited to 'recorded cells' and 'simulated cells'. The first panel
+      compares GRAE and supervised kNN errors on the same degree axis,
+      with a bracket for their difference and a thin Bayes reference tick.
+      Captions 2 to 3 show one horizontal gap bar per level on a shared degree
+      axis with tick numbers, each with its interval drawn as a whisker and
+      one short label, appearing when the narration names it (metric as
+      'over six degrees' is spoken), with the dashed 5 degree margin line;
+      caption 4, five fold dots on the metric bar, the two under the margin
+      in a different colour; caption 5, the metric bar of the simulated
+      cells collapsing to almost zero. Subscripts are typeset, never shown
+      as raw underscores.
+    must_show: ['code ring with uneven 30-degree beads', 'GRAE and supervised kNN bars with a Bayes tick', 'morph to circle by arc length with offset arcs', 'three gap bars with interval whiskers and the 5 degree margin', five fold dots, recorded and simulated rings labelled at the end]
+
+  - id: s7_labels
+    section: results
+    heading: "How many labels?"
+    narration:
+      - "So if labels only calibrate the ring, a handful should be enough."
+      - "With just twelve labeled windows, the hybrid beats the supervised model by about six degrees. But the uncertainty straddles the five-degree margin, so I call it unresolved."
+      - "From forty-eight labels on, the two agree within the margin."
+    on_screen:
+      - "hybrid"
+      - "supervised"
+      - "GRAE, rigid readout"
+      - "{Cthree}°"
+      - "{margin}°"
+      - "unresolved"
+      - "within {margin}°"
+    visual: >
+      A full-width line chart drawn left to right from
+      results/full/h3_budget.json: sector-balanced error against the number
+      of labeled windows for the hybrid, the supervised AE and GRAE's rigid
+      readout, with interval bands and direct line labels instead of a
+      sentence legend. First caption: labeled windows appear as dots on a
+      small ring as the x position advances (12, 48, ... 720). Second
+      caption: the 12-label gap is bracketed with its value and an inset
+      interval whisker is drawn against the 5 degree margin line, visibly
+      straddling it, tagged 'unresolved'. Third caption: the inset stays
+      above the two curves as they finish and the band from 48
+      labels on is shaded and tagged 'within 5°'.
+    must_show: [animated label-budget curves with units, 12-label gap bracketed, benefit interval drawn against the 5 degree margin]
+
+  - id: s8_decoy
+    section: results
+    pauses: {1: 1.2, 2: 1.5}   # time to see the untuned point; time for the scatter
+    heading: "When labels become necessary"
+    narration:
+      - "So when do labels become necessary? To find out, I added competing activity, built from real spikes."
+      - "Untuned cells? They change nothing."
+      - "But a decoy ring, copies of head-direction cells delayed by one minute, pulls the code away. At thirty-one copies, sixty percent of the label-free codes follow the decoy instead of the head."
+      - "With no decoy, labels improve the error by half a degree. With sixteen copies: seven degrees. With thirty-one: twenty-four degrees."
+      - "A scrambled decoy with the same variance gives only about six. It is structure, far more than variance, that breaks intrinsic geometry."
+    on_screen:
+      - "now"
+      - "{lagMinutes} min ago"
+      - "untuned {Buntuned}°"
+      - "{followThirtyOne}%"
+      - "head"
+      - "decoy"
+      - "scrambled {Bscrambled}°"
+      - "{margin}°"
+    visual: >
+      First caption: a pseudo-3-D torus whose two circles are drawn in two
+      colours and tagged 'now' and '1 min ago'; a small 2-D code plane under
+      it can hold only one of them (shown by the two circles competing for
+      it), no sentence. Second caption: the untuned-cells point appears on
+      the dose-response chart with its value. Third caption: the stage is
+      shared by (a) a scatter of the 20 registered GRAE fits from
+      results/full/h4_titration.json, x = error decoding the tracked head
+      angle, y = error decoding the decoy's angle, diagonal drawn, axes
+      titled in degrees; the dots move from no decoy through 16 and 24 to 31
+      copies as a dose meter fills, resting about a second at each measured
+      dose, on axes that do not rescale while the dots travel, and dots that
+      cross the diagonal change colour, ending with a large '60%' counter;
+      and (b) the held-out code of one fit shown twice, large, tagged 'head'
+      and 'decoy' (coloured by the tracked angle and by the decoy's angle),
+      morphing through the same doses. A white outline follows the matching
+      fold and seed in the scatter from 24 to 31 copies. The dose-response line is NOT drawn
+      during this caption. Fourth caption: the chart takes the stage; the
+      points for no decoy, 16, 24 and 31 copies appear one by one as their
+      values are spoken, each with its 95 percent interval and a value label
+      (one decimal, from the JSON), joined by the line only up to the last
+      point shown, against the dashed 5 degree margin. Fifth caption: the
+      scrambled-decoy point appears with its interval and short label, and a
+      bracket between it and the 31-copy point grows (no bracket text). One
+      name for the x axis everywhere: 'decoy copies'.
+    must_show: [torus with two tagged circles, scatter of 20 fits crossing the diagonal with dose, 'code panels large enough to read, morphing with dose', 'dose-response points appearing as spoken with intervals and value labels, line never ahead of the points', scrambled-decoy point]
+
+  - id: s9_outlook
+    section: future
+    tail_s: 3.5             # end card
+    heading: "What this means, and what comes next"
+    narration:
+      - "So, on this session, intrinsic geometry gives you the right ring, but not the right ruler."
+      - "Labels mainly calibrate it, and a few dozen go a long way. Unless another structured signal competes for the code."
+      - "This is one session from one animal, so the next test is a second animal."
+      - "After that comes sleep, where there is no head angle at all."
+      - "The code is public. Thank you for watching."
+    on_screen:
+      - "information"
+      - "topology"
+      - "metric"
+      - "{meta.repo}"
+    visual: >
+      The ring returns in 3-D beside a ruler-like reference circle. First
+      caption: the three icons of scene 2 return small, each with its one
+      word, and receive a green check (information, topology) or a red cross
+      (metric). The complete verdict stays bright for over four seconds
+      and remains visible in a compact column until the credits.
+      Below the verdict, a few dozen label dots snap the
+      ring's ticks onto the ruler, then a second ring tugs at it. Then two
+      vignettes for the next steps with one short in-scene tag each (drawn by
+      the Blender label pass): a second ring drawn dashed ('second animal'),
+      and the head arrow fading out while the ring stays ('REM sleep'). The
+      ring and the reference circle are tagged 'learned ring' and 'ruler'
+      until the vignettes start. The last caption brings up the title,
+      author, course and repository address beside the ring until the end.
+    must_show: [three take-aways as icons with check and cross marks, two next-step vignettes, clean end card with repository address]

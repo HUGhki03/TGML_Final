@@ -89,9 +89,8 @@ def test_curvature_blocks_and_neural_ring(generate, curvature):
         assert rows(block) == [[label, count, q, turns] for label, count in zip(
             CURVATURE_LABELS, ("16/20", "17/20", "18/20", "19/20", "20/20", "15/20"), strict=True)]
     assert neural.startswith(
-        r"\multicolumn{4}{@{}l@{}}{Neural tuning ring (31-D, per-unit $K\le8$, 20 fits), "
-        r"total abs.\ curvature in turns: recorded 3.0 (2.5--3.5); symmetrized 2.3 (2.2--2.4)"
-        r"; any non-planar ring has $T>1$, so not comparable with the codes} \\")
+        r"\multicolumn{4}{@{}l@{}}{Neural tuning ring (31-D), $T$ in turns: "
+        r"recorded 3.0 (2.5--3.5); symmetrized 2.3 (2.2--2.4)} \\")
 
 
 def test_curvature_missing_cells_and_no_sensitivity_summary(generate, curvature):
@@ -118,8 +117,8 @@ def test_curvature_absent_or_missing_primary_preserves_other_tables(generate, cu
         assert table.count("Fourier order") == 1
         assert "Fourier order $K=$-- (as the arc-length shares)" in table
         assert rows(table)[1:] == [[label, "--", "--", "--"] for label in CURVATURE_LABELS]
-        assert (r"Neural tuning ring (--{}-D, per-unit $K\le$--, -- fits), "
-                r"total abs.\ curvature in turns: recorded --; symmetrized --") in table
+        assert (r"\multicolumn{4}{@{}l@{}}{Neural tuning ring (--{}-D), $T$ in turns: "
+                r"recorded --; symmetrized --} \\") in table
 
 
 def degree(x):
@@ -282,7 +281,7 @@ def test_fold_summaries_exclude_other_widths(generate):
         for width, i, value in [(0.2, 0, .50), (.2, 1, .70), (1., 0, .10)]]}
     tables = generate({"h1_table1": data})
     result = rows(tables["table1"])
-    assert result[1][0].endswith(r"(\%), mean (fold range)")
+    assert result[1][0] == r"HD share, supra-Poisson var. (\%)"
     assert r"Supra-Poisson share (\%), mean (fold range)" in tables["appendix_binwidth"]
     assert result[1][1] == "60.0 (50.0--70.0)"
 
@@ -369,11 +368,11 @@ def full_tables(tmp_path, monkeypatch):
 def test_full_table1_audit_rows(full_tables):
     assert [row[0] for row in rows(full_tables["table1"])] == [
         "Quantity",
-        r"HD share of supra-Poisson variance (\%), mean (fold range)",
-        r"HD share of square-root-count variance (\%)",
-        "Loop ratio, filtered (null maximum, $p$)",
-        "Loop ratio, unfiltered (null maximum, $p$)",
-        r"Circular coordinate (DREiMac), rigid / monotone MAE ($^\circ$)",
+        r"HD share, supra-Poisson var. (\%)",
+        r"HD share, sqrt-count var. (\%)",
+        "Loop ratio, filtered (null max, $p$)",
+        "Loop ratio, unfiltered (null max, $p$)",
+        r"Circ.\ coordinate, rigid / monotone ($^\circ$)",
     ]
 
 
